@@ -37,238 +37,365 @@
     @endif
 
     <!-- Metric Summary Grid -->
-    <div class="metric-grid">
-        <div class="metric-card">
-            <span class="metric-label">Registered Shop Owners</span>
-            <span class="metric-value">{{ $totalOwners }}</span>
-            <span class="metric-sub" style="color: #6366f1;">Verified Accounts: {{ $verifiedOwners }}</span>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+        <div class="metric-card" style="position: relative; overflow: hidden; border-left: 4px solid #4f46e5;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <span class="metric-label" style="font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em;">Registered Shop Owners</span>
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: #eef2ff; color: #4f46e5; display: flex; align-items: center; justify-content: center;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+            </div>
+            <span class="metric-value" style="font-size: 1.75rem; font-weight: 800; color: #0f172a; margin: 0.25rem 0;">{{ $totalOwners }}</span>
+            <span class="metric-sub" style="color: #4f46e5; font-size: 0.76rem; font-weight: 600;">Verified Accounts: {{ $verifiedOwners }}</span>
         </div>
-        <div class="metric-card">
-            <span class="metric-label">Email Verified Owners</span>
-            <span class="metric-value" style="color: #10b981;">{{ $verifiedOwners }}</span>
-            <span class="metric-sub" style="color: #059669;">Ready for Live Operations</span>
+
+        <div class="metric-card" style="position: relative; overflow: hidden; border-left: 4px solid #10b981;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <span class="metric-label" style="font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em;">Email Verified</span>
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: #ecfdf5; color: #10b981; display: flex; align-items: center; justify-content: center;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                </div>
+            </div>
+            <span class="metric-value" style="font-size: 1.75rem; font-weight: 800; color: #10b981; margin: 0.25rem 0;">{{ $verifiedOwners }}</span>
+            <span class="metric-sub" style="color: #059669; font-size: 0.76rem; font-weight: 600;">Ready for Live Operations</span>
         </div>
-        <div class="metric-card">
-            <span class="metric-label">Unverified Owners</span>
-            <span class="metric-value" style="color: #f59e0b;">{{ $unverifiedOwners }}</span>
-            <span class="metric-sub" style="color: #d97706;">Pending Verification</span>
+
+        <div class="metric-card" style="position: relative; overflow: hidden; border-left: 4px solid #f59e0b;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <span class="metric-label" style="font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em;">Unverified Owners</span>
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: #fffbeb; color: #f59e0b; display: flex; align-items: center; justify-content: center;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                </div>
+            </div>
+            <span class="metric-value" style="font-size: 1.75rem; font-weight: 800; color: #f59e0b; margin: 0.25rem 0;">{{ $unverifiedOwners }}</span>
+            <span class="metric-sub" style="color: #d97706; font-size: 0.76rem; font-weight: 600;">Pending Email Verification</span>
         </div>
-        <div class="metric-card">
-            <span class="metric-label">Tenant Store Workspaces</span>
-            <span class="metric-value">{{ $totalShops }}</span>
-            <span class="metric-sub" style="color: #64748b;">Active Platforms</span>
+
+        <div class="metric-card" style="position: relative; overflow: hidden; border-left: 4px solid #0284c7;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <span class="metric-label" style="font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em;">Store Workspaces</span>
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: #f0f9ff; color: #0284c7; display: flex; align-items: center; justify-content: center;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                </div>
+            </div>
+            <span class="metric-value" style="font-size: 1.75rem; font-weight: 800; color: #0f172a; margin: 0.25rem 0;">{{ $totalShops }}</span>
+            <span class="metric-sub" style="color: #0369a1; font-size: 0.76rem; font-weight: 600;">Active Platform Workspaces</span>
         </div>
     </div>
 
     <!-- Main Owners Data Card -->
-    <div class="data-card">
-        <div class="data-card-header" style="flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;">
+    <div class="owner-directory-card">
+        <div class="owner-card-header">
             <div>
-                <h2 class="data-card-title" style="display: flex; align-items: center; gap: 0.5rem;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                    <span>Shop Owners Directory &amp; Stores ({{ $owners->total() }})</span>
+                <h2 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 0.55rem; letter-spacing: -0.01em;">
+                    <div style="width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <span>Shop Owners Directory &amp; Stores</span>
+                    <span style="font-size: 0.75rem; font-weight: 700; background: #e0e7ff; color: #4338ca; padding: 0.15rem 0.55rem; border-radius: 9999px;">{{ $owners->total() }}</span>
                 </h2>
-                <p style="margin: 0.2rem 0 0; font-size: 0.8125rem; color: #64748b;">
-                    Manage tenant shop accounts, credentials, their registered stores, and subscription plans.
+                <p style="margin: 0.25rem 0 0; font-size: 0.8125rem; color: #64748b;">
+                    Manage tenant shop accounts, credentials, registered store workspaces, and active subscription plans.
                 </p>
             </div>
 
             <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
                 <!-- Filter Form -->
-                <form method="GET" action="{{ route('superadmin.owners.index') }}" style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-                    <input
-                        type="text"
-                        name="search"
-                        placeholder="Search name, email, phone, shop..."
-                        value="{{ request('search') }}"
-                        style="padding: 0.45rem 0.85rem; border: 1.5px solid var(--surface-border); border-radius: 8px; font-size: 0.875rem; min-width: 220px;"
-                    >
-                    <select name="shop_id" style="padding: 0.45rem 0.85rem; border: 1.5px solid var(--surface-border); border-radius: 8px; font-size: 0.875rem;">
+                <form method="GET" action="{{ route('superadmin.owners.index') }}" class="owner-filter-form">
+                    <div class="owner-search-wrap">
+                        <svg class="owner-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input
+                            type="text"
+                            name="search"
+                            placeholder="Search name, email, phone, shop..."
+                            value="{{ request('search') }}"
+                            class="owner-search-input"
+                        >
+                    </div>
+
+                    <select name="shop_id" class="owner-select-control">
                         <option value="">All Stores</option>
                         @foreach($shops as $sh)
                             <option value="{{ $sh->id }}" {{ request('shop_id') == $sh->id ? 'selected' : '' }}>{{ $sh->name }}</option>
                         @endforeach
                     </select>
-                    <select name="verification" style="padding: 0.45rem 0.85rem; border: 1.5px solid var(--surface-border); border-radius: 8px; font-size: 0.875rem;">
+
+                    <select name="verification" class="owner-select-control">
                         <option value="">All Verification</option>
                         <option value="verified" {{ request('verification') === 'verified' ? 'selected' : '' }}>Verified</option>
                         <option value="unverified" {{ request('verification') === 'unverified' ? 'selected' : '' }}>Unverified</option>
                     </select>
-                    <button type="submit" class="btn-action btn-primary" style="padding: 0.45rem 0.85rem;">Filter</button>
+
+                    <button type="submit" class="owner-btn-filter">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                        <span>Filter</span>
+                    </button>
+
                     @if (request()->hasAny(['search', 'shop_id', 'verification']))
-                        <a href="{{ route('superadmin.owners.index') }}" class="btn-action btn-outline" style="padding: 0.45rem 0.85rem;">Clear</a>
+                        <a href="{{ route('superadmin.owners.index') }}" class="owner-btn-clear" title="Reset all filters">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            <span>Clear</span>
+                        </a>
                     @endif
                 </form>
 
                 <!-- Add Owner & Store Button -->
-                <button type="button" class="btn-action btn-primary" onclick="openOwnerModal('addOwnerModal')" style="display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); border: none; padding: 0.45rem 1rem;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <button type="button" class="owner-btn-register" onclick="openOwnerModal('addOwnerModal')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                     <span>Register New Owner &amp; Store</span>
                 </button>
             </div>
         </div>
 
-        <table class="saas-table">
-            <thead>
-                <tr>
-                    <th>Shop Owner</th>
-                    <th>Contact Phone</th>
-                    <th>Registered Store Workspace</th>
-                    <th>Subscription Plan</th>
-                    <th>Status</th>
-                    <th>Joined</th>
-                    <th style="text-align: right; min-width: 240px;">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($owners as $owner)
+        <div class="owner-table-wrapper">
+            <table class="owner-table">
+                <thead>
                     <tr>
-                        <td>
-                            <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                <div style="width: 38px; height: 38px; border-radius: 50%; background: #e0e7ff; color: #4338ca; font-weight: 750; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                                    {{ strtoupper(substr($owner->name, 0, 1)) }}
-                                </div>
-                                <div style="min-width: 0;">
-                                    <strong style="font-size: 0.9375rem; color: var(--text-heading); display: block;">{{ $owner->name }}</strong>
-                                    <span style="font-size: 0.78rem; color: #64748b;">{{ $owner->email }}</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td>
-                            @if ($owner->phone)
-                                <span style="font-size: 0.8125rem; font-family: monospace; color: #0284c7; font-weight: 600;">{{ $owner->phone }}</span>
-                            @else
-                                <span style="font-size: 0.78rem; color: #94a3b8;">None</span>
-                            @endif
-                        </td>
-                        <td>
-                            @if ($owner->shop)
-                                <div>
-                                    <a href="{{ route('superadmin.shops.show', $owner->shop->id) }}" style="font-size: 0.9375rem; font-weight: 700; color: #4338ca; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;" title="View Store Analytics & Details">
-                                        <span>{{ $owner->shop->name }}</span>
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                    </a>
-                                    <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.15rem;">
-                                        <span>ID #{{ $owner->shop->id }}</span>
-                                        @if($owner->shop->address)
-                                            <span>• {{ \Illuminate\Support\Str::limit($owner->shop->address, 28) }}</span>
-                                        @endif
+                        <th style="min-width: 220px;">Shop Owner</th>
+                        <th style="min-width: 140px;">Contact Phone</th>
+                        <th style="min-width: 220px;">Registered Store Workspace</th>
+                        <th style="min-width: 165px;">Subscription Plan</th>
+                        <th style="min-width: 130px;">Status</th>
+                        <th style="min-width: 125px;">Joined</th>
+                        <th style="text-align: right; min-width: 215px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @php
+                        $avatarGradients = [
+                            'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+                            'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
+                            'linear-gradient(135deg, #059669 0%, #0d9488 100%)',
+                            'linear-gradient(135deg, #d97706 0%, #ea580c 100%)',
+                            'linear-gradient(135deg, #7c3aed 0%, #c026d3 100%)',
+                            'linear-gradient(135deg, #db2777 0%, #e11d48 100%)',
+                        ];
+                    @endphp
+                    @forelse ($owners as $owner)
+                        @php
+                            $gradIdx = abs(crc32($owner->email ?? (string)$owner->id)) % count($avatarGradients);
+                            $gradStyle = $avatarGradients[$gradIdx];
+                        @endphp
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <div class="owner-avatar" style="background: {{ $gradStyle }};">
+                                        {{ strtoupper(substr($owner->name, 0, 1)) }}
                                     </div>
-                                    <div style="margin-top: 0.3rem; display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 600; color: #0369a1; background: #f0f9ff; border: 1px solid #bae6fd; padding: 0.15rem 0.5rem; border-radius: 6px;">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                                        <span>{{ $owner->shop->outlets ? $owner->shop->outlets->count() : 1 }} Branch Outlet(s)</span>
-                                    </div>
-                                </div>
-                            @else
-                                <span style="color: #ef4444; font-size: 0.78rem; font-weight: 600;">No Store Assigned</span>
-                            @endif
-                        </td>
-                        <td>
-                            @if ($owner->shop?->subscription)
-                                <div>
-                                    <div style="font-weight: 700; font-size: 0.85rem; color: #1e293b;">
-                                        {{ $owner->shop->subscription->plan->name ?? 'Standard Plan' }}
-                                    </div>
-                                    <div style="font-size: 0.72rem; color: #64748b; margin-top: 0.1rem;">
-                                        LKR {{ number_format($owner->shop->subscription->recurring_amount ?? $owner->shop->subscription->plan->monthly_price ?? 0, 0) }}/mo
+                                    <div style="min-width: 0;">
+                                        <div class="owner-name-title">
+                                            <span>{{ $owner->name }}</span>
+                                            <span class="owner-role-badge">Owner</span>
+                                        </div>
+                                        <div class="owner-email-sub" title="{{ $owner->email }}">
+                                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                            <span>{{ $owner->email }}</span>
+                                        </div>
                                     </div>
                                 </div>
-                            @else
-                                <span style="color: #94a3b8; font-size: 0.75rem;">None</span>
-                            @endif
-                        </td>
-                        <td>
-                            @if ($owner->shop?->subscription)
-                                <span class="status-pill status-{{ $owner->shop->subscription->status ?? 'trial' }}" style="display: inline-block; margin-bottom: 0.25rem;">
-                                    {{ ucfirst($owner->shop->subscription->status ?? 'trial') }}
-                                </span>
-                            @endif
-                            <div>
-                                @if ($owner->email_verified_at)
-                                    <span style="display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; font-weight: 600; color: #059669;">
-                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                        Verified
-                                    </span>
+                            </td>
+                            <td>
+                                @if ($owner->phone)
+                                    <div class="owner-phone-chip">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                        <span>{{ $owner->phone }}</span>
+                                    </div>
                                 @else
-                                    <span style="display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.72rem; font-weight: 600; color: #d97706;">
-                                        Unverified
+                                    <span class="owner-phone-empty">No phone</span>
+                                @endif
+                            </td>
+                            <td>
+                                @if ($owner->shop)
+                                    <div>
+                                        <a href="{{ route('superadmin.shops.show', $owner->shop->id) }}" class="owner-store-link" title="Open Store Workspace & Analytics">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                            <span>{{ $owner->shop->name }}</span>
+                                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                        </a>
+                                        <div class="owner-store-sub">
+                                            <span class="owner-store-id">ID #{{ $owner->shop->id }}</span>
+                                            @if($owner->shop->address)
+                                                <span class="owner-store-address" title="{{ $owner->shop->address }}">
+                                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                                    <span>{{ \Illuminate\Support\Str::limit($owner->shop->address, 24) }}</span>
+                                                </span>
+                                            @endif
+                                        </div>
+                                        <div style="margin-top: 0.35rem;">
+                                            <span class="owner-branch-chip">
+                                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                                                <span>{{ $owner->shop->outlets ? $owner->shop->outlets->count() : 1 }} Branch Outlet(s)</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                @else
+                                    <span style="display: inline-flex; align-items: center; gap: 0.3rem; color: #ef4444; font-size: 0.78rem; font-weight: 650; background: #fef2f2; border: 1px solid #fecaca; padding: 0.15rem 0.5rem; border-radius: 6px;">
+                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                        <span>No Store Assigned</span>
                                     </span>
                                 @endif
-                            </div>
-                        </td>
-                        <td>
-                            <div style="font-size: 0.8125rem; color: #334155;">{{ $owner->created_at->format('Y-m-d') }}</div>
-                            <div style="font-size: 0.72rem; color: #64748b;">{{ $owner->created_at->diffForHumans() }}</div>
-                        </td>
-                        <td style="text-align: right; white-space: nowrap;">
-                            <div class="owner-action-toolbar">
-                                <!-- Enter Store Action -->
-                                @if($owner->shop_id)
-                                    <form method="POST" action="{{ route('superadmin.owners.access', $owner) }}" style="display: inline; margin: 0;">
+                            </td>
+                            <td>
+                                @if ($owner->shop?->subscription)
+                                    @php
+                                        $planName = $owner->shop->subscription->plan->name ?? 'Starter Plan';
+                                        $pLower = strtolower($planName);
+                                        $planClass = 'plan-badge-starter';
+                                        $planEmoji = '⚡';
+                                        if (str_contains($pLower, 'growth') || str_contains($pLower, 'pro')) {
+                                            $planClass = 'plan-badge-growth';
+                                            $planEmoji = '🚀';
+                                        } elseif (str_contains($pLower, 'enterprise') || str_contains($pLower, 'vip') || str_contains($pLower, 'max')) {
+                                            $planClass = 'plan-badge-enterprise';
+                                            $planEmoji = '👑';
+                                        }
+                                        $priceVal = $owner->shop->subscription->recurring_amount ?? $owner->shop->subscription->plan->monthly_price ?? 0;
+                                    @endphp
+                                    <div>
+                                        <span class="plan-badge {{ $planClass }}">
+                                            <span>{{ $planEmoji }}</span>
+                                            <span>{{ $planName }}</span>
+                                        </span>
+                                        <div class="plan-price-tag">
+                                            LKR {{ number_format($priceVal, 0) }} <span style="color: #94a3b8; font-size: 0.68rem; font-weight: 500;">/ mo</span>
+                                        </div>
+                                    </div>
+                                @else
+                                    <span style="color: #94a3b8; font-size: 0.78rem; font-style: italic;">No Plan</span>
+                                @endif
+                            </td>
+                            <td>
+                                <div style="display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start;">
+                                    @if ($owner->shop?->subscription)
+                                        @php
+                                            $subStatus = strtolower($owner->shop->subscription->status ?? 'trial');
+                                        @endphp
+                                        @if ($subStatus === 'active')
+                                            <span class="owner-status-badge status-active">
+                                                <span class="pulse-dot-green"></span>
+                                                <span>Active</span>
+                                            </span>
+                                        @elseif ($subStatus === 'trial')
+                                            <span class="owner-status-badge status-trial">
+                                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                                <span>Trial</span>
+                                            </span>
+                                        @elseif ($subStatus === 'suspended')
+                                            <span class="owner-status-badge status-suspended">
+                                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                                                <span>Suspended</span>
+                                            </span>
+                                        @else
+                                            <span class="owner-status-badge status-trial">
+                                                <span>{{ ucfirst($subStatus) }}</span>
+                                            </span>
+                                        @endif
+                                    @endif
+
+                                    @if ($owner->email_verified_at)
+                                        <span class="owner-verif-badge verif-active" title="Verified on {{ $owner->email_verified_at->format('Y-m-d H:i') }}">
+                                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                            <span>Verified</span>
+                                        </span>
+                                    @else
+                                        <span class="owner-verif-badge verif-unverified" title="Pending email verification">
+                                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                            <span>Unverified</span>
+                                        </span>
+                                    @endif
+                                </div>
+                            </td>
+                            <td>
+                                <div style="font-size: 0.8125rem; font-weight: 650; color: #1e293b; display: flex; align-items: center; gap: 0.35rem;">
+                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                    <span>{{ $owner->created_at->format('Y-m-d') }}</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.35rem; margin-top: 0.2rem;">
+                                    <span style="font-size: 0.72rem; color: #64748b;">{{ $owner->created_at->diffForHumans() }}</span>
+                                    @if ($owner->created_at->isToday())
+                                        <span class="owner-new-badge">NEW</span>
+                                    @endif
+                                </div>
+                            </td>
+                            <td style="text-align: right; white-space: nowrap;">
+                                <div class="owner-action-toolbar">
+                                    @if($owner->shop_id)
+                                        <!-- Enter / Access Store -->
+                                        <form method="POST" action="{{ route('superadmin.owners.access', $owner) }}" style="display: inline; margin: 0;">
+                                            @csrf
+                                            <button type="submit" class="owner-btn-action owner-btn-access" title="Access Store Workspace as Super Admin">
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                                                <span>Access</span>
+                                            </button>
+                                        </form>
+
+                                        <!-- Store Details Overview -->
+                                        <a href="{{ route('superadmin.shops.show', $owner->shop_id) }}" class="owner-btn-action owner-btn-store" title="View Store Analytics & Branches">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                            <span>Store</span>
+                                        </a>
+
+                                        <!-- Toggle Store Suspension -->
+                                        <form method="POST" action="{{ route('superadmin.shops.toggle-suspension', $owner->shop_id) }}" style="display: inline; margin: 0;">
+                                            @csrf
+                                            @if($owner->shop?->subscription?->status === 'suspended')
+                                                <button type="submit" class="owner-btn-action owner-btn-activate" title="Activate Store" onclick="return confirm('Activate store {{ addslashes($owner->shop->name) }}?');">
+                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                                    <span>Activate</span>
+                                                </button>
+                                            @else
+                                                <button type="submit" class="owner-btn-action owner-btn-suspend" title="Suspend Store" onclick="return confirm('Suspend store {{ addslashes($owner->shop->name) }}?');">
+                                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                                                    <span>Suspend</span>
+                                                </button>
+                                            @endif
+                                        </form>
+                                    @endif
+
+                                    <!-- Edit Modal Button -->
+                                    <button
+                                        type="button"
+                                        class="owner-btn-action owner-btn-edit"
+                                        onclick='openEditOwnerModal(@json($owner), @json($owner->shop))'
+                                        title="Edit owner credentials and store details"
+                                    >
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                                        <span>Edit</span>
+                                    </button>
+
+                                    <!-- Delete Button -->
+                                    <form method="POST" action="{{ route('superadmin.owners.destroy', $owner) }}" onsubmit="return confirm('Are you sure you want to delete owner \'{{ addslashes($owner->name) }}\' ({{ $owner->email }})?');" style="display: inline; margin: 0;">
                                         @csrf
-                                        <button type="submit" class="owner-btn-action owner-btn-primary" title="Access Store Workspace as Super Admin">
-                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
-                                            <span>Access</span>
+                                        @method('DELETE')
+                                        <button type="submit" class="owner-btn-action owner-btn-delete" title="Delete owner account">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                                         </button>
                                     </form>
-
-                                    <!-- View Store Details -->
-                                    <a href="{{ route('superadmin.shops.show', $owner->shop_id) }}" class="owner-btn-action owner-btn-secondary" title="View Store Analytics & Branches">
-                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                                        <span>Store</span>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: #94a3b8; padding: 3.5rem 1rem;">
+                                <div style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #f1f5f9; color: #94a3b8; align-items: center; justify-content: center; margin-bottom: 0.85rem;">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                </div>
+                                <h4 style="margin: 0 0 0.35rem; color: #334155; font-size: 1rem; font-weight: 700;">No Shop Owners Found</h4>
+                                <p style="margin: 0; font-size: 0.8125rem; color: #64748b;">No accounts match your current filter query.</p>
+                                @if (request()->hasAny(['search', 'shop_id', 'verification']))
+                                    <a href="{{ route('superadmin.owners.index') }}" class="owner-btn-clear" style="margin-top: 1rem; display: inline-flex;">
+                                        Reset All Filters
                                     </a>
-
-                                    <!-- Toggle Store Suspension -->
-                                    <form method="POST" action="{{ route('superadmin.shops.toggle-suspension', $owner->shop_id) }}" style="display: inline; margin: 0;">
-                                        @csrf
-                                        @if($owner->shop?->subscription?->status === 'suspended')
-                                            <button type="submit" class="owner-btn-action" style="background: #f0fdf4; border-color: #86efac; color: #166534;" title="Activate Store" onclick="return confirm('Activate store {{ addslashes($owner->shop->name) }}?');">
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                                <span>Activate</span>
-                                            </button>
-                                        @else
-                                            <button type="submit" class="owner-btn-action" style="background: #fffbeb; border-color: #fde68a; color: #b45309;" title="Suspend Store" onclick="return confirm('Suspend store {{ addslashes($owner->shop->name) }}?');">
-                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-                                                <span>Suspend</span>
-                                            </button>
-                                        @endif
-                                    </form>
                                 @endif
-
-                                <!-- Edit Button -->
-                                <button
-                                    type="button"
-                                    class="owner-btn-action owner-btn-secondary"
-                                    onclick='openEditOwnerModal(@json($owner), @json($owner->shop))'
-                                    title="Edit owner credentials and store details"
-                                >
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                                    <span>Edit</span>
-                                </button>
-
-                                <!-- Delete Button -->
-                                <form method="POST" action="{{ route('superadmin.owners.destroy', $owner) }}" onsubmit="return confirm('Are you sure you want to delete owner \'{{ addslashes($owner->name) }}\' ({{ $owner->email }})?');" style="display: inline; margin: 0;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="owner-btn-action owner-btn-danger" title="Delete owner account">
-                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                                    </button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="7" style="text-align: center; color: #94a3b8; padding: 3rem;">
-                            No shop owners found matching your criteria.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
 
         @if ($owners->hasPages())
-            <div style="padding: 1.25rem 1.5rem; border-top: 1px solid var(--surface-border);">
+            <div style="padding: 1.15rem 1.5rem; border-top: 1px solid #e2e8f0; background: #f8fafc;">
                 {{ $owners->links() }}
             </div>
         @endif
@@ -712,12 +839,455 @@
             to { opacity: 1; transform: scale(1); }
         }
 
-        /* Owner Action Toolbar & Buttons */
+        /* Owner Directory Card & Modern Container */
+        .owner-directory-card {
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            border-top: 3.5px solid #4f46e5;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .owner-card-header {
+            padding: 1.15rem 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: #ffffff;
+        }
+
+        .owner-filter-form {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .owner-search-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .owner-search-icon {
+            position: absolute;
+            left: 0.75rem;
+            pointer-events: none;
+            color: #94a3b8;
+        }
+
+        .owner-search-input {
+            padding: 0.45rem 0.85rem 0.45rem 2.2rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            color: #1e293b;
+            min-width: 220px;
+            background: #f8fafc;
+            transition: all 0.15s ease;
+        }
+
+        .owner-search-input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+        }
+
+        .owner-select-control {
+            padding: 0.45rem 0.85rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            color: #334155;
+            background: #f8fafc;
+            font-weight: 550;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .owner-select-control:focus {
+            outline: none;
+            border-color: #4f46e5;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+        }
+
+        .owner-btn-filter {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: #4f46e5;
+            border: 1px solid #4f46e5;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .owner-btn-filter:hover {
+            background: #4338ca;
+            border-color: #4338ca;
+            transform: translateY(-1px);
+        }
+
+        .owner-btn-clear {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.45rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: #64748b;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .owner-btn-clear:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .owner-btn-register {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.48rem 1.05rem;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 750;
+            color: #ffffff;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .owner-btn-register:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+        }
+
+        /* Modern Table & Horizontal Scroll Container */
+        .owner-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 #f8fafc;
+        }
+
+        .owner-table-wrapper::-webkit-scrollbar {
+            height: 6px;
+        }
+        .owner-table-wrapper::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        .owner-table-wrapper::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .owner-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.875rem;
+            text-align: left;
+        }
+
+        .owner-table th {
+            background: #f8fafc;
+            padding: 0.85rem 1.25rem;
+            font-weight: 700;
+            color: #475569;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1.5px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .owner-table td {
+            padding: 0.95rem 1.25rem;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+            color: #334155;
+            background: #ffffff;
+            transition: all 0.15s ease;
+        }
+
+        .owner-table tbody tr:hover td {
+            background: #fbfcfe;
+        }
+
+        .owner-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Shop Owner Info */
+        .owner-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.92rem;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            flex-shrink: 0;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .owner-name-title {
+            font-size: 0.9125rem;
+            font-weight: 750;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            line-height: 1.3;
+        }
+
+        .owner-role-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #4f46e5;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            padding: 0.05rem 0.35rem;
+            border-radius: 4px;
+        }
+
+        .owner-email-sub {
+            font-size: 0.775rem;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.15rem;
+        }
+
+        /* Contact Phone Chip */
+        .owner-phone-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.22rem 0.58rem;
+            border-radius: 6px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .owner-phone-empty {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        /* Registered Store Workspace */
+        .owner-store-link {
+            font-size: 0.9125rem;
+            font-weight: 750;
+            color: #3730a3;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: color 0.15s ease;
+        }
+
+        .owner-store-link:hover {
+            color: #4f46e5;
+            text-decoration: underline;
+        }
+
+        .owner-store-sub {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .owner-store-id {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 0.08rem 0.35rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.72rem;
+        }
+
+        .owner-store-address {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: #64748b;
+            font-size: 0.75rem;
+        }
+
+        .owner-branch-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.725rem;
+            font-weight: 650;
+            color: #0369a1;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            padding: 0.12rem 0.45rem;
+            border-radius: 6px;
+        }
+
+        /* Subscription Plan Badges */
+        .plan-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.22rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.775rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+
+        .plan-badge-starter {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1d4ed8;
+        }
+
+        .plan-badge-growth {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #047857;
+        }
+
+        .plan-badge-enterprise {
+            background: #faf5ff;
+            border: 1px solid #ddd6fe;
+            color: #6d28d9;
+        }
+
+        .plan-price-tag {
+            font-size: 0.75rem;
+            font-weight: 650;
+            color: #475569;
+            margin-top: 0.25rem;
+        }
+
+        /* Status & Verification Badges */
+        .owner-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.725rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .owner-status-badge.status-trial {
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            color: #4338ca;
+        }
+
+        .owner-status-badge.status-active {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+        }
+
+        .owner-status-badge.status-suspended {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .pulse-dot-green {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+        }
+
+        .owner-verif-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.72rem;
+            font-weight: 650;
+            padding: 0.12rem 0.45rem;
+            border-radius: 4px;
+        }
+
+        .owner-verif-badge.verif-active {
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .owner-verif-badge.verif-unverified {
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        /* Joined Column & NEW Pill */
+        .owner-new-badge {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 0.05rem 0.35rem;
+            border-radius: 4px;
+            letter-spacing: 0.04em;
+            box-shadow: 0 1px 4px rgba(16, 185, 129, 0.4);
+            animation: pulseNew 2s infinite;
+        }
+
+        @keyframes pulseNew {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.75; }
+        }
+
+        /* Action Toolbar Buttons */
         .owner-action-toolbar {
             display: inline-flex;
             align-items: center;
+            gap: 0.3rem;
             justify-content: flex-end;
-            gap: 0.35rem;
             white-space: nowrap;
         }
 
@@ -725,60 +1295,93 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.35rem;
-            padding: 0.32rem 0.65rem;
-            height: 30px;
-            border-radius: 7px;
-            font-size: 0.775rem;
-            font-weight: 600;
-            white-space: nowrap;
+            gap: 0.3rem;
+            height: 29px;
+            padding: 0 0.55rem;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 650;
+            border: 1px solid transparent;
             cursor: pointer;
             text-decoration: none;
             transition: all 0.15s ease;
             box-sizing: border-box;
-            border: 1px solid transparent;
             line-height: 1;
         }
 
-        .owner-btn-primary {
+        .owner-btn-access {
             background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
             color: #ffffff;
-            border-color: rgba(79, 70, 229, 0.3);
-            box-shadow: 0 1px 2px rgba(79, 70, 229, 0.2);
+            box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
         }
-        .owner-btn-primary:hover {
+        .owner-btn-access:hover {
             background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
             color: #ffffff;
             transform: translateY(-1px);
             box-shadow: 0 3px 8px rgba(79, 70, 229, 0.35);
         }
 
-        .owner-btn-secondary {
+        .owner-btn-store {
             background: #ffffff;
             border-color: #cbd5e1;
             color: #334155;
         }
-        .owner-btn-secondary:hover {
+        .owner-btn-store:hover {
             background: #f8fafc;
             border-color: #94a3b8;
             color: #0f172a;
             transform: translateY(-1px);
         }
 
-        .owner-btn-danger {
-            width: 30px;
+        .owner-btn-activate {
+            background: #f0fdf4;
+            border-color: #86efac;
+            color: #166534;
+        }
+        .owner-btn-activate:hover {
+            background: #dcfce7;
+            border-color: #4ade80;
+            transform: translateY(-1px);
+        }
+
+        .owner-btn-suspend {
+            background: #fffbeb;
+            border-color: #fde68a;
+            color: #b45309;
+        }
+        .owner-btn-suspend:hover {
+            background: #fef3c7;
+            border-color: #fcd34d;
+            transform: translateY(-1px);
+        }
+
+        .owner-btn-edit {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            color: #334155;
+        }
+        .owner-btn-edit:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+            transform: translateY(-1px);
+        }
+
+        .owner-btn-delete {
+            width: 29px;
             padding: 0;
             background: #ffffff;
             border-color: #fecaca;
             color: #dc2626;
         }
-        .owner-btn-danger:hover {
+        .owner-btn-delete:hover {
             background: #ef4444;
             border-color: #ef4444;
             color: #ffffff;
             transform: translateY(-1px);
             box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
         }
+
         @keyframes spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
