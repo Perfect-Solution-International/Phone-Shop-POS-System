@@ -88,7 +88,7 @@
         <div class="owner-card-header">
             <div>
                 <h2 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 0.55rem; letter-spacing: -0.01em;">
-                    <div style="width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); display: flex; align-items: center; justify-content: center; color: #fff;">
+                    <div style="width: 32px; height: 32px; border-radius: 8px; background: #eef2ff; border: 1px solid #c7d2fe; display: flex; align-items: center; justify-content: center; color: #4f46e5;">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                     </div>
                     <span>Shop Owners Directory &amp; Stores</span>
@@ -161,25 +161,11 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @php
-                        $avatarGradients = [
-                            'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
-                            'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
-                            'linear-gradient(135deg, #059669 0%, #0d9488 100%)',
-                            'linear-gradient(135deg, #d97706 0%, #ea580c 100%)',
-                            'linear-gradient(135deg, #7c3aed 0%, #c026d3 100%)',
-                            'linear-gradient(135deg, #db2777 0%, #e11d48 100%)',
-                        ];
-                    @endphp
                     @forelse ($owners as $owner)
-                        @php
-                            $gradIdx = abs(crc32($owner->email ?? (string)$owner->id)) % count($avatarGradients);
-                            $gradStyle = $avatarGradients[$gradIdx];
-                        @endphp
                         <tr>
                             <td>
                                 <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                    <div class="owner-avatar" style="background: {{ $gradStyle }};">
+                                    <div class="owner-avatar">
                                         {{ strtoupper(substr($owner->name, 0, 1)) }}
                                     </div>
                                     <div style="min-width: 0;">
@@ -648,14 +634,14 @@
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                 <span>Register Now (Free Trial)</span>
                             </button>
-                            <button type="button" class="btn-action btn-primary" onclick="goToOwnerStep(2)" style="padding: 0.5rem 1.15rem; font-weight: 700; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);">
+                            <button type="button" class="btn-action btn-primary" onclick="goToOwnerStep(2)" style="padding: 0.5rem 1.15rem; font-weight: 700; background: #4f46e5; border: 1px solid #4338ca; color: #ffffff;">
                                 Next: Payment Setup &rarr;
                             </button>
                         </div>
                     </div>
                     <div id="footerStep2" style="display: none; justify-content: space-between; width: 100%; gap: 0.75rem;">
                         <button type="button" class="btn-action btn-outline" onclick="goToOwnerStep(1)">&larr; Back to Details</button>
-                        <button type="submit" class="btn-action btn-primary" id="btnSubmitOwnerRegistration" style="padding: 0.5rem 1.35rem; font-weight: 700; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);">
+                        <button type="submit" class="btn-action btn-primary" id="btnSubmitOwnerRegistration" style="padding: 0.5rem 1.35rem; font-weight: 700; background: #4f46e5; border: 1px solid #4338ca; color: #ffffff;">
                             Complete Registration &amp; Activate Store
                         </button>
                     </div>
@@ -842,10 +828,9 @@
         /* Owner Directory Card & Modern Container */
         .owner-directory-card {
             background: #ffffff;
-            border-radius: 14px;
+            border-radius: 12px;
             border: 1px solid #e2e8f0;
-            border-top: 3.5px solid #4f46e5;
-            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
             margin-bottom: 1.5rem;
             overflow: hidden;
         }
@@ -967,19 +952,21 @@
             padding: 0.48rem 1.05rem;
             border-radius: 8px;
             font-size: 0.84rem;
-            font-weight: 750;
+            font-weight: 700;
             color: #ffffff;
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-            border: none;
+            background: #4f46e5;
+            border: 1px solid #4338ca;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-            transition: all 0.18s ease;
+            box-shadow: 0 1px 2px rgba(79, 70, 229, 0.2);
+            transition: all 0.15s ease;
             white-space: nowrap;
         }
 
         .owner-btn-register:hover {
+            background: #4338ca;
+            border-color: #3730a3;
             transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+            box-shadow: 0 2px 4px rgba(79, 70, 229, 0.25);
         }
 
         /* Modern Table & Horizontal Scroll Container */
@@ -1039,20 +1026,21 @@
             border-bottom: none;
         }
 
-        /* Shop Owner Info */
+        /* Shop Owner Info - Professional Circular Avatar */
         .owner-avatar {
             width: 38px;
             height: 38px;
-            border-radius: 10px;
+            border-radius: 50%;
+            background: #eef2ff;
+            color: #4338ca;
+            border: 1.5px solid #c7d2fe;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 0.92rem;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            font-weight: 750;
+            font-size: 0.875rem;
             flex-shrink: 0;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            line-height: 1;
         }
 
         .owner-name-title {
@@ -1266,20 +1254,14 @@
 
         /* Joined Column & NEW Pill */
         .owner-new-badge {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: #ffffff;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
             font-size: 0.65rem;
-            font-weight: 800;
-            padding: 0.05rem 0.35rem;
+            font-weight: 700;
+            padding: 0.08rem 0.38rem;
             border-radius: 4px;
-            letter-spacing: 0.04em;
-            box-shadow: 0 1px 4px rgba(16, 185, 129, 0.4);
-            animation: pulseNew 2s infinite;
-        }
-
-        @keyframes pulseNew {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.75; }
+            letter-spacing: 0.03em;
         }
 
         /* Action Toolbar Buttons */
@@ -1310,15 +1292,17 @@
         }
 
         .owner-btn-access {
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            background: #4f46e5;
+            border-color: #4338ca;
             color: #ffffff;
-            box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+            box-shadow: 0 1px 2px rgba(79, 70, 229, 0.15);
         }
         .owner-btn-access:hover {
-            background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+            background: #4338ca;
+            border-color: #3730a3;
             color: #ffffff;
             transform: translateY(-1px);
-            box-shadow: 0 3px 8px rgba(79, 70, 229, 0.35);
+            box-shadow: 0 2px 4px rgba(79, 70, 229, 0.25);
         }
 
         .owner-btn-store {
