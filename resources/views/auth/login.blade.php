@@ -504,6 +504,28 @@
             color: var(--color-success);
             flex-shrink: 0;
         }
+
+        /* Demo Account Selector Pills */
+        .demo-account-pill {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.45rem 0.65rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            width: 100%;
+        }
+        .demo-account-pill:hover {
+            border-color: #4f46e5;
+            background: #f0f4ff;
+            transform: translateY(-1px);
+        }
+        .demo-account-pill.active {
+            border-color: #4f46e5;
+            background: #eef2ff;
+            box-shadow: 0 0 0 1px #4f46e5;
+        }
     </style>
 </head>
 <body data-application-name="{{ $applicationName }}" data-login-preview-url="{{ $loginPreviewUrl }}" data-login-url="{{ route('login', [], false) }}" data-login-store-url="{{ route('login.store', [], false) }}" data-csrf-url="{{ route('sanctum.csrf-cookie', [], false) }}">
@@ -580,6 +602,30 @@
                 <form id="fallbackLoginForm" method="POST" action="{{ route('login.store') }}" novalidate>
                     @csrf
 
+                    <!-- Quick Demo Accounts Auto-fill Box -->
+                    <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 0.65rem 0.85rem; margin-bottom: 1.25rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.45rem;">
+                            <span style="font-size: 0.72rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em;">Default Accounts</span>
+                            <span style="font-size: 0.7rem; font-weight: 600; color: #4f46e5;">Click to auto-fill</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                            <button type="button" onclick="fillDemoCredentials('superadmin@pos.lk', 'password')" class="demo-account-pill active" id="pillSuperAdmin" title="Super Administrator Account">
+                                <div style="font-size: 0.775rem; font-weight: 750; color: #1e1b4b; display: flex; align-items: center; gap: 0.25rem;">
+                                    <span>👑</span>
+                                    <span>Super Admin</span>
+                                </div>
+                                <div style="font-size: 0.68rem; color: #64748b; font-family: ui-monospace, monospace; margin-top: 0.15rem;">superadmin@pos.lk</div>
+                            </button>
+                            <button type="button" onclick="fillDemoCredentials('t2@gmail.com', 'password')" class="demo-account-pill" id="pillShopOwner" title="Shop Owner / Store Admin Account">
+                                <div style="font-size: 0.775rem; font-weight: 750; color: #1e1b4b; display: flex; align-items: center; gap: 0.25rem;">
+                                    <span>🏪</span>
+                                    <span>Shop Owner</span>
+                                </div>
+                                <div style="font-size: 0.68rem; color: #64748b; font-family: ui-monospace, monospace; margin-top: 0.15rem;">t2@gmail.com</div>
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Email Input with Icon Prefix -->
                     <div class="form-group">
                         <div class="form-label-row">
@@ -601,7 +647,7 @@
                                 autocomplete="username" 
                                 inputmode="email" 
                                 class="fallback-input" 
-                                value="{{ old('email') }}" 
+                                value="{{ old('email', 'superadmin@pos.lk') }}" 
                                 required 
                                 autofocus 
                                 placeholder="name@yourshop.com"
@@ -631,6 +677,7 @@
                                 type="password" 
                                 autocomplete="current-password" 
                                 class="fallback-input has-toggle" 
+                                value="password"
                                 required 
                                 placeholder="••••••••••••"
                                 aria-required="true"
@@ -650,7 +697,7 @@
 
                     <!-- Remember Me Checkbox -->
                     <label class="remember-row" for="remember">
-                        <input type="checkbox" id="remember" name="remember" value="1" class="custom-checkbox">
+                        <input type="checkbox" id="remember" name="remember" value="1" class="custom-checkbox" checked>
                         <span class="remember-label">Keep me signed in on this device</span>
                     </label>
 
@@ -691,6 +738,30 @@
     </div>
 
     <script>
+        function fillDemoCredentials(email, password) {
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const pillAdmin = document.getElementById('pillSuperAdmin');
+            const pillOwner = document.getElementById('pillShopOwner');
+
+            if (emailInput) {
+                emailInput.value = email;
+            }
+            if (passwordInput) {
+                passwordInput.value = password;
+            }
+
+            if (pillAdmin && pillOwner) {
+                if (email.indexOf('superadmin') !== -1) {
+                    pillAdmin.classList.add('active');
+                    pillOwner.classList.remove('active');
+                } else {
+                    pillOwner.classList.add('active');
+                    pillAdmin.classList.remove('active');
+                }
+            }
+        }
+
         function toggleFallbackPassword(inputId, btn) {
             const input = document.getElementById(inputId);
             const eyeOpen = document.getElementById('eyeIconOpen');
