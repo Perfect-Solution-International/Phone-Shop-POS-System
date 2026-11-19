@@ -603,25 +603,32 @@
                     @csrf
 
                     <!-- Quick Demo Accounts Auto-fill Box -->
-                    <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 0.65rem 0.85rem; margin-bottom: 1.25rem;">
+                    <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 0.65rem 0.75rem; margin-bottom: 1.25rem;">
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.45rem;">
                             <span style="font-size: 0.72rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em;">Default Accounts</span>
                             <span style="font-size: 0.7rem; font-weight: 600; color: #4f46e5;">Click to auto-fill</span>
                         </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-                            <button type="button" onclick="fillDemoCredentials('superadmin@pos.lk', 'password')" class="demo-account-pill active" id="pillSuperAdmin" title="Super Administrator Account">
-                                <div style="font-size: 0.775rem; font-weight: 750; color: #1e1b4b; display: flex; align-items: center; gap: 0.25rem;">
-                                    <span>👑</span>
-                                    <span>Super Admin</span>
-                                </div>
-                                <div style="font-size: 0.68rem; color: #64748b; font-family: ui-monospace, monospace; margin-top: 0.15rem;">superadmin@pos.lk</div>
-                            </button>
-                            <button type="button" onclick="fillDemoCredentials('t2@gmail.com', 'password')" class="demo-account-pill" id="pillShopOwner" title="Shop Owner / Store Admin Account">
-                                <div style="font-size: 0.775rem; font-weight: 750; color: #1e1b4b; display: flex; align-items: center; gap: 0.25rem;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.4rem;">
+                            <button type="button" onclick="fillDemoCredentials('shelinim.senevirathna@gmail.com', 'Abc-123456789', 'pillShopOwner')" class="demo-account-pill active" id="pillShopOwner" title="Shop Owner Account (shelinim.senevirathna@gmail.com)">
+                                <div style="font-size: 0.76rem; font-weight: 750; color: #1e1b4b; display: flex; align-items: center; gap: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                                     <span>🏪</span>
                                     <span>Shop Owner</span>
                                 </div>
-                                <div style="font-size: 0.68rem; color: #64748b; font-family: ui-monospace, monospace; margin-top: 0.15rem;">t2@gmail.com</div>
+                                <div style="font-size: 0.67rem; color: #4f46e5; font-family: ui-monospace, monospace; margin-top: 0.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">shelinim...</div>
+                            </button>
+                            <button type="button" onclick="fillDemoCredentials('s2@gmail.com', 'password123', 'pillStaff')" class="demo-account-pill" id="pillStaff" title="Staff / Cashier Account (s2@gmail.com)">
+                                <div style="font-size: 0.76rem; font-weight: 750; color: #1e1b4b; display: flex; align-items: center; gap: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                    <span>💼</span>
+                                    <span>Staff</span>
+                                </div>
+                                <div style="font-size: 0.67rem; color: #64748b; font-family: ui-monospace, monospace; margin-top: 0.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">s2@gmail.com</div>
+                            </button>
+                            <button type="button" onclick="fillDemoCredentials('superadmin@pos.lk', 'password', 'pillSuperAdmin')" class="demo-account-pill" id="pillSuperAdmin" title="Super Administrator Account (superadmin@pos.lk)">
+                                <div style="font-size: 0.76rem; font-weight: 750; color: #1e1b4b; display: flex; align-items: center; gap: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                    <span>👑</span>
+                                    <span>Super Admin</span>
+                                </div>
+                                <div style="font-size: 0.67rem; color: #64748b; font-family: ui-monospace, monospace; margin-top: 0.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">superadmin...</div>
                             </button>
                         </div>
                     </div>
@@ -647,7 +654,7 @@
                                 autocomplete="username" 
                                 inputmode="email" 
                                 class="fallback-input" 
-                                value="{{ old('email', 'superadmin@pos.lk') }}" 
+                                value="{{ old('email', 'shelinim.senevirathna@gmail.com') }}" 
                                 required 
                                 autofocus 
                                 placeholder="name@yourshop.com"
@@ -677,7 +684,7 @@
                                 type="password" 
                                 autocomplete="current-password" 
                                 class="fallback-input has-toggle" 
-                                value="password"
+                                value="Abc-123456789"
                                 required 
                                 placeholder="••••••••••••"
                                 aria-required="true"
@@ -738,11 +745,9 @@
     </div>
 
     <script>
-        function fillDemoCredentials(email, password) {
+        function fillDemoCredentials(email, password, pillId) {
             const emailInput = document.getElementById('email');
             const passwordInput = document.getElementById('password');
-            const pillAdmin = document.getElementById('pillSuperAdmin');
-            const pillOwner = document.getElementById('pillShopOwner');
 
             if (emailInput) {
                 emailInput.value = email;
@@ -751,14 +756,13 @@
                 passwordInput.value = password;
             }
 
-            if (pillAdmin && pillOwner) {
-                if (email.indexOf('superadmin') !== -1) {
-                    pillAdmin.classList.add('active');
-                    pillOwner.classList.remove('active');
-                } else {
-                    pillOwner.classList.add('active');
-                    pillAdmin.classList.remove('active');
-                }
+            document.querySelectorAll('.demo-account-pill').forEach(function(pill) {
+                pill.classList.remove('active');
+            });
+
+            if (pillId) {
+                const targetPill = document.getElementById(pillId);
+                if (targetPill) targetPill.classList.add('active');
             }
         }
 
