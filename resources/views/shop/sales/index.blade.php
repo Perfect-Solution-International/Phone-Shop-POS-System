@@ -75,8 +75,16 @@
                 <option value="partial" {{ request('status') === 'partial' ? 'selected' : '' }}>Partial</option>
                 <option value="credit" {{ request('status') === 'credit' ? 'selected' : '' }}>Credit</option>
             </select>
+            @if(isset($cashiers) && $cashiers->isNotEmpty())
+                <select name="cashier_id" class="form-control" style="max-width: 170px;" onchange="this.form.submit()">
+                    <option value="">All Cashiers</option>
+                    @foreach($cashiers as $cashierOption)
+                        <option value="{{ $cashierOption->id }}" {{ (string) request('cashier_id') === (string) $cashierOption->id ? 'selected' : '' }}>{{ $cashierOption->name }}</option>
+                    @endforeach
+                </select>
+            @endif
             <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
-            @if(request()->hasAny(['search', 'date', 'payment_method', 'status']))
+            @if(request()->hasAny(['search', 'date', 'payment_method', 'status', 'cashier_id']))
                 <a href="{{ route('shop.sales') }}" class="btn btn-sm btn-secondary" style="color: #64748b;">Clear</a>
             @endif
         </form>
@@ -104,7 +112,10 @@
                             {{ $sale->invoice_number }}
                         </strong>
                         <div style="font-size: 0.72rem; color: var(--text-muted);">
-                            Cashier: {{ $sale->cashier->name ?? 'Staff' }}
+                            Cashier: <strong>{{ $sale->cashier->name ?? 'Staff' }}</strong>
+                            @if($sale->till)
+                                • {{ $sale->till->till_name }}
+                            @endif
                         </div>
                     </td>
                     <td>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Shop;
 
 use App\Http\Controllers\Controller;
+use App\Models\CashierTill;
 use App\Models\Expense;
 use App\Models\Purchase;
 use App\Models\RepairJob;
@@ -17,7 +18,7 @@ class CashbookViewController extends Controller
         $selectedDate = $request->input('date', now()->toDateString());
 
         // Cash Inflow for the date
-        $cashSales = SalePayment::with('sale.customer')
+        $cashSales = SalePayment::with(['sale.customer', 'sale.cashier', 'sale.till'])
             ->where('payment_method', 'cash')
             ->whereDate('created_at', $selectedDate)
             ->latest()
@@ -71,6 +72,29 @@ class CashbookViewController extends Controller
 
         $netCashBalance = $totalCashIn - $totalCashOut;
 
+        $tillsForDate = CashierTill::with(['cashier', 'outlet', 'sales.payments'])
+            ->where(function ($q) use ($selectedDate): void {
+                $q->whereDate('opened_at', $selectedDate)
+                    ->orWhereDate('closed_at', $selectedDate)
+                    ->orWhere('status', 'open');
+            })
+            ->latest('opened_at')
+            ->get()
+            ->map(function (CashierTill $till) {
+                $cashTotal = 0.0;
+                foreach ($till->sales as $sale) {
+                    foreach ($sale->payments as $payment) {
+                        if ($payment->payment_method === 'cash') {
+                            $cashTotal += (float) $payment->amount;
+                        }
+                    }
+                }
+                $till->setAttribute('sales_count', $till->sales->count());
+                $till->setAttribute('cash_sales_amount', $cashTotal);
+                $till->setAttribute('total_sales_amount', (float) $till->sales->sum('total_amount'));
+                return $till;
+            });
+
         return view('shop.cashbook.index', compact(
             'selectedDate',
             'cashSales',
@@ -87,7 +111,8 @@ class CashbookViewController extends Controller
             'cashPurchases',
             'totalPurchasesCashOut',
             'totalCashOut',
-            'netCashBalance'
+            'netCashBalance',
+            'tillsForDate'
         ));
     }
 }

@@ -194,8 +194,8 @@
                                     </form>
                                 </div>
                             @else
-                                <div style="width: 48px; height: 48px; min-width: 48px; border-radius: 10px; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #94a3b8;" title="No image uploaded">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                                <div class="phone-thumb-placeholder" style="width: 44px; height: 44px; min-width: 44px; border-radius: 10px; background: var(--surface-bg, #f1f5f9); border: 1.5px solid var(--surface-border, #e2e8f0); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--text-muted, #64748b);" title="No image uploaded">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
                                 </div>
                             @endif
                             <div style="min-width: 0;">
@@ -283,26 +283,26 @@
                         @endif
                     </td>
                     @if(auth()->user()?->isOwnerOrAdmin())
-                    <td style="color: #64748b; font-size: 0.8125rem; font-weight: 600;">LKR {{ number_format($phone->purchase_cost, 2) }}</td>
+                    <td style="color: var(--text-muted, #64748b); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums;">LKR {{ number_format($phone->purchase_cost, 2) }}</td>
                     @endif
-                    <td>
+                    <td style="white-space: nowrap; font-variant-numeric: tabular-nums;">
                         <span style="font-weight: 800; color: #047857; font-size: 0.9375rem; letter-spacing: -0.01em;">
                             LKR {{ number_format($phone->selling_price, 2) }}
                         </span>
                     </td>
                     <td>
                         @if($phone->status === 'in_stock')
-                            <span style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0;">
+                            <span style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; white-space: nowrap;">
                                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                 In Stock
                             </span>
                         @elseif($phone->status === 'sold')
-                            <span style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 750; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;">
+                            <span style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 750; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; white-space: nowrap;">
                                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                Sold (Stock Deducted)
+                                Sold
                             </span>
                             @if($phone->sale && $phone->sale->customer)
-                                <div style="margin-top: 6px; padding: 0.45rem 0.6rem; background: #eff6ff; border-radius: 8px; border: 1px solid #bfdbfe; font-size: 0.75rem; line-height: 1.35; display: flex; flex-direction: column; gap: 0.2rem;">
+                                <div style="margin-top: 4px; padding: 0.35rem 0.55rem; background: #eff6ff; border-radius: 8px; border: 1px solid #bfdbfe; font-size: 0.72rem; line-height: 1.3; display: flex; flex-direction: column; gap: 0.15rem;">
                                     <div style="font-weight: 800; color: #1e40af; display: inline-flex; align-items: center; gap: 0.3rem;">
                                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                                         <span>{{ $phone->sale->customer->name }}</span>

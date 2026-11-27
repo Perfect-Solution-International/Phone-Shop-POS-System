@@ -138,6 +138,48 @@
                     <textarea name="warranty_terms" class="form-control" rows="3" placeholder="e.g. 1 Year Software & Hardware warranty. Water damage, physical drop, and display crack void warranty.">{{ old('warranty_terms', $shop->warranty_terms) }}</textarea>
                 </div>
             </div>
+
+            <!-- Low Stock Reminder Settings -->
+            <div id="low-stock-settings" style="margin-top: 1.5rem;">
+                <h4 style="font-size: 0.875rem; text-transform: uppercase; color: var(--brand-indigo-600); font-weight: 700; margin-bottom: 0.85rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.4rem;">
+                    4. Low Stock Reminder &amp; Alert Threshold
+                </h4>
+                <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 1rem 1.15rem;">
+                    <div class="form-row" style="align-items: flex-start;">
+                        <div class="form-group" style="margin-bottom: 0.75rem;">
+                            <label style="display: flex; align-items: center; gap: 0.55rem; cursor: pointer; font-weight: 700; color: #92400e;">
+                                <input type="hidden" name="low_stock_reminder_enabled" value="0">
+                                <input type="checkbox" name="low_stock_reminder_enabled" value="1" {{ old('low_stock_reminder_enabled', $shop->low_stock_reminder_enabled ?? true) ? 'checked' : '' }} style="width: 17px; height: 17px; accent-color: #d97706;">
+                                <span>Enable Low Stock Reminder Alerts</span>
+                            </label>
+                            <span style="font-size: 0.75rem; color: #b45309; display: block; margin-top: 0.25rem;">
+                                Displays a live low-stock reminder in the top navigation bar and dashboard whenever items drop to or below your threshold.
+                            </span>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0.75rem;">
+                            <label for="low_stock_threshold" style="color: #92400e; font-weight: 700;">Low Stock Quantity Threshold *</label>
+                            <input
+                                type="number"
+                                id="low_stock_threshold"
+                                name="low_stock_threshold"
+                                class="form-control"
+                                min="0"
+                                max="10000"
+                                required
+                                value="{{ old('low_stock_threshold', $shop->low_stock_threshold ?? 5) }}"
+                                style="max-width: 160px; font-weight: 700;"
+                            >
+                            <span style="font-size: 0.75rem; color: #b45309; display: block; margin-top: 0.25rem;">
+                                Remind me when stock quantity is <strong>&le;</strong> this number (e.g. 5 units).
+                            </span>
+                        </div>
+                    </div>
+                    <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.8rem; font-weight: 600; color: #78350f; margin-top: 0.25rem;">
+                        <input type="checkbox" name="sync_existing_alerts" value="1" style="width: 15px; height: 15px; accent-color: #d97706;">
+                        <span>Also apply this quantity limit to all existing products &amp; spare parts</span>
+                    </label>
+                </div>
+            </div>
         </div>
 
         <div style="padding: 1.25rem 1.5rem; background: #f8fafc; border-top: 1px solid var(--surface-border); display: flex; justify-content: flex-end; gap: 0.75rem; align-items: center;">

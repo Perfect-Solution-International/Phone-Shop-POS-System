@@ -172,9 +172,9 @@
     @endif
 </div>
 
-<!-- Modal: Dispatch Transfer -->
+<!-- Modal: Dispatch Transfer (Multi-Item) -->
 <div class="modal-backdrop" id="transferModal">
-    <div class="modal-box" style="max-width: 540px;">
+    <div class="modal-box" style="max-width: 680px;">
         <div class="modal-header">
             <h3>Dispatch Branch Stock Transfer</h3>
             <button type="button" class="modal-close" onclick="closeModal('transferModal')">&times;</button>
@@ -185,7 +185,7 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label>Source Branch (From) *</label>
-                        <select name="from_outlet_id" id="selFromOutlet" class="form-control" required>
+                        <select name="from_outlet_id" id="selFromOutlet" class="form-control" required onchange="refreshTransferItemOptions()">
                             @foreach($outlets as $out)
                                 <option value="{{ $out->id }}" {{ (session('active_outlet_id') == $out->id) ? 'selected' : '' }}>{{ $out->name }}</option>
                             @endforeach
@@ -193,7 +193,7 @@
                     </div>
                     <div class="form-group">
                         <label>Destination Branch (To) *</label>
-                        <select name="to_outlet_id" class="form-control" required>
+                        <select name="to_outlet_id" id="selToOutlet" class="form-control" required>
                             <option value="">— Select Destination —</option>
                             @foreach($outlets as $out)
                                 <option value="{{ $out->id }}">{{ $out->name }}</option>
@@ -202,40 +202,13 @@
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label>Transfer Category *</label>
-                    <select name="item_type" id="selTransferType" class="form-control" required onchange="toggleTransferItemType(this.value)">
-                        <option value="phone" selected>Serialized Mobile Phone (By IMEI)</option>
-                        <option value="product">Accessories / Products (By Quantity)</option>
-                    </select>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+                    <label style="margin: 0; font-weight: 700;">Items to Transfer *</label>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="addTransferItemRow()">+ Add Another Item</button>
                 </div>
 
-                <!-- Phone Item Selection -->
-                <div class="form-group" id="divTransferPhone">
-                    <label>Select In-Stock Phone *</label>
-                    <select name="phone_device_id" class="form-control">
-                        <option value="">— Select Available Phone —</option>
-                        @foreach($availablePhones as $p)
-                            <option value="{{ $p->id }}">{{ $p->brand }} {{ $p->model }} (IMEI: {{ $p->imei_1 }}) &bull; {{ $p->color }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <!-- Product Item Selection -->
-                <div id="divTransferProduct" style="display: none;">
-                    <div class="form-group">
-                        <label>Select Accessory / Product *</label>
-                        <select name="product_id" class="form-control">
-                            <option value="">— Select Product —</option>
-                            @foreach($availableProducts as $prod)
-                                <option value="{{ $prod->id }}">{{ $prod->name }} (Available: {{ $prod->quantity }})</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Quantity to Transfer *</label>
-                        <input type="number" name="quantity" class="form-control" value="1" min="1">
-                    </div>
+                <div id="transferItemsContainer" style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem;">
+                    <!-- Rows rendered via JS -->
                 </div>
 
                 <div class="form-group" style="margin-bottom: 0;">
@@ -272,11 +245,154 @@
 </div>
 
 @push('scripts')
+@php
+    $phonesJson = $availablePhones->map(function ($p) {
+        return [
+            'id' => $p->id,
+            'outlet_id' => $p->outlet_id,
+            'label' => trim("{$p->brand} {$p->model} (IMEI: {$p->imei_1})" . ($p->color ? " • {$p->color}" : '')),
+        ];
+    })->values();
+
+    $productsJson = $availableProducts->map(function ($prod) use ($outlets) {
+        $stocks = [];
+        foreach ($outlets as $out) {
+            $stocks[$out->id] = $prod->stockForOutlet($out->id);
+        }
+        return [
+            'id' => $prod->id,
+            'name' => $prod->name,
+            'total_stock' => (int) $prod->stock_quantity,
+            'outlet_stocks' => $stocks,
+        ];
+    })->values();
+@endphp
 <script>
-    function toggleTransferItemType(type) {
-        document.getElementById('divTransferPhone').style.display = type === 'phone' ? 'block' : 'none';
-        document.getElementById('divTransferProduct').style.display = type === 'product' ? 'block' : 'none';
+    const TRANSFER_PHONES = @json($phonesJson);
+    const TRANSFER_PRODUCTS = @json($productsJson);
+    let transferRowIndex = 0;
+
+    function buildPhoneOptionsHtml(fromOutletId, selectedId) {
+        let html = '<option value="">— Select Available Phone —</option>';
+        TRANSFER_PHONES.forEach(p => {
+            if (!fromOutletId || !p.outlet_id || String(p.outlet_id) === String(fromOutletId)) {
+                const sel = String(p.id) === String(selectedId || '') ? 'selected' : '';
+                html += `<option value="${p.id}" ${sel}>${p.label}</option>`;
+            }
+        });
+        return html;
     }
+
+    function buildProductOptionsHtml(fromOutletId, selectedId) {
+        let html = '<option value="">— Select Product —</option>';
+        TRANSFER_PRODUCTS.forEach(prod => {
+            const avail = fromOutletId && prod.outlet_stocks && (fromOutletId in prod.outlet_stocks)
+                ? prod.outlet_stocks[fromOutletId]
+                : prod.total_stock;
+            if (avail > 0) {
+                const sel = String(prod.id) === String(selectedId || '') ? 'selected' : '';
+                html += `<option value="${prod.id}" data-avail="${avail}" ${sel}>${prod.name} (Branch Stock: ${avail})</option>`;
+            }
+        });
+        return html;
+    }
+
+    function addTransferItemRow() {
+        const container = document.getElementById('transferItemsContainer');
+        const idx = transferRowIndex++;
+        const fromOutletId = document.getElementById('selFromOutlet').value;
+
+        const row = document.createElement('div');
+        row.className = 'transfer-item-row';
+        row.style.cssText = 'border: 1px solid var(--surface-border, #e2e8f0); border-radius: 10px; padding: 0.75rem; background: var(--surface-subtle, #f8fafc);';
+        row.innerHTML = `
+            <div style="display: grid; grid-template-columns: 165px 1fr auto; gap: 0.6rem; align-items: end;">
+                <div>
+                    <label style="font-size: 0.72rem; font-weight: 700;">Type</label>
+                    <select name="items[${idx}][item_type]" class="form-control transfer-type-select" onchange="onTransferRowTypeChange(this)">
+                        <option value="phone" selected>Phone (IMEI)</option>
+                        <option value="product">Accessory / Product</option>
+                    </select>
+                </div>
+                <div class="transfer-phone-wrap">
+                    <label style="font-size: 0.72rem; font-weight: 700;">In-Stock Phone *</label>
+                    <select name="items[${idx}][phone_device_id]" class="form-control transfer-phone-select" required>
+                        ${buildPhoneOptionsHtml(fromOutletId)}
+                    </select>
+                </div>
+                <div class="transfer-product-wrap" style="display: none;">
+                    <div style="display: grid; grid-template-columns: 1fr 90px; gap: 0.5rem;">
+                        <div>
+                            <label style="font-size: 0.72rem; font-weight: 700;">Product *</label>
+                            <select name="items[${idx}][product_id]" class="form-control transfer-product-select" onchange="onTransferProductChange(this)">
+                                ${buildProductOptionsHtml(fromOutletId)}
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.72rem; font-weight: 700;">Qty *</label>
+                            <input type="number" name="items[${idx}][quantity]" class="form-control transfer-qty-input" value="1" min="1">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="removeTransferItemRow(this)" title="Remove item" style="padding: 0.45rem 0.6rem;">&times;</button>
+                </div>
+            </div>
+        `;
+        container.appendChild(row);
+    }
+
+    function removeTransferItemRow(btn) {
+        const container = document.getElementById('transferItemsContainer');
+        if (container.querySelectorAll('.transfer-item-row').length <= 1) {
+            return;
+        }
+        btn.closest('.transfer-item-row').remove();
+    }
+
+    function onTransferRowTypeChange(selectEl) {
+        const row = selectEl.closest('.transfer-item-row');
+        const isPhone = selectEl.value === 'phone';
+        const phoneWrap = row.querySelector('.transfer-phone-wrap');
+        const prodWrap = row.querySelector('.transfer-product-wrap');
+        const phoneSelect = row.querySelector('.transfer-phone-select');
+        const prodSelect = row.querySelector('.transfer-product-select');
+
+        phoneWrap.style.display = isPhone ? 'block' : 'none';
+        prodWrap.style.display = isPhone ? 'none' : 'block';
+        phoneSelect.required = isPhone;
+        prodSelect.required = !isPhone;
+    }
+
+    function onTransferProductChange(selectEl) {
+        const opt = selectEl.options[selectEl.selectedIndex];
+        const avail = opt ? parseInt(opt.getAttribute('data-avail') || '0', 10) : 0;
+        const qtyInput = selectEl.closest('.transfer-product-wrap').querySelector('.transfer-qty-input');
+        if (avail > 0) {
+            qtyInput.max = avail;
+            if (parseInt(qtyInput.value || '1', 10) > avail) {
+                qtyInput.value = avail;
+            }
+        } else {
+            qtyInput.removeAttribute('max');
+        }
+    }
+
+    function refreshTransferItemOptions() {
+        const fromOutletId = document.getElementById('selFromOutlet').value;
+        document.querySelectorAll('.transfer-item-row').forEach(row => {
+            const phoneSelect = row.querySelector('.transfer-phone-select');
+            const prodSelect = row.querySelector('.transfer-product-select');
+            phoneSelect.innerHTML = buildPhoneOptionsHtml(fromOutletId, phoneSelect.value);
+            prodSelect.innerHTML = buildProductOptionsHtml(fromOutletId, prodSelect.value);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        if (document.getElementById('transferItemsContainer').children.length === 0) {
+            addTransferItemRow();
+        }
+    });
 
     function viewTransferChallan(trf) {
         const c = document.getElementById('challanContent');

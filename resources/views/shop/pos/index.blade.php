@@ -649,6 +649,208 @@
         padding: 0.3rem 0.65rem;
     }
 
+    /* ==========================================================================
+       POS DARK MODE HARMONIZED THEME
+       ========================================================================== */
+    [data-theme="dark"] .pos-workspace-bar {
+        background: #111827 !important;
+        border-color: #1f2937 !important;
+        color: #e2e8f0 !important;
+    }
+    [data-theme="dark"] .pos-workspace-bar strong {
+        color: #f8fafc !important;
+    }
+    [data-theme="dark"] .latest-sale-banner {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(15, 23, 42, 0.96) 100%) !important;
+        border-color: rgba(16, 185, 129, 0.35) !important;
+        color: #d1fae5 !important;
+    }
+    [data-theme="dark"] .latest-sale-banner #latestSaleText {
+        color: #e2e8f0 !important;
+    }
+    [data-theme="dark"] .latest-sale-banner #latestSaleText strong {
+        color: #ffffff !important;
+    }
+    [data-theme="dark"] .latest-sale-banner .latest-sale-buyer {
+        background: rgba(16, 185, 129, 0.22) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(52, 211, 153, 0.4) !important;
+    }
+    [data-theme="dark"] .latest-sale-banner .latest-sale-amount {
+        color: #34d399 !important;
+    }
+    [data-theme="dark"] .latest-sale-banner .latest-sale-live-pill {
+        background: rgba(16, 185, 129, 0.16) !important;
+        color: #34d399 !important;
+        border-color: rgba(52, 211, 153, 0.35) !important;
+    }
+    [data-theme="dark"] .latest-sale-banner .badge {
+        background: #059669 !important;
+        color: #ffffff !important;
+        border-color: #10b981 !important;
+    }
+    [data-theme="dark"] .pos-live-terminal-badge {
+        background: rgba(99, 102, 241, 0.18) !important;
+        color: #a5b4fc !important;
+        border: 1px solid rgba(99, 102, 241, 0.35) !important;
+    }
+    [data-theme="dark"] .pos-sell-hint-pill {
+        background: rgba(16, 185, 129, 0.14) !important;
+        border-color: rgba(16, 185, 129, 0.3) !important;
+        color: #a7f3d0 !important;
+    }
+    [data-theme="dark"] .pos-sell-hint-pill strong {
+        color: #34d399 !important;
+    }
+    [data-theme="dark"] .pos-catalog,
+    [data-theme="dark"] .pos-catalog-header,
+    [data-theme="dark"] .pos-filter-subbar {
+        background: #111827 !important;
+        border-color: #1f2937 !important;
+    }
+    [data-theme="dark"] .pos-category-select,
+    [data-theme="dark"] .search-input-shell input {
+        background: #0f172a !important;
+        border-color: #334155 !important;
+        color: #f8fafc !important;
+    }
+    [data-theme="dark"] .pos-tabs {
+        background: #0f172a !important;
+        border-color: #1f2937 !important;
+    }
+    [data-theme="dark"] .pos-tab {
+        color: #94a3b8 !important;
+    }
+    [data-theme="dark"] .pos-tab:hover {
+        color: #f8fafc !important;
+        background: rgba(30, 41, 59, 0.7) !important;
+    }
+    [data-theme="dark"] .pos-tab.active {
+        background: #1e293b !important;
+        color: #818cf8 !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+    }
+    [data-theme="dark"] .filter-pill {
+        background: #0f172a !important;
+        border-color: #334155 !important;
+        color: #cbd5e1 !important;
+    }
+    [data-theme="dark"] .filter-pill:hover {
+        background: #1e293b !important;
+        color: #ffffff !important;
+    }
+    [data-theme="dark"] .pos-items-grid {
+        background: #0b1120 !important;
+    }
+    [data-theme="dark"] .pos-item-card {
+        background: #111827 !important;
+        border-color: #1f2937 !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+    }
+    [data-theme="dark"] .pos-item-card:hover {
+        border-color: #6366f1 !important;
+        box-shadow: 0 10px 24px -4px rgba(99, 102, 241, 0.22) !important;
+    }
+    [data-theme="dark"] .pos-item-card.item-sold {
+        background: #0f172a !important;
+        border-color: #1e293b !important;
+    }
+    [data-theme="dark"] .pos-item-brand {
+        background: rgba(59, 130, 246, 0.14) !important;
+        border-color: rgba(59, 130, 246, 0.3) !important;
+        color: #60a5fa !important;
+    }
+    [data-theme="dark"] .badge-status-instock {
+        background: rgba(16, 185, 129, 0.14) !important;
+        border-color: rgba(16, 185, 129, 0.32) !important;
+        color: #34d399 !important;
+    }
+    [data-theme="dark"] .badge-status-sold {
+        background: rgba(239, 68, 68, 0.14) !important;
+        border-color: rgba(239, 68, 68, 0.32) !important;
+        color: #f87171 !important;
+    }
+    [data-theme="dark"] .pos-card-model,
+    [data-theme="dark"] .pos-item-price-val {
+        color: #f8fafc !important;
+    }
+    [data-theme="dark"] .spec-outline-chip {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+        color: #cbd5e1 !important;
+    }
+    [data-theme="dark"] .spec-chip-storage {
+        background: #1e293b !important;
+        border-color: #475569 !important;
+        color: #f8fafc !important;
+    }
+    [data-theme="dark"] .spec-chip-new {
+        background: rgba(16, 185, 129, 0.14) !important;
+        border-color: rgba(16, 185, 129, 0.32) !important;
+        color: #34d399 !important;
+    }
+    [data-theme="dark"] .spec-chip-used {
+        background: rgba(245, 158, 11, 0.14) !important;
+        border-color: rgba(245, 158, 11, 0.32) !important;
+        color: #fbbf24 !important;
+    }
+    [data-theme="dark"] .spec-chip-refurb {
+        background: rgba(139, 92, 246, 0.14) !important;
+        border-color: rgba(139, 92, 246, 0.32) !important;
+        color: #a78bfa !important;
+    }
+    [data-theme="dark"] .pos-imei-chip {
+        background: #0f172a !important;
+        border-color: #334155 !important;
+    }
+    [data-theme="dark"] .pos-imei-chip:hover {
+        background: #1e293b !important;
+        border-color: #38bdf8 !important;
+    }
+    [data-theme="dark"] .pos-imei-label {
+        color: #94a3b8 !important;
+    }
+    [data-theme="dark"] .pos-imei-val {
+        color: #38bdf8 !important;
+    }
+    [data-theme="dark"] .phone-buyer-box {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+    }
+    [data-theme="dark"] .phone-buyer-name-row {
+        color: #f8fafc !important;
+    }
+    [data-theme="dark"] .phone-buyer-inv {
+        background: #0f172a !important;
+        border-color: #334155 !important;
+        color: #94a3b8 !important;
+    }
+    [data-theme="dark"] .phone-buyer-contact {
+        color: #60a5fa !important;
+    }
+    [data-theme="dark"] .pos-item-footer {
+        border-top-color: #1f2937 !important;
+    }
+    [data-theme="dark"] .btn-out-of-stock {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+        color: #94a3b8 !important;
+    }
+    [data-theme="dark"] .modal-box-modern {
+        background: #111827 !important;
+        border-color: #1f2937 !important;
+        color: #e2e8f0 !important;
+    }
+    [data-theme="dark"] .qs-modal-header {
+        border-bottom-color: #1f2937 !important;
+    }
+    [data-theme="dark"] .qs-close-btn,
+    [data-theme="dark"] .qs-wizard-steps {
+        background: #0f172a !important;
+        border-color: #334155 !important;
+        color: #cbd5e1 !important;
+    }
+
     .qs-step-indicator {
         display: flex;
         align-items: center;
@@ -709,8 +911,8 @@
 
     /* Hero Product Card in Modal */
     .qs-product-hero {
-        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-        border: 1.5px solid #e2e8f0;
+        background: var(--surface-bg, #f8fafc);
+        border: 1.5px solid var(--surface-border, #e2e8f0);
         border-radius: 11px;
         padding: 0.55rem 0.85rem;
         margin-bottom: 0.55rem;
@@ -738,13 +940,13 @@
         align-items: center;
         margin-top: 0.45rem;
         padding-top: 0.45rem;
-        border-top: 1px dashed #cbd5e1;
+        border-top: 1px dashed var(--surface-border, #cbd5e1);
     }
 
     /* Customer Details Card */
     .qs-customer-card {
-        background: #ffffff;
-        border: 1.5px solid #e2e8f0;
+        background: var(--surface-card, #ffffff);
+        border: 1.5px solid var(--surface-border, #e2e8f0);
         border-radius: 11px;
         padding: 0.6rem 0.85rem;
         margin-bottom: 0.55rem;
@@ -767,7 +969,7 @@
     .qs-input-label {
         font-size: 0.7rem;
         font-weight: 750;
-        color: #475569;
+        color: var(--text-muted, #475569);
         display: flex;
         align-items: center;
         gap: 0.2rem;
@@ -1029,12 +1231,12 @@
         justify-content: flex-end;
         align-items: center;
         gap: 0.5rem;
-        border-top: 1px solid #f1f5f9;
+        border-top: 1px solid var(--surface-border, #f1f5f9);
         padding-top: 0.6rem;
         margin-top: 0.45rem;
         position: sticky;
         bottom: -0.95rem;
-        background: #ffffff;
+        background: var(--surface-card, #ffffff);
         padding-bottom: 0.25rem;
         z-index: 10;
     }
@@ -1045,16 +1247,43 @@
         border-radius: 8px;
         font-weight: 700;
         font-size: 0.825rem;
-        background: #f8fafc;
-        border: 1.5px solid #e2e8f0;
-        color: #475569;
+        background: var(--surface-bg, #f8fafc);
+        border: 1.5px solid var(--surface-border, #e2e8f0);
+        color: var(--text-body, #475569);
         cursor: pointer;
         transition: all 0.18s ease;
     }
 
     .qs-btn-cancel:hover {
-        background: #f1f5f9;
-        color: #0f172a;
+        background: var(--surface-border, #f1f5f9);
+        color: var(--text-heading, #0f172a);
+    }
+
+    [data-theme="dark"] #quickSellModal .modal-box-modern {
+        background: #111827 !important;
+        border-color: #1f2937 !important;
+        color: #f8fafc !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-product-hero,
+    [data-theme="dark"] #quickSellModal .qs-customer-card,
+    [data-theme="dark"] #quickSellModal #qsCustomItemBox,
+    [data-theme="dark"] #quickSellModal #qsQtyRow {
+        background: #0f172a !important;
+        border-color: #1e293b !important;
+        color: #f8fafc !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-modal-footer {
+        background: #111827 !important;
+        border-top-color: #1f2937 !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-btn-cancel {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+        color: #e2e8f0 !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-input-label,
+    [data-theme="dark"] #quickSellModal label {
+        color: #cbd5e1 !important;
     }
 
     .qs-btn-confirm {
@@ -1097,6 +1326,17 @@
     }
 
     @media (max-width: 640px) {
+        .pos-workspace-bar {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.65rem;
+            padding: 0.75rem;
+        }
+        #posTillSwitchForm,
+        #posTillSwitchForm select {
+            width: 100%;
+            max-width: 100% !important;
+        }
         .pos-items-grid {
             grid-template-columns: 1fr;
             padding: 0.85rem;
@@ -1107,6 +1347,12 @@
         }
         .pos-category-select {
             max-width: 100%;
+        }
+        .modal-box-modern {
+            width: 96vw !important;
+            max-width: 96vw !important;
+            max-height: 92dvh;
+            overflow-y: auto;
         }
     }
 </style>
@@ -1123,10 +1369,17 @@
                 Active Counter: <strong style="color: #0f172a;">{{ session('active_outlet_name', auth()->user()->shop->mainOutlet->name ?? 'Main Branch') }}</strong>
             </span>
         </div>
-        <span class="badge" style="background: #eef2ff; color: #4f46e5; font-weight: 700; border-radius: 9999px; padding: 3px 10px;">Live POS Terminal</span>
+        <span class="badge pos-live-terminal-badge" style="background: #eef2ff; color: #4f46e5; font-weight: 700; border-radius: 9999px; padding: 3px 10px;">Live POS Terminal</span>
+        <span class="badge badge-info" style="font-weight: 700; border-radius: 9999px; padding: 3px 10px;">
+            Cashier: {{ auth()->user()->name }}
+        </span>
     </div>
 
     <div style="display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap;">
+        <button type="button" class="btn btn-success btn-sm" onclick="openQuickSellModal('custom', 0, 'Custom Sale / Quick Bill', 0, 9999)" style="border-radius: 8px; font-weight: 700; gap: 0.35rem;" title="Bill a customer directly without adding a product to inventory">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Custom Sale</span>
+        </button>
         <button type="button" class="btn btn-secondary btn-sm" onclick="openModal('recentSalesModal')" style="border-radius: 8px; font-weight: 650; gap: 0.45rem;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
             <span>Recent Invoices ({{ count($recentSales) }})</span>
@@ -1149,14 +1402,14 @@
             @php $ls = $recentSales->first(); @endphp
             <span id="latestSaleText" style="color: #14532d; font-weight: 650; font-size: 0.85rem;">
                 <strong>{{ $ls->items->first()?->item_name ?? 'Device' }}</strong> sold to 
-                <strong style="background: #dcfce7; padding: 2px 7px; border-radius: 5px; color: #0f172a;">{{ $ls->customer->name ?? 'Walk-in Customer' }}</strong> 
-                ({{ $ls->customer->phone ?? 'Counter' }}) &bull; Total: <span style="font-weight: 850; color: #047857;">LKR {{ number_format($ls->total_amount, 2) }}</span>
+                <strong class="latest-sale-buyer" style="background: #dcfce7; padding: 2px 7px; border-radius: 5px; color: #0f172a;">{{ $ls->customer->name ?? 'Walk-in Customer' }}</strong> 
+                ({{ $ls->customer->phone ?? 'Counter' }}) &bull; Total: <span class="latest-sale-amount" style="font-weight: 850; color: #047857;">LKR {{ number_format($ls->total_amount, 2) }}</span>
             </span>
         @else
             <span id="latestSaleText" style="color: #14532d; font-weight: 650;">-</span>
         @endif
     </div>
-    <span style="font-size: 0.72rem; color: #047857; font-weight: 800; background: #ffffff; padding: 0.25rem 0.75rem; border-radius: 9999px; border: 1px solid #86efac; display: inline-flex; align-items: center; gap: 0.3rem;">
+    <span class="latest-sale-live-pill" style="font-size: 0.72rem; color: #047857; font-weight: 800; background: #ffffff; padding: 0.25rem 0.75rem; border-radius: 9999px; border: 1px solid #86efac; display: inline-flex; align-items: center; gap: 0.3rem;">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
         Stock Deducted Live
     </span>
@@ -1214,7 +1467,7 @@
                     <span id="pillSoldText">Sold / Out (<span id="soldPhonesCount">{{ $phones->where('status', 'sold')->count() + $products->where('stock_quantity', '<=', 0)->count() }}</span>)</span>
                 </button>
             </div>
-            <div style="font-size: 0.72rem; color: #166534; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 0.25rem 0.65rem; border-radius: 8px;">
+            <div class="pos-sell-hint-pill" style="font-size: 0.72rem; color: #166534; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 0.25rem 0.65rem; border-radius: 8px;">
                 <span>Click</span>
                 <strong style="color: #047857; display: inline-flex; align-items: center; gap: 0.2rem;">
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
@@ -1461,9 +1714,23 @@
                     </div>
                 </div>
 
-                <!-- Quantity (for accessories) -->
-                <div id="qsQtyRow" style="display: none; margin-bottom: 0.55rem; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 0.5rem 0.8rem;">
-                    <label style="font-size: 0.72rem; font-weight: 800; color: #334155; margin-bottom: 0.25rem; display: block; text-transform: uppercase; letter-spacing: 0.03em;">Quantity Sold</label>
+                <!-- Custom Item / Price (when selling without inventory product) -->
+                <div id="qsCustomItemBox" style="display: none; margin-bottom: 0.55rem; background: var(--surface-card, #ffffff); border: 1.5px solid var(--surface-border, #e2e8f0); border-radius: 10px; padding: 0.65rem 0.8rem;">
+                    <div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 0.5rem;">
+                        <div>
+                            <label style="font-size: 0.72rem; font-weight: 800; color: var(--text-body, #334155); margin-bottom: 0.25rem; display: block; text-transform: uppercase; letter-spacing: 0.03em;">Item / Service Name *</label>
+                            <input type="text" id="qsCustomName" class="form-control" placeholder="e.g. Tempered Glass / Service" style="height: 34px; border-radius: 8px; font-weight: 650; font-size: 0.85rem;" oninput="document.getElementById('qsItemTitle').innerText = this.value.trim() || 'Custom Sale / Quick Bill'">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.72rem; font-weight: 800; color: var(--text-body, #334155); margin-bottom: 0.25rem; display: block; text-transform: uppercase; letter-spacing: 0.03em;">Unit Price (LKR) *</label>
+                            <input type="number" id="qsCustomPrice" class="form-control" min="0" step="0.01" placeholder="0.00" style="height: 34px; border-radius: 8px; font-weight: 750; font-size: 0.875rem;" oninput="currentQsUnitPrice = parseFloat(this.value) || 0; updateQsTotal();">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quantity (for accessories / custom items) -->
+                <div id="qsQtyRow" style="display: none; margin-bottom: 0.55rem; background: var(--surface-card, #ffffff); border: 1.5px solid var(--surface-border, #e2e8f0); border-radius: 10px; padding: 0.5rem 0.8rem;">
+                    <label style="font-size: 0.72rem; font-weight: 800; color: var(--text-body, #334155); margin-bottom: 0.25rem; display: block; text-transform: uppercase; letter-spacing: 0.03em;">Quantity Sold</label>
                     <input type="number" id="qsQuantity" class="form-control" value="1" min="1" style="height: 34px; border-radius: 8px; font-weight: 750; font-size: 0.875rem;" oninput="updateQsTotal()">
                     <div id="qsStockHint" style="font-size: 0.7rem; color: #64748b; margin-top: 2px;"></div>
                 </div>
@@ -2267,9 +2534,23 @@
         currentQsUnitPrice = parseFloat(price);
         currentQsMaxStock = maxQty;
 
+        const customBox = document.getElementById('qsCustomItemBox');
+        const customNameInp = document.getElementById('qsCustomName');
+        const customPriceInp = document.getElementById('qsCustomPrice');
+        if (customBox) {
+            customBox.style.display = type === 'custom' ? 'block' : 'none';
+        }
+        if (customNameInp) customNameInp.value = '';
+        if (customPriceInp) customPriceInp.value = '';
+
         const qtyRow = document.getElementById('qsQtyRow');
         const qtyInp = document.getElementById('qsQuantity');
-        if (type === 'product' && maxQty > 1) {
+        if (type === 'custom') {
+            qtyRow.style.display = 'block';
+            qtyInp.removeAttribute('max');
+            qtyInp.value = 1;
+            document.getElementById('qsStockHint').innerText = 'Custom item / service — no inventory product required.';
+        } else if (type === 'product' && maxQty > 1) {
             qtyRow.style.display = 'block';
             qtyInp.max = maxQty;
             qtyInp.value = 1;
@@ -2316,7 +2597,13 @@
         }
 
         document.getElementById('quickSellModal').classList.add('open');
-        setTimeout(() => document.getElementById('qsCustName')?.focus(), 150);
+        setTimeout(() => {
+            if (type === 'custom') {
+                document.getElementById('qsCustomName')?.focus();
+            } else {
+                document.getElementById('qsCustName')?.focus();
+            }
+        }, 150);
     }
 
     function handleQsBankSlipSelected(input) {
@@ -2391,14 +2678,22 @@
         document.getElementById('quickSellModal').classList.remove('open');
     }
 
+    let isQuickSellSubmitting = false;
+
     async function submitQuickSell(e) {
         e.preventDefault();
+
+        if (isQuickSellSubmitting) {
+            return;
+        }
 
         // If currently in step 1, advance to step 2 first
         if (currentQsStep === 1) {
             goToQsStep2();
             return;
         }
+
+        isQuickSellSubmitting = true;
 
         const type = document.getElementById('qsItemType').value;
         const id = parseInt(document.getElementById('qsItemId').value);
@@ -2430,7 +2725,18 @@
         if (custAddress) formData.append('customer_address', custAddress);
         formData.append('discount_amount', '0');
 
-        if (type === 'product') {
+        if (type === 'custom') {
+            const customName = (document.getElementById('qsCustomName')?.value || '').trim() || 'Custom Item';
+            const customPrice = parseFloat(document.getElementById('qsCustomPrice')?.value || '0');
+            if (isNaN(customPrice) || customPrice < 0) {
+                alert('Please enter a valid unit price.');
+                btn.disabled = false;
+                btn.innerText = 'Complete';
+                return;
+            }
+            currentQsUnitPrice = customPrice;
+            formData.append('items[0][item_name]', customName);
+        } else if (type === 'product') {
             formData.append('items[0][product_id]', id);
         } else {
             formData.append('items[0][phone_device_id]', id);
@@ -2471,7 +2777,84 @@
             }
         }
 
+        function buildOfflineReceiptSale(offlineInvoice, custName, custPhone, totalAmount, qty, paymentMethod) {
+            return {
+                id: offlineInvoice,
+                invoice_number: offlineInvoice,
+                sale_date: new Date().toISOString(),
+                total_amount: totalAmount,
+                discount_amount: 0,
+                payment_status: 'paid',
+                offline_pending: true,
+                customer: { name: custName, phone: custPhone },
+                items: [{
+                    item_name: document.getElementById('qsItemTitle')?.innerText || 'POS Item',
+                    quantity: qty,
+                    unit_price: currentQsUnitPrice,
+                    total_price: totalAmount
+                }],
+                payments: [{ payment_method: paymentMethod, amount: totalAmount }]
+            };
+        }
+
+        function applySaleSuccessToPosUi(sale, type, id, qty, custName, custPhone, totalAmount) {
+            if (type === 'phone') {
+                const card = document.getElementById('phoneCard' + id);
+                const badge = document.getElementById('phoneBadge' + id);
+                const sellBtn = document.getElementById('phoneSellBtn' + id);
+                const buyerBox = document.getElementById('phoneBuyerBox' + id);
+                const buyerName = document.getElementById('phoneBuyerName' + id);
+                const buyerPhone = document.getElementById('phoneBuyerPhone' + id);
+
+                if (card) card.classList.add('item-sold');
+                if (badge) {
+                    badge.className = 'badge-status-sold';
+                    badge.innerHTML = '<span class="status-dot-sold"></span> Sold';
+                }
+                if (sellBtn) sellBtn.outerHTML = '<span class="btn-out-of-stock">Sold Out</span>';
+                if (buyerBox) {
+                    buyerBox.style.display = 'block';
+                    if (buyerName) buyerName.innerText = custName;
+                    if (buyerPhone) buyerPhone.innerText = custPhone;
+                }
+            } else if (type === 'product') {
+                const stockBadge = document.getElementById('prodStockBadge' + id);
+                const sellBtn = document.getElementById('prodSellBtn' + id);
+                const card = document.getElementById('prodCard' + id);
+                const remaining = currentQsMaxStock - qty;
+                if (stockBadge) {
+                    if (remaining <= 0) {
+                        stockBadge.className = 'badge-status-sold';
+                        stockBadge.innerHTML = '<span class="status-dot-sold"></span> Out of Stock';
+                        if (sellBtn) sellBtn.outerHTML = '<span class="btn-out-of-stock">Out of Stock</span>';
+                        if (card) card.classList.add('item-sold');
+                    } else {
+                        stockBadge.className = 'badge-status-instock';
+                        stockBadge.innerHTML = '<span class="status-dot-green"></span> ' + remaining + ' units';
+                    }
+                }
+            }
+
+            updateStockCounts();
+            salesMap[sale.id] = sale;
+
+            const banner = document.getElementById('latestSaleBanner');
+            const bannerText = document.getElementById('latestSaleText');
+            if (banner && bannerText) {
+                banner.style.display = 'flex';
+                const offlineTag = sale.offline_pending ? ' <span class="badge" style="background:#f59e0b;color:#fff;margin-left:4px;">OFFLINE QUEUED</span>' : '';
+                bannerText.innerHTML = `<strong>${sale.items && sale.items[0] ? sale.items[0].item_name : 'Item'}</strong> sold to <strong class="latest-sale-buyer" style="background: #dcfce7; padding: 2px 7px; border-radius: 5px; color: #0f172a;">${custName}</strong> (${custPhone}) &bull; Total: <span class="latest-sale-amount" style="font-weight: 850; color: #047857;">LKR ${totalAmount.toLocaleString('en-US', {minimumFractionDigits: 2})}</span>${offlineTag}`;
+            }
+
+            closeQuickSellModal();
+            showReceipt(sale, cashTendered, changeAmount);
+        }
+
         try {
+            if (!navigator.onLine) {
+                throw new TypeError('Offline');
+            }
+
             const res = await fetch("{{ route('shop.pos.checkout') }}", {
                 method: 'POST',
                 headers: {
@@ -2486,75 +2869,30 @@
                 throw new Error(data.message || 'Error processing sale.');
             }
 
-            // 1. Immediately deduct stock on screen and display buyer details
-            if (type === 'phone') {
-                const card = document.getElementById('phoneCard' + id);
-                const badge = document.getElementById('phoneBadge' + id);
-                const sellBtn = document.getElementById('phoneSellBtn' + id);
-                const buyerBox = document.getElementById('phoneBuyerBox' + id);
-                const buyerName = document.getElementById('phoneBuyerName' + id);
-                const buyerPhone = document.getElementById('phoneBuyerPhone' + id);
-
-                if (card) {
-                    card.classList.add('item-sold');
-                }
-                if (badge) {
-                    badge.className = 'badge-status-sold';
-                    badge.innerHTML = '<span class="status-dot-sold"></span> Sold';
-                }
-                if (sellBtn) {
-                    sellBtn.outerHTML = '<span class="btn-out-of-stock">Sold Out</span>';
-                }
-                if (buyerBox) {
-                    buyerBox.style.display = 'block';
-                    if (buyerName) buyerName.innerText = custName;
-                    if (buyerPhone) buyerPhone.innerText = custPhone;
-                }
-            } else {
-                // Accessory stock decrement
-                const stockBadge = document.getElementById('prodStockBadge' + id);
-                const sellBtn = document.getElementById('prodSellBtn' + id);
-                const card = document.getElementById('prodCard' + id);
-                const remaining = currentQsMaxStock - qty;
-                if (stockBadge) {
-                    if (remaining <= 0) {
-                        stockBadge.className = 'badge-status-sold';
-                        stockBadge.innerHTML = '<span class="status-dot-sold"></span> Out of Stock';
-                        if (sellBtn) sellBtn.outerHTML = '<span class="btn-out-of-stock">Out of Stock</span>';
-                        if (card) {
-                            card.classList.add('item-sold');
-                        }
-                    } else {
-                        stockBadge.className = 'badge-status-instock';
-                        stockBadge.innerHTML = '<span class="status-dot-green"></span> ' + remaining + ' units';
-                    }
-                }
-            }
-
-            // Update Counts
-            updateStockCounts();
-
-            // 2. Cache sale data
-            const sale = data.sale;
-            salesMap[sale.id] = sale;
-
-            // 3. Update top banner
-            const banner = document.getElementById('latestSaleBanner');
-            const bannerText = document.getElementById('latestSaleText');
-            if (banner && bannerText) {
-                banner.style.display = 'flex';
-                bannerText.innerHTML = `<strong>${sale.items && sale.items[0] ? sale.items[0].item_name : 'Item'}</strong> sold to <strong style="background: #dcfce7; padding: 2px 7px; border-radius: 5px; color: #0f172a;">${custName}</strong> (${custPhone}) &bull; Total: <span style="font-weight: 850; color: #047857;">LKR ${(currentQsUnitPrice * qty).toLocaleString('en-US', {minimumFractionDigits: 2})}</span>`;
-            }
-
-            // 4. Close Sell Modal
-            closeQuickSellModal();
-
-            // 5. Render Invoice Receipt Modal with change calculation
-            showReceipt(sale, cashTendered, changeAmount);
-
+            applySaleSuccessToPosUi(data.sale, type, id, qty, custName, custPhone, totalAmount);
         } catch (err) {
-            alert(err.message || 'Transaction could not be processed.');
+            if (!navigator.onLine || err.name === 'TypeError' || err.message === 'Offline') {
+                const fields = {};
+                formData.forEach((val, key) => {
+                    if (typeof val === 'string') {
+                        fields[key] = val;
+                    }
+                });
+                const offlineInv = 'OFFLINE-' + Date.now().toString().slice(-6);
+                if (window.posOfflineSync) {
+                    window.posOfflineSync.enqueue({
+                        offline_invoice: offlineInv,
+                        created_at: new Date().toISOString(),
+                        fields: fields
+                    });
+                }
+                const offlineSale = buildOfflineReceiptSale(offlineInv, custName, custPhone, totalAmount, qty, paymentMethod);
+                applySaleSuccessToPosUi(offlineSale, type, id, qty, custName, custPhone, totalAmount);
+            } else {
+                alert(err.message || 'Transaction could not be processed.');
+            }
         } finally {
+            isQuickSellSubmitting = false;
             btn.disabled = false;
             btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Complete</span>';
         }

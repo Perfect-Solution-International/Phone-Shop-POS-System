@@ -2,6 +2,7 @@
 
 namespace App\Services\Payment;
 
+use App\Services\Payment\Adapters\PayHerePaymentGatewayAdapter;
 use App\Services\Payment\Adapters\SandboxPaymentGatewayAdapter;
 use App\Services\Payment\Contracts\PaymentGatewayInterface;
 use InvalidArgumentException;
@@ -34,6 +35,7 @@ class PaymentGatewayManager
     {
         return match ($name) {
             'sandbox' => new SandboxPaymentGatewayAdapter(),
+            'payhere' => new PayHerePaymentGatewayAdapter(),
             default => throw new InvalidArgumentException("Unsupported payment gateway driver [{$name}]."),
         };
     }

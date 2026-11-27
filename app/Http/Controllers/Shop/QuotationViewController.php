@@ -182,7 +182,8 @@ class QuotationViewController extends Controller
 
                 // Decrement stock
                 if ($item->product_id && $item->product) {
-                    $item->product->decrement('stock_quantity', $item->quantity);
+                    $activeOutletId = session('active_outlet_id') ?: auth()->user()?->outlet_id;
+                    $item->product->adjustStockForOutlet($activeOutletId ? (int) $activeOutletId : null, -$item->quantity);
                 } elseif ($item->phone_device_id && $item->phoneDevice) {
                     $item->phoneDevice->update([
                         'status' => 'Sold',

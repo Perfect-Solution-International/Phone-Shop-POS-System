@@ -80,7 +80,8 @@ class InventoryMovementViewController extends Controller
 
         if ($data['item_type'] === 'product') {
             $product = Product::findOrFail($data['item_id']);
-            $product->increment('stock_quantity', $qty);
+            $activeOutletId = session('active_outlet_id') ?: auth()->user()?->outlet_id;
+            $product->adjustStockForOutlet($activeOutletId ? (int) $activeOutletId : null, $qty);
 
             StockMovement::create([
                 'shop_id' => $shopId,

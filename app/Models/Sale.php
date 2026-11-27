@@ -16,6 +16,7 @@ class Sale extends Model
         'outlet_id',
         'customer_id',
         'user_id',
+        'till_id',
         'invoice_number',
         'sale_date',
         'subtotal',
@@ -65,6 +66,11 @@ class Sale extends Model
     public function cashier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function till(): BelongsTo
+    {
+        return $this->belongsTo(CashierTill::class, 'till_id');
     }
 
     public function items(): HasMany

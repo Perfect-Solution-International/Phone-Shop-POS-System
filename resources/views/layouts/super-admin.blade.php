@@ -6,6 +6,13 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Super Admin') — {{ config('app.name', 'SaaS Phone Shop POS System') }} Platform</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <script>
+        (function() {
+            if (localStorage.getItem('pos_theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
 
     <style>
         :root {
@@ -19,8 +26,8 @@
             --surface-bg: #f8fafc;
             --surface-border: #e2e8f0;
             --text-heading: #0f172a;
-            --text-body: #334155;
-            --text-muted: #64748b;
+            --text-body: #1e293b;
+            --text-muted: #475569;
             --color-success: #10b981;
             --color-warning: #f59e0b;
             --color-danger: #ef4444;
@@ -30,6 +37,279 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+
+        /* Light / Dark Theme Overrides */
+        [data-theme="dark"] {
+            --surface-card: #111827;
+            --surface-bg: #0b1120;
+            --surface-border: #1f2937;
+            --text-heading: #f8fafc;
+            --text-body: #e2e8f0;
+            --text-muted: #cbd5e1;
+            color-scheme: dark;
+        }
+        html:not([data-theme="dark"]) .saas-body [style*="color: #94a3b8"],
+        html:not([data-theme="dark"]) .saas-body [style*="color:#94a3b8"] {
+            color: #475569 !important;
+        }
+        [data-theme="dark"] body,
+        [data-theme="dark"] .saas-main {
+            background-color: #0b1120;
+            color: #e2e8f0;
+        }
+        [data-theme="dark"] .saas-topbar {
+            background: #0f172a;
+            border-bottom-color: #1e293b;
+            color: #f8fafc;
+        }
+        [data-theme="dark"] .saas-topbar-title,
+        [data-theme="dark"] .metric-value,
+        [data-theme="dark"] .data-card-title {
+            color: #f8fafc !important;
+        }
+        [data-theme="dark"] .metric-card,
+        [data-theme="dark"] .data-card,
+        [data-theme="dark"] .owner-directory-card,
+        [data-theme="dark"] .owner-modal-box,
+        [data-theme="dark"] .filter-toolbar,
+        [data-theme="dark"] .analytics-stat-card,
+        [data-theme="dark"] .chart-box {
+            background: #111827 !important;
+            border-color: #1f2937 !important;
+            color: #e2e8f0;
+        }
+        [data-theme="dark"] .filter-pill {
+            background: #0f172a !important;
+            color: #cbd5e1 !important;
+            border-color: #334155 !important;
+        }
+        [data-theme="dark"] .filter-pill:hover {
+            background: #1e293b !important;
+            color: #a5b4fc !important;
+            border-color: #4f46e5 !important;
+        }
+        [data-theme="dark"] .filter-pill.active {
+            background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+            color: #ffffff !important;
+            border-color: #6366f1 !important;
+        }
+        [data-theme="dark"] .bubble-indigo { background: rgba(99, 102, 241, 0.16) !important; color: #a5b4fc !important; }
+        [data-theme="dark"] .bubble-emerald { background: rgba(16, 185, 129, 0.16) !important; color: #34d399 !important; }
+        [data-theme="dark"] .bubble-blue { background: rgba(59, 130, 246, 0.16) !important; color: #60a5fa !important; }
+        [data-theme="dark"] .bubble-amber { background: rgba(245, 158, 11, 0.16) !important; color: #fbbf24 !important; }
+        [data-theme="dark"] .bubble-rose { background: rgba(239, 68, 68, 0.16) !important; color: #f87171 !important; }
+        [data-theme="dark"] .bubble-violet { background: rgba(139, 92, 246, 0.16) !important; color: #c4b5fd !important; }
+        [data-theme="dark"] .chart-title,
+        [data-theme="dark"] .stat-main-amount {
+            color: #f8fafc !important;
+        }
+        [data-theme="dark"] .chart-legend,
+        [data-theme="dark"] .stat-meta-note {
+            color: #94a3b8 !important;
+        }
+        [data-theme="dark"] .bar-chart-container {
+            border-bottom-color: #1f2937 !important;
+        }
+        [data-theme="dark"] .data-card-header,
+        [data-theme="dark"] .owner-card-header,
+        [data-theme="dark"] .owner-modal-header,
+        [data-theme="dark"] .owner-modal-footer {
+            background: #111827 !important;
+            border-color: #1f2937 !important;
+        }
+        [data-theme="dark"] .saas-table th,
+        [data-theme="dark"] .owner-table th {
+            background: #0f172a !important;
+            color: #94a3b8 !important;
+            border-bottom-color: #1f2937 !important;
+        }
+        [data-theme="dark"] .saas-table td,
+        [data-theme="dark"] .owner-table td {
+            background: #111827 !important;
+            color: #e2e8f0 !important;
+            border-bottom-color: #1f2937 !important;
+        }
+        [data-theme="dark"] .saas-table tr:hover td,
+        [data-theme="dark"] .owner-table tbody tr:hover td {
+            background: #1e293b !important;
+        }
+        [data-theme="dark"] .owner-name-title,
+        [data-theme="dark"] .plan-price-tag {
+            color: #f8fafc !important;
+        }
+        [data-theme="dark"] .owner-store-link {
+            color: #a5b4fc !important;
+        }
+        [data-theme="dark"] .owner-email-sub,
+        [data-theme="dark"] .owner-store-address,
+        [data-theme="dark"] .owner-phone-empty {
+            color: #94a3b8 !important;
+        }
+        [data-theme="dark"] .owner-avatar {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed) !important;
+            color: #ffffff !important;
+            border-color: rgba(139, 92, 246, 0.5) !important;
+        }
+        [data-theme="dark"] .owner-role-badge,
+        [data-theme="dark"] .owner-store-id,
+        [data-theme="dark"] .owner-branch-chip,
+        [data-theme="dark"] .plan-badge-starter {
+            background: rgba(99, 102, 241, 0.16) !important;
+            color: #c7d2fe !important;
+            border-color: rgba(99, 102, 241, 0.35) !important;
+        }
+        [data-theme="dark"] .plan-badge-growth {
+            background: rgba(139, 92, 246, 0.18) !important;
+            color: #ddd6fe !important;
+            border-color: rgba(139, 92, 246, 0.4) !important;
+        }
+        [data-theme="dark"] .plan-badge-enterprise {
+            background: rgba(245, 158, 11, 0.18) !important;
+            color: #fde68a !important;
+            border-color: rgba(245, 158, 11, 0.4) !important;
+        }
+        [data-theme="dark"] .owner-phone-chip,
+        [data-theme="dark"] .owner-status-badge.status-active,
+        [data-theme="dark"] .owner-verif-badge.verif-active {
+            background: rgba(16, 185, 129, 0.16) !important;
+            color: #34d399 !important;
+            border-color: rgba(16, 185, 129, 0.35) !important;
+        }
+        [data-theme="dark"] .owner-status-badge.status-trial {
+            background: rgba(99, 102, 241, 0.18) !important;
+            color: #a5b4fc !important;
+            border-color: rgba(99, 102, 241, 0.38) !important;
+        }
+        [data-theme="dark"] .owner-verif-badge.verif-unverified,
+        [data-theme="dark"] .owner-status-badge.status-suspended {
+            background: rgba(245, 158, 11, 0.16) !important;
+            color: #fbbf24 !important;
+            border-color: rgba(245, 158, 11, 0.35) !important;
+        }
+        /* Tighter global table & header density */
+        .owner-table th, .saas-table th {
+            padding: 0.65rem 0.9rem !important;
+        }
+        .owner-table td, .saas-table td {
+            padding: 0.65rem 0.9rem !important;
+        }
+        .owner-card-header {
+            padding: 0.85rem 1rem !important;
+        }
+        [data-theme="dark"] .owner-search-input,
+        [data-theme="dark"] .owner-select-control,
+        [data-theme="dark"] .owner-form-control {
+            background: #0f172a !important;
+            color: #f8fafc !important;
+            border-color: #334155 !important;
+        }
+        [data-theme="dark"] .theme-toggle-btn {
+            background: #1e293b !important;
+            color: #fde047 !important;
+            border-color: #334155 !important;
+        }
+        [data-theme="dark"] .saas-body [style*="background: #fff"],
+        [data-theme="dark"] .saas-body [style*="background:#fff"],
+        [data-theme="dark"] .saas-body [style*="background: #ffffff"],
+        [data-theme="dark"] .saas-body [style*="background:#ffffff"],
+        [data-theme="dark"] .saas-body [style*="background-color: #fff"],
+        [data-theme="dark"] .saas-body [style*="background-color: #ffffff"] {
+            background: #111827 !important;
+            border-color: #1f2937 !important;
+        }
+        [data-theme="dark"] .saas-body [style*="background: #f8fafc"],
+        [data-theme="dark"] .saas-body [style*="background:#f8fafc"],
+        [data-theme="dark"] .saas-body [style*="background-color: #f8fafc"],
+        [data-theme="dark"] .saas-body [style*="background: #f1f5f9"],
+        [data-theme="dark"] .saas-body [style*="background:#f1f5f9"] {
+            background: #0f172a !important;
+            border-color: #1e293b !important;
+        }
+        [data-theme="dark"] .saas-body [style*="background: #f0fdf4"],
+        [data-theme="dark"] .saas-body [style*="background: #ecfdf5"],
+        [data-theme="dark"] .saas-body [style*="background: #dcfce7"] {
+            background: rgba(16, 185, 129, 0.14) !important;
+            border-color: rgba(16, 185, 129, 0.32) !important;
+        }
+        [data-theme="dark"] .saas-body [style*="background: #fef2f2"],
+        [data-theme="dark"] .saas-body [style*="background: #fee2e2"],
+        [data-theme="dark"] .saas-body [style*="background: #fff1f2"] {
+            background: rgba(239, 68, 68, 0.14) !important;
+            border-color: rgba(239, 68, 68, 0.32) !important;
+        }
+        [data-theme="dark"] .saas-body [style*="background: #eff6ff"],
+        [data-theme="dark"] .saas-body [style*="background: #eef2ff"],
+        [data-theme="dark"] .saas-body [style*="background: #e0e7ff"],
+        [data-theme="dark"] .saas-body [style*="background: #f0f9ff"] {
+            background: rgba(59, 130, 246, 0.14) !important;
+            border-color: rgba(59, 130, 246, 0.32) !important;
+        }
+        [data-theme="dark"] .saas-body [style*="background: #fffbeb"],
+        [data-theme="dark"] .saas-body [style*="background: #fef3c7"],
+        [data-theme="dark"] .saas-body [style*="background: #fff7ed"] {
+            background: rgba(245, 158, 11, 0.14) !important;
+            border-color: rgba(245, 158, 11, 0.32) !important;
+        }
+        [data-theme="dark"] .saas-body [style*="color: #000"],
+        [data-theme="dark"] .saas-body [style*="color:#000"],
+        [data-theme="dark"] .saas-body [style*="color: #0f172a"],
+        [data-theme="dark"] .saas-body [style*="color:#0f172a"],
+        [data-theme="dark"] .saas-body [style*="color: #1e293b"],
+        [data-theme="dark"] .saas-body [style*="color:#1e293b"] {
+            color: #f8fafc !important;
+        }
+        [data-theme="dark"] .saas-body [style*="color: #334155"],
+        [data-theme="dark"] .saas-body [style*="color:#334155"],
+        [data-theme="dark"] .saas-body [style*="color: #475569"],
+        [data-theme="dark"] .saas-body [style*="color:#475569"] {
+            color: #e2e8f0 !important;
+        }
+        [data-theme="dark"] .saas-body [style*="color: #64748b"],
+        [data-theme="dark"] .saas-body [style*="color:#64748b"],
+        [data-theme="dark"] .saas-body [style*="color: #94a3b8"] {
+            color: #cbd5e1 !important;
+        }
+        [data-theme="dark"] .saas-body [style*="color: #065f46"],
+        [data-theme="dark"] .saas-body [style*="color: #166534"],
+        [data-theme="dark"] .saas-body [style*="color: #15803d"],
+        [data-theme="dark"] .saas-body [style*="color: #047857"] {
+            color: #34d399 !important;
+        }
+        [data-theme="dark"] .saas-body [style*="color: #991b1b"],
+        [data-theme="dark"] .saas-body [style*="color: #b91c1c"],
+        [data-theme="dark"] .saas-body [style*="color: #dc2626"] {
+            color: #f87171 !important;
+        }
+        [data-theme="dark"] .saas-body [style*="color: #4338ca"],
+        [data-theme="dark"] .saas-body [style*="color: #3730a3"],
+        [data-theme="dark"] .saas-body [style*="color: #1e40af"],
+        [data-theme="dark"] .saas-body [style*="color: #0369a1"] {
+            color: #93c5fd !important;
+        }
+        [data-theme="dark"] .saas-body [style*="color: #92400e"],
+        [data-theme="dark"] .saas-body [style*="color: #b45309"],
+        [data-theme="dark"] .saas-body [style*="color: #d97706"] {
+            color: #fbbf24 !important;
+        }
+        [data-theme="dark"] .saas-body h1,
+        [data-theme="dark"] .saas-body h2,
+        [data-theme="dark"] .saas-body h3,
+        [data-theme="dark"] .saas-body h4,
+        [data-theme="dark"] .saas-body label {
+            color: #f8fafc;
+        }
+        [data-theme="dark"] .saas-body p,
+        [data-theme="dark"] .saas-body li {
+            color: #cbd5e1;
+        }
+        [data-theme="dark"] .saas-body .btn-outline,
+        [data-theme="dark"] .saas-body .owner-btn-store,
+        [data-theme="dark"] .saas-body .owner-btn-edit,
+        [data-theme="dark"] .saas-body .owner-btn-clear {
+            background: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
         }
 
         body {
@@ -134,9 +414,21 @@
 
         .saas-nav-link.active {
             color: #ffffff;
-            background: linear-gradient(135deg, rgba(79, 70, 229, 0.3) 0%, rgba(124, 58, 237, 0.2) 100%);
-            border: 1px solid rgba(99, 102, 241, 0.3);
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.34) 0%, rgba(124, 58, 237, 0.22) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.42);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
             font-weight: 650;
+        }
+        [data-theme="dark"] .metric-card,
+        [data-theme="dark"] .data-card,
+        [data-theme="dark"] .analytics-stat-card {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
+        }
+        [data-theme="dark"] .metric-card:hover,
+        [data-theme="dark"] .analytics-stat-card:hover {
+            border-color: rgba(99, 102, 241, 0.55) !important;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.18) !important;
+            transform: translateY(-2px);
         }
 
         .saas-badge-pill {
@@ -314,7 +606,7 @@
         }
 
         .saas-body {
-            padding: 1.25rem 1.5rem;
+            padding: 1rem 1.25rem;
             flex-grow: 1;
         }
 
@@ -322,8 +614,8 @@
         .metric-grid {
             display: grid;
             grid-template-columns: repeat(6, minmax(0, 1fr));
-            gap: 0.75rem;
-            margin-bottom: 1.25rem;
+            gap: 0.65rem;
+            margin-bottom: 0.9rem;
         }
 
         @media (max-width: 1240px) {
@@ -349,14 +641,14 @@
         .metric-card {
             background: #ffffff;
             border-radius: 10px;
-            padding: 0.85rem 0.95rem;
+            padding: 0.75rem 0.85rem;
             border: 1px solid var(--surface-border);
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 0.25rem;
-            min-height: 108px;
+            gap: 0.2rem;
+            min-height: 94px;
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -403,13 +695,13 @@
             border-radius: 10px;
             border: 1px solid var(--surface-border);
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-            margin-bottom: 1.25rem;
+            margin-bottom: 0.95rem;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
         }
 
         .data-card-header {
-            padding: 0.85rem 1.25rem;
+            padding: 0.75rem 1rem;
             border-bottom: 1px solid var(--surface-border);
             display: flex;
             align-items: center;
@@ -634,6 +926,28 @@
                 max-width: 100% !important;
             }
 
+            [style*="grid-template-columns: 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            .owner-modal-box {
+                width: 95vw !important;
+                max-width: 95vw !important;
+                max-height: 92dvh;
+                overflow-y: auto;
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .analytics-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+
             .saas-body {
                 padding: 0.75rem;
             }
@@ -723,7 +1037,7 @@
                         <polyline points="16 17 21 12 16 7"></polyline>
                         <line x1="21" y1="12" x2="9" y2="12"></line>
                     </svg>
-                    <span>Sign out</span>
+                    <span>Log out</span>
                 </button>
             </form>
         </div>
@@ -741,6 +1055,12 @@
             </button>
             <h1 class="saas-topbar-title">@yield('page_title', 'SaaS Platform Management')</h1>
             <div class="saas-topbar-right">
+                <button type="button" onclick="toggleAppTheme()" class="btn-action btn-outline theme-toggle-btn" style="border-radius: 9999px; font-size: 0.75rem; padding: 0.3rem 0.75rem;" title="Switch Light / Dark Mode" aria-label="Toggle color theme">
+                    <span class="theme-icon-slot">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </span>
+                    <span class="theme-label-slot">Dark</span>
+                </button>
                 <span class="saas-status-badge">
                     <span class="status-dot-pulse"></span>
                     <span>System Operational</span>
@@ -777,7 +1097,28 @@
             document.body.style.overflow = '';
         }
 
+        function syncThemeToggleUi() {
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            var sunSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+            var moonSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+            document.querySelectorAll('.theme-icon-slot').forEach(function(el) { el.innerHTML = isDark ? sunSvg : moonSvg; });
+            document.querySelectorAll('.theme-label-slot').forEach(function(el) { el.textContent = isDark ? 'Light' : 'Dark'; });
+        }
+
+        function toggleAppTheme() {
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('pos_theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('pos_theme', 'dark');
+            }
+            syncThemeToggleUi();
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
+            syncThemeToggleUi();
             document.querySelectorAll('.saas-nav-link').forEach(function(link) {
                 link.addEventListener('click', function() {
                     if (window.innerWidth <= 1080) {

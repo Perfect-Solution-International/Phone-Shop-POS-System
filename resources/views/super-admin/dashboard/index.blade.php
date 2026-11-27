@@ -86,11 +86,11 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 0.75rem;
+        gap: 0.65rem;
         flex-wrap: wrap;
-        margin-bottom: 1rem;
-        background: #ffffff;
-        padding: 0.55rem 1rem;
+        margin-bottom: 0.8rem;
+        background: var(--surface-card, #ffffff);
+        padding: 0.5rem 0.9rem;
         border-radius: 10px;
         border: 1px solid var(--surface-border);
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
@@ -130,17 +130,17 @@
     .analytics-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 0.75rem;
-        margin-bottom: 1rem;
+        gap: 0.65rem;
+        margin-bottom: 0.85rem;
     }
     .analytics-stat-card {
-        background: #ffffff;
+        background: var(--surface-card, #ffffff);
         border: 1px solid var(--surface-border);
         border-radius: 8px;
-        padding: 0.75rem 0.95rem;
+        padding: 0.7rem 0.9rem;
         display: flex;
         flex-direction: column;
-        gap: 0.25rem;
+        gap: 0.2rem;
     }
     .stat-label-row {
         display: flex;
@@ -167,17 +167,17 @@
 
     /* SVG Trend Chart */
     .chart-box {
-        background: #ffffff;
+        background: var(--surface-card, #ffffff);
         border: 1px solid var(--surface-border);
         border-radius: 10px;
-        padding: 1rem 1.25rem;
-        margin-bottom: 1.25rem;
+        padding: 0.85rem 1rem;
+        margin-bottom: 0.9rem;
     }
     .chart-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 1.25rem;
+        margin-bottom: 0.85rem;
     }
     .chart-title {
         font-size: 0.95rem;
@@ -206,10 +206,10 @@
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 1rem;
-        height: 180px;
-        padding-top: 1rem;
-        border-bottom: 1px solid #e2e8f0;
+        gap: 0.85rem;
+        height: 150px;
+        padding-top: 0.75rem;
+        border-bottom: 1px solid var(--surface-border, #e2e8f0);
     }
     .bar-group {
         flex: 1;
@@ -268,14 +268,14 @@
         align-items: flex-start;
         gap: 0.85rem;
         padding: 0.85rem 1.25rem;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid var(--surface-border, #f1f5f9);
         transition: background 0.15s ease;
     }
     .activity-item:last-child {
         border-bottom: none;
     }
     .activity-item:hover {
-        background: #f8fafc;
+        background: var(--surface-bg, #f8fafc);
     }
     .activity-icon {
         width: 32px;
@@ -293,7 +293,7 @@
     }
     .activity-desc {
         font-size: 0.8125rem;
-        color: #334155;
+        color: var(--text-body, #334155);
         line-height: 1.4;
         word-break: break-word;
     }

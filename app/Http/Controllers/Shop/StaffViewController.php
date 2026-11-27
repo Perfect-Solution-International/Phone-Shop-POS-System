@@ -135,6 +135,7 @@ class StaffViewController extends Controller
 
                 $updateData = [
                     'shop_id' => $shopId,
+                    'outlet_id' => $data['outlet_id'] ?? $existingUser->outlet_id,
                     'name' => $data['name'],
                     'phone' => $data['phone'] ?? $existingUser->phone,
                     'email_verified_at' => $existingUser->email_verified_at ?? now(),
@@ -151,6 +152,7 @@ class StaffViewController extends Controller
             } else {
                 $user = User::create([
                     'shop_id' => $shopId,
+                    'outlet_id' => $data['outlet_id'] ?? null,
                     'name' => $data['name'],
                     'email' => $data['email'],
                     'phone' => $data['phone'] ?? null,
@@ -232,6 +234,7 @@ class StaffViewController extends Controller
                 'name' => $data['name'],
                 'email' => $data['email'],
                 'phone' => $data['phone'] ?? null,
+                'outlet_id' => $data['outlet_id'] ?? $employee->user->outlet_id,
             ];
             if (! empty($data['password'])) {
                 $userUpdate['password'] = Hash::make($data['password']);

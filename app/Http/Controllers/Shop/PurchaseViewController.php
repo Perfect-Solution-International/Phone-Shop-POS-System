@@ -133,7 +133,8 @@ class PurchaseViewController extends Controller
                 if ($itemData['item_type'] === 'product' && $productId) {
                     $prod = Product::find($productId);
                     if ($prod) {
-                        $prod->increment('stock_quantity', $qty);
+                        $activeOutletId = $purchase->outlet_id ?? (session('active_outlet_id') ?: auth()->user()?->outlet_id);
+                        $prod->adjustStockForOutlet($activeOutletId ? (int) $activeOutletId : null, $qty);
                         StockMovement::create([
                             'shop_id' => $shopId,
                             'product_id' => $prod->id,

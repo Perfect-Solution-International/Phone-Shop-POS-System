@@ -88,6 +88,8 @@ class GoodsReceivingService
                 'notes' => $data['notes'] ?? null,
             ]);
 
+            $activeOutletId = $data['outlet_id'] ?? (session('active_outlet_id') ?: auth()->user()?->outlet_id);
+
             foreach ($data['items'] as $itemData) {
                 $qty = (int) $itemData['quantity'];
                 $unitCost = (float) $itemData['unit_cost'];
@@ -100,7 +102,7 @@ class GoodsReceivingService
                 // 2. Inbound Stock Increment & Stock Movement Ledger
                 if ($itemData['item_type'] === 'product' && $productId) {
                     $prod = Product::where('shop_id', $shopId)->findOrFail($productId);
-                    $prod->increment('stock_quantity', $qty);
+                    $prod->adjustStockForOutlet($activeOutletId ? (int) $activeOutletId : null, $qty);
 
                     StockMovement::create([
                         'shop_id' => $shopId,
@@ -117,6 +119,7 @@ class GoodsReceivingService
                 } elseif ($itemData['item_type'] === 'phone' && ! empty($itemData['imei_1'])) {
                     $phone = PhoneDevice::create([
                         'shop_id' => $shopId,
+                        'outlet_id' => $activeOutletId,
                         'supplier_id' => $supplier->id,
                         'brand' => $itemData['brand'] ?? 'Smartphone',
                         'model' => $itemData['model'] ?? $itemData['item_name'],

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Shop;
 
 use App\Http\Controllers\Controller;
+use App\Models\CashierTill;
 use App\Models\Category;
 use App\Models\Customer;
 use App\Models\PhoneDevice;
@@ -19,14 +20,19 @@ class PosViewController extends Controller
 {
     public function index(Request $request): View
     {
+        $activeOutletId = session('active_outlet_id', $request->user()->outlet_id);
+
         $categories = Category::all();
         $products = Product::where('is_active', true)
-            ->with('category')
+            ->with(['category', 'outletStocks'])
             ->latest()
             ->limit(100)
-            ->get();
-
-        $activeOutletId = session('active_outlet_id', $request->user()->outlet_id);
+            ->get()
+            ->each(function (Product $product) use ($activeOutletId): void {
+                if ($activeOutletId) {
+                    $product->stock_quantity = $product->stockForOutlet((int) $activeOutletId);
+                }
+            });
 
         $phonesQuery = PhoneDevice::with(['sale.customer']);
         if ($activeOutletId) {
@@ -39,12 +45,22 @@ class PosViewController extends Controller
 
         $customers = Customer::latest()->limit(100)->get();
 
-        $recentSales = Sale::with(['customer', 'cashier', 'items.phoneDevice', 'items.product', 'payments'])
+        $recentSales = Sale::with(['customer', 'cashier', 'till', 'items.phoneDevice', 'items.product', 'payments'])
             ->latest()
             ->limit(30)
             ->get();
 
-        return view('shop.pos.index', compact('categories', 'products', 'phones', 'customers', 'recentSales'));
+        $openTills = CashierTill::with('cashier')
+            ->where('status', 'open')
+            ->latest('opened_at')
+            ->get();
+
+        $sessionTillId = session('active_till_id');
+        $activeTill = $sessionTillId
+            ? $openTills->firstWhere('id', (int) $sessionTillId)
+            : $openTills->firstWhere('user_id', (int) $request->user()->id);
+
+        return view('shop.pos.index', compact('categories', 'products', 'phones', 'customers', 'recentSales', 'openTills', 'activeTill'));
     }
 
     public function checkout(Request $request, PosCheckoutService $checkoutService): RedirectResponse|JsonResponse
@@ -117,7 +133,27 @@ class PosViewController extends Controller
         unset($item);
 
         try {
-            $sale = $checkoutService->checkout($validated, (int) auth()->id());
+            $tillId = $request->input('till_id') ?: session('active_till_id');
+            $till = null;
+            if ($tillId) {
+                $till = CashierTill::where('shop_id', $shopId)
+                    ->where('status', 'open')
+                    ->find((int) $tillId);
+            }
+            if (! $till) {
+                $till = CashierTill::where('shop_id', $shopId)
+                    ->where('user_id', (int) auth()->id())
+                    ->where('status', 'open')
+                    ->latest('opened_at')
+                    ->first();
+            }
+
+            $cashierId = $till ? (int) $till->user_id : (int) auth()->id();
+            if ($till) {
+                $validated['till_id'] = $till->id;
+            }
+
+            $sale = $checkoutService->checkout($validated, $cashierId);
 
             if ($request->wantsJson()) {
                 return response()->json([

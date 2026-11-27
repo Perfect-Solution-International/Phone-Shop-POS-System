@@ -214,7 +214,7 @@
                     </div>
                     <div class="form-group">
                         <label>Low Stock Alert Level</label>
-                        <input type="number" name="alert_quantity" class="form-control" value="2" min="0">
+                        <input type="number" name="alert_quantity" class="form-control" value="{{ auth()->user()?->shop?->low_stock_threshold ?? 5 }}" min="0">
                     </div>
                 </div>
 

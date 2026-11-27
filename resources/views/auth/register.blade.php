@@ -106,10 +106,13 @@
         }
 
         .register-card-2col {
-            background: #ffffff;
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-card);
-            border: 1px solid rgba(255, 255, 255, 0.95);
+            background: #080b18;
+            border-radius: 16px;
+            box-shadow:
+                0 0 38px rgba(79, 70, 229, 0.32),
+                0 0 80px -15px rgba(124, 58, 237, 0.25),
+                0 25px 60px rgba(0, 0, 0, 0.75);
+            border: 1.5px solid rgba(99, 102, 241, 0.72);
             display: grid;
             grid-template-columns: 360px 1fr;
             width: 100%;
@@ -118,26 +121,20 @@
         }
 
         .register-card-2col::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%);
-            z-index: 5;
+            display: none;
         }
 
         /* Left Feature Panel */
         .register-left-panel {
-            background: linear-gradient(180deg, #090e1d 0%, #060913 100%);
+            background: linear-gradient(155deg, #131033 0%, #1e1b4b 38%, #4338ca 75%, #6d28d9 100%);
             padding: clamp(2rem, 3.5vw, 2.75rem) 2rem;
             color: #ffffff;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 1.5px solid rgba(139, 92, 246, 0.55);
+            box-shadow: 8px 0 30px rgba(79, 70, 229, 0.22);
         }
 
         .register-left-panel::after {
@@ -275,7 +272,8 @@
         /* Right Form Panel */
         .register-right-panel {
             padding: clamp(2rem, 3.5vw, 2.75rem) clamp(1.5rem, 3.5vw, 2.5rem);
-            background: #ffffff;
+            background: #080b18;
+            color: #e2e8f0;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -286,34 +284,34 @@
         }
 
         .form-header-title h1 {
-            font-size: 1.45rem;
+            font-size: 1.5rem;
             font-weight: 800;
-            color: #0f172a;
+            color: #ffffff;
             letter-spacing: -0.02em;
             margin-bottom: 0.25rem;
         }
 
         .form-header-title p {
             font-size: 0.85rem;
-            color: #64748b;
+            color: #94a3b8;
         }
 
         .trial-feature-pill {
-            background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
-            border: 1px solid #c7d2fe;
+            background: rgba(79, 70, 229, 0.16);
+            border: 1px solid rgba(99, 102, 241, 0.45);
             border-radius: 9999px;
-            padding: 0.45rem 0.95rem;
+            padding: 0.48rem 0.95rem;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
             margin-bottom: 1.35rem;
             font-size: 0.8rem;
-            color: #3730a3;
+            color: #e0e7ff;
             width: 100%;
         }
 
         .trial-feature-pill svg {
-            color: #f59e0b;
+            color: #fbbf24;
             flex-shrink: 0;
         }
 
@@ -327,14 +325,14 @@
             font-weight: 750;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: #64748b;
+            color: #a5b4fc;
         }
 
         .form-section-divider::after {
             content: '';
             flex: 1;
             height: 1px;
-            background: #e2e8f0;
+            background: rgba(148, 163, 184, 0.2);
         }
 
         .form-grid {
@@ -353,12 +351,12 @@
             align-items: center;
             font-size: 0.8125rem;
             font-weight: 650;
-            color: #1e293b;
+            color: #cbd5e1;
             margin-bottom: 0.4rem;
         }
 
         .required-mark {
-            color: var(--color-danger);
+            color: #f87171;
             margin-left: 0.2rem;
         }
 
@@ -374,7 +372,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #94a3b8;
+            color: #64748b;
             pointer-events: none;
             transition: color 0.2s ease;
             z-index: 2;
@@ -384,41 +382,58 @@
             width: 100%;
             height: 44px;
             padding: 0.65rem 0.95rem 0.65rem 2.75rem;
-            border: 1.5px solid var(--surface-border);
+            border: 1.5px solid rgba(148, 163, 184, 0.25);
             border-radius: var(--radius-md);
             font-size: 0.875rem;
             font-weight: 500;
-            color: #0f172a;
-            background-color: #ffffff;
+            color: #ffffff;
+            background-color: rgba(15, 23, 42, 0.72);
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
             outline: none;
             font-family: inherit;
         }
 
+        .form-input::placeholder {
+            color: #64748b;
+        }
+
+        .form-input:-webkit-autofill,
+        .form-input:-webkit-autofill:hover,
+        .form-input:-webkit-autofill:focus {
+            -webkit-text-fill-color: #ffffff;
+            -webkit-box-shadow: 0 0 0px 1000px #0f172a inset;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
         .form-input:hover {
-            border-color: #cbd5e1;
-            background-color: #fafbfc;
+            border-color: rgba(148, 163, 184, 0.45);
+            background-color: rgba(15, 23, 42, 0.9);
         }
 
         .form-input:focus {
-            border-color: var(--brand-indigo-600);
-            background-color: #ffffff;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+            border-color: #8b5cf6;
+            background-color: rgba(15, 23, 42, 0.95);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.24);
         }
 
         .input-wrapper:focus-within .input-icon-prefix {
-            color: var(--brand-indigo-600);
+            color: #a5b4fc;
         }
 
         select.form-input {
             appearance: none;
             -webkit-appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 0.85rem center;
             background-size: 15px 15px;
             cursor: pointer;
             padding-right: 2.5rem;
+        }
+
+        select.form-input option {
+            background: #0f172a;
+            color: #ffffff;
         }
 
         .form-input.has-toggle {
@@ -430,10 +445,10 @@
             right: 0.55rem;
             height: 30px;
             padding: 0 0.65rem;
-            background: #f1f5f9;
-            border: 1px solid #e2e8f0;
+            background: rgba(99, 102, 241, 0.16);
+            border: 1px solid rgba(99, 102, 241, 0.35);
             border-radius: 6px;
-            color: #475569;
+            color: #c7d2fe;
             font-size: 0.72rem;
             font-weight: 700;
             cursor: pointer;
@@ -446,8 +461,8 @@
         }
 
         .form-input-toggle:hover {
-            background: #e2e8f0;
-            color: #0f172a;
+            background: rgba(99, 102, 241, 0.3);
+            color: #ffffff;
         }
 
         .field-help {
@@ -479,8 +494,8 @@
 
         /* Live Password Strength Feedback */
         .password-strength-box {
-            background: #f8fafc;
-            border: 1px solid var(--surface-border);
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.22);
             border-radius: var(--radius-md);
             padding: 0.85rem 1rem;
             margin-top: 0.65rem;
@@ -571,10 +586,10 @@
         }
 
         .plan-card {
-            border: 2px solid var(--surface-border);
+            border: 1.5px solid rgba(148, 163, 184, 0.25);
             border-radius: var(--radius-md);
             padding: 1rem;
-            background: #ffffff;
+            background: rgba(15, 23, 42, 0.72);
             cursor: pointer;
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
@@ -584,16 +599,16 @@
         }
 
         .plan-card:hover {
-            border-color: #cbd5e1;
-            background: #fafbfc;
+            border-color: rgba(129, 140, 248, 0.6);
+            background: rgba(30, 41, 59, 0.85);
             transform: translateY(-2px);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
         }
 
         .plan-card.selected {
-            border-color: var(--brand-indigo-600);
-            background: #f5f3ff;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+            border-color: #8b5cf6;
+            background: rgba(79, 70, 229, 0.22);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35);
         }
 
         .plan-card-header {
@@ -606,7 +621,7 @@
         .plan-card-title {
             font-size: 0.95rem;
             font-weight: 800;
-            color: #0f172a;
+            color: #ffffff;
             margin: 0;
         }
 
@@ -614,11 +629,11 @@
             width: 18px;
             height: 18px;
             border-radius: 50%;
-            border: 2px solid #cbd5e1;
+            border: 2px solid #64748b;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #ffffff;
+            background: transparent;
             color: transparent;
             transition: all 0.2s ease;
             flex-shrink: 0;
@@ -663,7 +678,7 @@
 
         .plan-card-specs {
             font-size: 0.75rem;
-            color: #334155;
+            color: #cbd5e1;
             margin-bottom: 0.65rem;
             display: flex;
             flex-direction: column;
@@ -705,7 +720,8 @@
             justify-content: center;
             gap: 0.75rem;
             margin: 0 auto 1rem;
-            background: #f1f5f9;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.22);
             border-radius: 9999px;
             padding: 0.25rem 0.4rem;
             width: fit-content;
@@ -717,22 +733,22 @@
             padding: 0.35rem 0.85rem;
             font-size: 0.78rem;
             font-weight: 700;
-            color: #64748b;
+            color: #94a3b8;
             border-radius: 9999px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .cycle-btn.active {
-            background: #ffffff;
-            color: #1e1b4b;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
         }
 
         /* Card Details Box */
         .card-details-box {
-            background: #f8fafc;
-            border: 1.5px solid #cbd5e1;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1.5px solid rgba(148, 163, 184, 0.25);
             border-radius: var(--radius-md);
             padding: 1.15rem 1.25rem;
             margin-bottom: 1.15rem;
@@ -777,8 +793,8 @@
         }
 
         .payment-method-card {
-            border: 2px solid #cbd5e1;
-            background: #ffffff;
+            border: 1.5px solid rgba(148, 163, 184, 0.25);
+            background: rgba(15, 23, 42, 0.72);
             border-radius: var(--radius-md);
             padding: 0.85rem 1rem;
             cursor: pointer;
@@ -789,44 +805,44 @@
         }
 
         .payment-method-card:hover {
-            border-color: #94a3b8;
-            background: #f8fafc;
+            border-color: rgba(129, 140, 248, 0.6);
+            background: rgba(30, 41, 59, 0.85);
         }
 
         .payment-method-card.selected {
-            border-color: #4f46e5;
-            background: #eef2ff;
-            box-shadow: 0 0 0 1px #4f46e5;
+            border-color: #8b5cf6;
+            background: rgba(79, 70, 229, 0.22);
+            box-shadow: 0 0 0 1px #8b5cf6;
         }
 
         .payment-method-card input[type="radio"] {
             margin-top: 0.2rem;
             cursor: pointer;
-            accent-color: #4f46e5;
+            accent-color: #8b5cf6;
         }
 
         .payment-method-info strong {
             display: block;
             font-size: 0.86rem;
             font-weight: 750;
-            color: #0f172a;
+            color: #ffffff;
             line-height: 1.25;
             margin-bottom: 0.15rem;
         }
 
         .payment-method-card.selected .payment-method-info strong {
-            color: #3730a3;
+            color: #e0e7ff;
         }
 
         .payment-method-info span {
             display: block;
             font-size: 0.74rem;
-            color: #64748b;
+            color: #94a3b8;
             line-height: 1.35;
         }
 
         .payment-method-card.selected .payment-method-info span {
-            color: #6366f1;
+            color: #c7d2fe;
         }
 
         /* Terms Row */
@@ -843,21 +859,21 @@
             width: 17px;
             height: 17px;
             border-radius: 4px;
-            border: 1.5px solid #cbd5e1;
+            border: 1.5px solid #64748b;
             cursor: pointer;
-            accent-color: var(--brand-indigo-600);
+            accent-color: #8b5cf6;
             flex-shrink: 0;
         }
 
         .terms-label {
             font-size: 0.8rem;
-            color: #475569;
+            color: #cbd5e1;
             line-height: 1.45;
             user-select: none;
         }
 
         .terms-label a {
-            color: var(--brand-indigo-600);
+            color: #a5b4fc;
             font-weight: 600;
             text-decoration: underline;
         }
@@ -866,10 +882,10 @@
         .btn-register-submit {
             width: 100%;
             height: 48px;
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            background: linear-gradient(90deg, #4338ca 0%, #6366f1 45%, #7c3aed 100%);
             color: #ffffff;
             border: none;
-            border-radius: var(--radius-md);
+            border-radius: 9999px;
             font-size: 0.95rem;
             font-weight: 750;
             letter-spacing: -0.01em;
@@ -1262,7 +1278,7 @@
                                 >
                             </div>
                             @if(config('auth.verification.enabled', false))
-                                <p id="email_help" class="field-help">We will send a verification link to confirm your ownership.</p>
+                                <p id="email_help" class="field-help">Used as your store owner login email for immediate workspace access.</p>
                             @else
                                 <p id="email_help" class="field-help">Instant access — email verification is currently optional.</p>
                             @endif

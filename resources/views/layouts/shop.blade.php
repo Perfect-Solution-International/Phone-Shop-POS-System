@@ -6,6 +6,16 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Shop Console') — {{ auth()->user()->shop->name ?? 'Phone Shop POS' }}</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    <script>
+        (function() {
+            if (localStorage.getItem('pos_theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -26,8 +36,8 @@
             --surface-border: #e2e8f0;
             --surface-border-subtle: #f1f5f9;
             --text-heading: #0f172a;
-            --text-body: #334155;
-            --text-muted: #64748b;
+            --text-body: #1e293b;
+            --text-muted: #475569;
             --color-success: #10b981;
             --color-warning: #f59e0b;
             --color-danger: #ef4444;
@@ -50,6 +60,360 @@
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
+        }
+
+        /* Light / Dark Theme Overrides */
+        [data-theme="dark"] {
+            --surface-card: #111827;
+            --surface-bg: #0b1120;
+            --surface-border: #1f2937;
+            --surface-border-subtle: #1e293b;
+            --text-heading: #f8fafc;
+            --text-body: #e2e8f0;
+            --text-muted: #cbd5e1;
+            color-scheme: dark;
+        }
+        html:not([data-theme="dark"]) .shop-content [style*="color: #94a3b8"],
+        html:not([data-theme="dark"]) .shop-content [style*="color:#94a3b8"] {
+            color: #475569 !important;
+        }
+        [data-theme="dark"] body,
+        [data-theme="dark"] .shop-workspace {
+            background-color: #0b1120;
+            color: #e2e8f0;
+        }
+        [data-theme="dark"] .shop-topbar {
+            background: rgba(15, 23, 42, 0.92);
+            border-bottom-color: #1e293b;
+        }
+        [data-theme="dark"] .shop-topbar-title,
+        [data-theme="dark"] .shop-topbar-title .page-title-text,
+        [data-theme="dark"] .hero-meta h1,
+        [data-theme="dark"] .metric-value,
+        [data-theme="dark"] .card-title {
+            color: #f8fafc !important;
+        }
+        [data-theme="dark"] .dashboard-hero-banner {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.16) 0%, rgba(15, 23, 42, 0.95) 100%);
+            border-color: #312e81;
+        }
+        [data-theme="dark"] .card,
+        [data-theme="dark"] .metric-card,
+        [data-theme="dark"] .settlement-card,
+        [data-theme="dark"] .outlet-card,
+        [data-theme="dark"] .cashbook-filter-bar,
+        [data-theme="dark"] .cashbook-metric-card,
+        [data-theme="dark"] .cashbook-split-card,
+        [data-theme="dark"] .phone-stat-card,
+        [data-theme="dark"] .combobox-dropdown,
+        [data-theme="dark"] .modal-box {
+            background: #111827 !important;
+            border-color: #1f2937 !important;
+            color: #e2e8f0 !important;
+        }
+        [data-theme="dark"] .settlement-card.cash {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.14) 0%, #111827 100%) !important;
+            border-color: rgba(16, 185, 129, 0.35) !important;
+        }
+        [data-theme="dark"] .settlement-card.card-pos {
+            background: linear-gradient(145deg, rgba(59, 130, 246, 0.14) 0%, #111827 100%) !important;
+            border-color: rgba(59, 130, 246, 0.35) !important;
+        }
+        [data-theme="dark"] .settlement-card.bank-qr {
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.14) 0%, #111827 100%) !important;
+            border-color: rgba(139, 92, 246, 0.35) !important;
+        }
+        [data-theme="dark"] .phone-table-row:hover td {
+            background-color: #1e293b !important;
+        }
+        [data-theme="dark"] .cashbook-metric-sub {
+            color: #94a3b8 !important;
+        }
+        [data-theme="dark"] .card-header,
+        [data-theme="dark"] .modal-header,
+        [data-theme="dark"] .modal-footer {
+            background: #111827 !important;
+            border-color: #1f2937 !important;
+        }
+        [data-theme="dark"] .data-table th {
+            background: #0f172a !important;
+            color: #94a3b8 !important;
+            border-bottom-color: #1f2937 !important;
+        }
+        [data-theme="dark"] .data-table td {
+            background: #111827 !important;
+            color: #e2e8f0 !important;
+            border-bottom-color: #1f2937 !important;
+        }
+        [data-theme="dark"] .data-table tr:hover td {
+            background: #1e293b !important;
+        }
+        [data-theme="dark"] .form-control,
+        [data-theme="dark"] .shop-content input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+        [data-theme="dark"] .shop-content select,
+        [data-theme="dark"] .shop-content textarea {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            border-color: #334155 !important;
+        }
+        [data-theme="dark"] .shop-content input::placeholder,
+        [data-theme="dark"] .shop-content textarea::placeholder {
+            color: #64748b !important;
+        }
+        .shop-subnav-tabs {
+            background: #f1f5f9 !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            padding: 0.45rem !important;
+            gap: 0.45rem !important;
+        }
+        .shop-subnav-tabs a.btn-secondary {
+            background: #ffffff !important;
+            color: #1e293b !important;
+            border: 1.5px solid #cbd5e1 !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+        }
+        .shop-subnav-tabs a.btn-secondary svg {
+            color: #4f46e5;
+        }
+        .shop-subnav-tabs a.btn-secondary:hover {
+            background: #eef2ff !important;
+            color: #4338ca !important;
+            border-color: #818cf8 !important;
+            transform: translateY(-1px);
+        }
+        .shop-subnav-tabs a.btn-primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #7c3aed 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4) !important;
+        }
+        [data-theme="dark"] .shop-subnav-tabs {
+            background: #0f172a !important;
+            border-color: #1e293b !important;
+        }
+        [data-theme="dark"] .shop-subnav-tabs a.btn-secondary {
+            background: #172033 !important;
+            color: #f1f5f9 !important;
+            border: 1.5px solid rgba(99, 102, 241, 0.38) !important;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+        }
+        [data-theme="dark"] .shop-subnav-tabs a.btn-secondary svg {
+            color: #a5b4fc !important;
+        }
+        [data-theme="dark"] .shop-subnav-tabs a.btn-secondary:hover {
+            background: #1e293b !important;
+            color: #ffffff !important;
+            border-color: #818cf8 !important;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25) !important;
+        }
+        [data-theme="dark"] .badge-success {
+            background: rgba(16, 185, 129, 0.16) !important;
+            color: #34d399 !important;
+            border: 1px solid rgba(16, 185, 129, 0.3) !important;
+        }
+        [data-theme="dark"] .badge-danger {
+            background: rgba(239, 68, 68, 0.16) !important;
+            color: #f87171 !important;
+            border: 1px solid rgba(239, 68, 68, 0.3) !important;
+        }
+        [data-theme="dark"] .badge-warning {
+            background: rgba(245, 158, 11, 0.16) !important;
+            color: #fbbf24 !important;
+            border: 1px solid rgba(245, 158, 11, 0.3) !important;
+        }
+        [data-theme="dark"] .badge-info {
+            background: rgba(59, 130, 246, 0.16) !important;
+            color: #60a5fa !important;
+            border: 1px solid rgba(59, 130, 246, 0.3) !important;
+        }
+        [data-theme="dark"] .btn-secondary,
+        [data-theme="dark"] .btn-outline,
+        [data-theme="dark"] .shop-content a.btn:not(.btn-primary):not(.btn-success):not(.btn-danger):not(.btn-warning),
+        [data-theme="dark"] .shop-content button.btn:not(.btn-primary):not(.btn-success):not(.btn-danger):not(.btn-warning) {
+            background: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
+        [data-theme="dark"] .btn-secondary:hover,
+        [data-theme="dark"] .btn-outline:hover {
+            background: #334155 !important;
+            color: #ffffff !important;
+        }
+        [data-theme="dark"] .theme-toggle-btn {
+            background: #1e293b !important;
+            color: #fde047 !important;
+            border-color: #334155 !important;
+        }
+
+        /* System-Wide User-Friendly Dark Mode Surface & Text Harmonization */
+        [data-theme="dark"] .shop-content [style*="background: #fff"],
+        [data-theme="dark"] .shop-content [style*="background:#fff"],
+        [data-theme="dark"] .shop-content [style*="background: #ffffff"],
+        [data-theme="dark"] .shop-content [style*="background:#ffffff"],
+        [data-theme="dark"] .shop-content [style*="background-color: #fff"],
+        [data-theme="dark"] .shop-content [style*="background-color: #ffffff"] {
+            background: #111827 !important;
+            background-color: #111827 !important;
+            border-color: #1f2937 !important;
+        }
+        [data-theme="dark"] .shop-content [style*="background: #f8fafc"],
+        [data-theme="dark"] .shop-content [style*="background:#f8fafc"],
+        [data-theme="dark"] .shop-content [style*="background-color: #f8fafc"],
+        [data-theme="dark"] .shop-content [style*="background: #f1f5f9"],
+        [data-theme="dark"] .shop-content [style*="background:#f1f5f9"],
+        [data-theme="dark"] .shop-content [style*="background: #fbfcfe"],
+        [data-theme="dark"] .shop-content [style*="background: #fbfcfd"] {
+            background: #0f172a !important;
+            background-color: #0f172a !important;
+            border-color: #1e293b !important;
+        }
+        [data-theme="dark"] .shop-content [style*="background: #f0fdf4"],
+        [data-theme="dark"] .shop-content [style*="background: #ecfdf5"],
+        [data-theme="dark"] .shop-content [style*="background: #dcfce7"],
+        [data-theme="dark"] .shop-content [style*="background-color: #ecfdf5"] {
+            background: rgba(16, 185, 129, 0.13) !important;
+            border-color: rgba(16, 185, 129, 0.32) !important;
+        }
+        [data-theme="dark"] .shop-content [style*="background: #fef2f2"],
+        [data-theme="dark"] .shop-content [style*="background: #fee2e2"],
+        [data-theme="dark"] .shop-content [style*="background: #fff1f2"],
+        [data-theme="dark"] .shop-content [style*="background: #ffe4e6"],
+        [data-theme="dark"] .shop-content [style*="background-color: #fef2f2"] {
+            background: rgba(239, 68, 68, 0.13) !important;
+            border-color: rgba(239, 68, 68, 0.32) !important;
+        }
+        [data-theme="dark"] .shop-content [style*="background: #eff6ff"],
+        [data-theme="dark"] .shop-content [style*="background: #eef2ff"],
+        [data-theme="dark"] .shop-content [style*="background: #e0e7ff"],
+        [data-theme="dark"] .shop-content [style*="background: #f0f9ff"],
+        [data-theme="dark"] .shop-content [style*="background: #e0f2fe"],
+        [data-theme="dark"] .shop-content [style*="background-color: #eff6ff"] {
+            background: rgba(59, 130, 246, 0.14) !important;
+            border-color: rgba(59, 130, 246, 0.32) !important;
+        }
+        [data-theme="dark"] .shop-content [style*="background: #fffbeb"],
+        [data-theme="dark"] .shop-content [style*="background: #fef3c7"],
+        [data-theme="dark"] .shop-content [style*="background: #fff7ed"] {
+            background: rgba(245, 158, 11, 0.14) !important;
+            border-color: rgba(245, 158, 11, 0.32) !important;
+        }
+        [data-theme="dark"] .shop-content [style*="background: #faf5ff"],
+        [data-theme="dark"] .shop-content [style*="background: #f5f3ff"] {
+            background: rgba(139, 92, 246, 0.14) !important;
+            border-color: rgba(139, 92, 246, 0.32) !important;
+        }
+        [data-theme="dark"] .shop-content [style*="color: #000"],
+        [data-theme="dark"] .shop-content [style*="color:#000"],
+        [data-theme="dark"] .shop-content [style*="color: #0f172a"],
+        [data-theme="dark"] .shop-content [style*="color:#0f172a"],
+        [data-theme="dark"] .shop-content [style*="color: #1e293b"],
+        [data-theme="dark"] .shop-content [style*="color:#1e293b"] {
+            color: #f8fafc !important;
+        }
+        [data-theme="dark"] .shop-content [style*="color: #334155"],
+        [data-theme="dark"] .shop-content [style*="color:#334155"],
+        [data-theme="dark"] .shop-content [style*="color: #475569"],
+        [data-theme="dark"] .shop-content [style*="color:#475569"] {
+            color: #e2e8f0 !important;
+        }
+        [data-theme="dark"] .shop-content [style*="color: #64748b"],
+        [data-theme="dark"] .shop-content [style*="color:#64748b"],
+        [data-theme="dark"] .shop-content [style*="color: #94a3b8"] {
+            color: #cbd5e1 !important;
+        }
+        [data-theme="dark"] .shop-content h1,
+        [data-theme="dark"] .shop-content h2,
+        [data-theme="dark"] .shop-content h3,
+        [data-theme="dark"] .shop-content h4,
+        [data-theme="dark"] .shop-content label {
+            color: #f8fafc;
+        }
+        [data-theme="dark"] .shop-content [style*="color: #065f46"],
+        [data-theme="dark"] .shop-content [style*="color: #166534"],
+        [data-theme="dark"] .shop-content [style*="color: #15803d"],
+        [data-theme="dark"] .shop-content [style*="color: #047857"],
+        [data-theme="dark"] .shop-content [style*="color: #14532d"] {
+            color: #34d399 !important;
+        }
+        [data-theme="dark"] .shop-content [style*="color: #991b1b"],
+        [data-theme="dark"] .shop-content [style*="color: #b91c1c"],
+        [data-theme="dark"] .shop-content [style*="color: #dc2626"] {
+            color: #f87171 !important;
+        }
+        [data-theme="dark"] .shop-content [style*="color: #4338ca"],
+        [data-theme="dark"] .shop-content [style*="color: #3730a3"],
+        [data-theme="dark"] .shop-content [style*="color: #1e40af"],
+        [data-theme="dark"] .shop-content [style*="color: #1d4ed8"],
+        [data-theme="dark"] .shop-content [style*="color: #0369a1"] {
+            color: #93c5fd !important;
+        }
+        [data-theme="dark"] .shop-content [style*="color: #92400e"],
+        [data-theme="dark"] .shop-content [style*="color: #b45309"],
+        [data-theme="dark"] .shop-content [style*="color: #d97706"],
+        [data-theme="dark"] .shop-content [style*="color: #78350f"] {
+            color: #fbbf24 !important;
+        }
+        [data-theme="dark"] .shop-content table th {
+            background: #0f172a !important;
+            color: #cbd5e1 !important;
+            border-color: #1f2937 !important;
+        }
+        [data-theme="dark"] .shop-content table td {
+            border-color: #1f2937 !important;
+            color: #f1f5f9 !important;
+        }
+        [data-theme="dark"] .shop-content table td span:not(.badge):not([class*="badge-"]),
+        [data-theme="dark"] .shop-content table td strong:not(.badge),
+        [data-theme="dark"] .shop-content table td p,
+        [data-theme="dark"] .shop-content table td div {
+            color: #e2e8f0 !important;
+        }
+        [data-theme="dark"] .phone-thumb-placeholder {
+            background: rgba(99, 102, 241, 0.14) !important;
+            border-color: rgba(99, 102, 241, 0.32) !important;
+            color: #a5b4fc !important;
+        }
+        [data-theme="dark"] .shop-content .card,
+        [data-theme="dark"] .shop-content .card-body,
+        [data-theme="dark"] .shop-content p,
+        [data-theme="dark"] .shop-content li {
+            color: #e2e8f0;
+        }
+        [data-theme="dark"] .shop-content .badge {
+            color: #e2e8f0;
+        }
+        [data-theme="dark"] .shop-content .badge-success {
+            background: rgba(16, 185, 129, 0.2) !important;
+            color: #34d399 !important;
+            border: 1px solid rgba(16, 185, 129, 0.4) !important;
+        }
+        [data-theme="dark"] .shop-content .badge-danger {
+            background: rgba(239, 68, 68, 0.2) !important;
+            color: #fca5a5 !important;
+            border: 1px solid rgba(239, 68, 68, 0.4) !important;
+        }
+        [data-theme="dark"] .shop-content .badge-warning {
+            background: rgba(245, 158, 11, 0.2) !important;
+            color: #fcd34d !important;
+            border: 1px solid rgba(245, 158, 11, 0.4) !important;
+        }
+        [data-theme="dark"] .shop-content .badge-info {
+            background: rgba(59, 130, 246, 0.2) !important;
+            color: #93c5fd !important;
+            border: 1px solid rgba(59, 130, 246, 0.4) !important;
+        }
+        [data-theme="dark"] .shop-content .badge-purple {
+            background: rgba(139, 92, 246, 0.2) !important;
+            color: #c4b5fd !important;
+            border: 1px solid rgba(139, 92, 246, 0.4) !important;
+        }
+        [data-theme="dark"] .shop-content h1,
+        [data-theme="dark"] .shop-content h2,
+        [data-theme="dark"] .shop-content h3,
+        [data-theme="dark"] .shop-content h4,
+        [data-theme="dark"] .shop-content label {
+            color: #f8fafc !important;
         }
         ::-webkit-scrollbar-track {
             background: transparent;
@@ -482,12 +846,14 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--brand-indigo-600) 0%, var(--brand-indigo-700) 100%);
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #7c3aed 100%);
             color: #ffffff;
+            box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
         }
         .btn-primary:hover {
-            opacity: 0.95;
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+            opacity: 0.98;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.42);
         }
 
         .btn-secondary {
@@ -517,18 +883,38 @@
         .card {
             background-color: var(--surface-card);
             border: 1px solid var(--surface-border);
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            margin-bottom: 1.5rem;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            margin-bottom: 1rem;
             overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        [data-theme="dark"] .card,
+        [data-theme="dark"] .metric-card,
+        [data-theme="dark"] .stat-card {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
+        }
+        .metric-card:hover,
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(99, 102, 241, 0.55) !important;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.16) !important;
+        }
+        .form-control:focus,
+        .shop-content input:focus,
+        .shop-content select:focus,
+        .shop-content textarea:focus {
+            outline: none;
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
         }
 
         /* Global Metrics Grid & Modern Stat Cards */
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 1.25rem;
-            margin-bottom: 1.75rem;
+            gap: 0.85rem;
+            margin-bottom: 1.1rem;
         }
 
         .stat-card {
@@ -594,7 +980,7 @@
         }
 
         .card-header {
-            padding: 1.15rem 1.5rem;
+            padding: 0.85rem 1.15rem;
             border-bottom: 1px solid var(--surface-border);
             display: flex;
             align-items: center;
@@ -608,7 +994,7 @@
         }
 
         .card-body {
-            padding: 1.5rem;
+            padding: 1.1rem 1.25rem;
         }
 
         .table-responsive {
@@ -630,12 +1016,12 @@
             text-transform: uppercase;
             font-size: 0.6875rem;
             letter-spacing: 0.05em;
-            padding: 0.875rem 1.25rem;
+            padding: 0.65rem 1rem;
             border-bottom: 1px solid var(--surface-border);
         }
 
         table.data-table td {
-            padding: 1rem 1.25rem;
+            padding: 0.72rem 1rem;
             border-bottom: 1px solid var(--surface-border);
             color: var(--text-body);
             vertical-align: middle;
@@ -955,6 +1341,41 @@
             .grid-2col, [style*="grid-template-columns: 1fr 1fr"], [style*="grid-template-columns: 1fr 380px"], [style*="grid-template-columns: 360px 1fr"] {
                 grid-template-columns: 1fr !important;
             }
+
+            .shop-subnav-tabs,
+            .pos-subnav {
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .table-responsive {
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+
+        @media (max-width: 640px) {
+            [style*="grid-template-columns: 1.15fr 1fr"],
+            [style*="grid-template-columns: 1.35fr 1fr"],
+            [style*="grid-template-columns: 165px 1fr auto"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.65rem;
+            }
+
+            table.data-table th,
+            table.data-table td {
+                padding: 0.55rem 0.65rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 860px) {
@@ -1169,7 +1590,7 @@
                         <polyline points="16 17 21 12 16 7"></polyline>
                         <line x1="21" y1="12" x2="9" y2="12"></line>
                     </svg>
-                    <span>Sign out</span>
+                    <span>Log out</span>
                 </button>
             </form>
         </div>
@@ -1200,6 +1621,22 @@
             </div>
 
             <div class="shop-topbar-actions">
+                <button type="button" id="offlineStatusPill" onclick="window.posOfflineSync && window.posOfflineSync.sync()" class="btn btn-sm btn-secondary" style="border-radius: 9999px; font-size: 0.76rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.75rem; cursor: pointer;" title="Network & Offline Sync Status">
+                    <span id="offlineStatusDot" style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+                    <span class="topbar-action-text" id="offlineStatusLabel">Online</span>
+                </button>
+                <button type="button" onclick="toggleAppTheme()" class="btn btn-sm btn-secondary theme-toggle-btn" style="border-radius: 9999px; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.75rem; cursor: pointer;" title="Switch Light / Dark Mode" aria-label="Toggle color theme">
+                    <span class="theme-icon-slot">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </span>
+                    <span class="topbar-action-text theme-label-slot">Dark</span>
+                </button>
+                @if(($lowStockReminder['enabled'] ?? false) && ($lowStockReminder['total_count'] ?? 0) > 0)
+                    <button type="button" onclick="openLowStockModal()" class="btn btn-sm" style="background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.75rem; cursor: pointer;" title="Low Stock Reminder (Threshold ≤ {{ $lowStockReminder['threshold'] }})">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <span class="topbar-action-text">Low Stock ({{ $lowStockReminder['total_count'] }})</span>
+                    </button>
+                @endif
                 @if(auth()->user()->hasRole('Super Administrator') || auth()->user()->can('superadmin.view'))
                     <a href="{{ route('superadmin.dashboard') }}" class="btn btn-sm" style="background: #1e1b4b; color: #c7d2fe; border: 1px solid #4f46e5; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 0.35rem;" title="Return to Platform Super Admin">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -1830,7 +2267,272 @@
                 document.getElementById('quickSearchEmptyState').style.display = 'block';
             }
         }
+
+        function openLowStockModal() {
+            const modal = document.getElementById('lowStockReminderModal');
+            if (modal) {
+                modal.classList.add('open');
+                modal.style.display = 'flex';
+            }
+        }
+
+        function closeLowStockModal() {
+            const modal = document.getElementById('lowStockReminderModal');
+            if (modal) {
+                modal.classList.remove('open');
+                modal.style.display = 'none';
+            }
+        }
+
+        function syncThemeToggleUi() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const sunSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+            const moonSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+            document.querySelectorAll('.theme-icon-slot').forEach(el => { el.innerHTML = isDark ? sunSvg : moonSvg; });
+            document.querySelectorAll('.theme-label-slot').forEach(el => { el.textContent = isDark ? 'Light' : 'Dark'; });
+        }
+
+        function toggleAppTheme() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('pos_theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('pos_theme', 'dark');
+            }
+            syncThemeToggleUi();
+        }
+
+        document.addEventListener('DOMContentLoaded', syncThemeToggleUi);
+
+        // =========================================================================
+        // PWA Service Worker & Offline POS Sales Queue / Auto-Sync
+        // =========================================================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js').catch(function(err) {
+                    console.warn('ServiceWorker registration skipped:', err);
+                });
+            });
+        }
+
+        window.posOfflineSync = (function() {
+            const QUEUE_KEY = 'pos_offline_sales_queue';
+            const CHECKOUT_URL = "{{ route('shop.pos.checkout') }}";
+            let isSyncing = false;
+
+            function getQueue() {
+                try {
+                    const raw = localStorage.getItem(QUEUE_KEY);
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveQueue(queue) {
+                localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
+                updateStatusUi();
+            }
+
+            function enqueue(saleEntry) {
+                const queue = getQueue();
+                queue.push(saleEntry);
+                saveQueue(queue);
+                return queue.length;
+            }
+
+            function updateStatusUi() {
+                const pill = document.getElementById('offlineStatusPill');
+                const dot = document.getElementById('offlineStatusDot');
+                const label = document.getElementById('offlineStatusLabel');
+                if (!pill || !dot || !label) return;
+
+                const queue = getQueue();
+                const online = navigator.onLine;
+
+                if (!online) {
+                    pill.style.background = '#fef2f2';
+                    pill.style.color = '#b91c1c';
+                    pill.style.borderColor = '#fecaca';
+                    dot.style.background = '#ef4444';
+                    label.textContent = queue.length > 0 ? `Offline (${queue.length} queued)` : 'Offline Mode';
+                } else if (queue.length > 0) {
+                    pill.style.background = '#fffbeb';
+                    pill.style.color = '#b45309';
+                    pill.style.borderColor = '#fcd34d';
+                    dot.style.background = '#f59e0b';
+                    label.textContent = isSyncing ? `Syncing (${queue.length})...` : `Sync (${queue.length})`;
+                } else {
+                    pill.style.background = '';
+                    pill.style.color = '';
+                    pill.style.borderColor = '';
+                    dot.style.background = '#10b981';
+                    label.textContent = 'Online';
+                }
+            }
+
+            async function sync() {
+                if (isSyncing || !navigator.onLine) {
+                    updateStatusUi();
+                    return;
+                }
+
+                const queue = getQueue();
+                if (queue.length === 0) {
+                    updateStatusUi();
+                    return;
+                }
+
+                isSyncing = true;
+                updateStatusUi();
+
+                const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+                const remaining = [];
+                const conflicts = [];
+                let syncedCount = 0;
+
+                for (let i = 0; i < queue.length; i++) {
+                    const item = queue[i];
+                    try {
+                        const fd = new FormData();
+                        Object.entries(item.fields || {}).forEach(([k, v]) => {
+                            if (v !== null && v !== undefined) {
+                                fd.append(k, v);
+                            }
+                        });
+
+                        const res = await fetch(CHECKOUT_URL, {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': csrf
+                            },
+                            body: fd
+                        });
+
+                        if (res.ok) {
+                            syncedCount++;
+                        } else if (res.status >= 500) {
+                            remaining.push(item);
+                        } else {
+                            let reason = 'Validation or stock conflict';
+                            try {
+                                const errData = await res.json();
+                                if (errData && errData.message) reason = errData.message;
+                            } catch (e) {}
+                            conflicts.push({ invoice: item.offline_invoice || ('#' + (i + 1)), reason: reason });
+                        }
+                    } catch (err) {
+                        remaining.push(item);
+                    }
+                }
+
+                isSyncing = false;
+                saveQueue(remaining);
+
+                const main = document.querySelector('.shop-content');
+                if (syncedCount > 0 && main) {
+                    const notice = document.createElement('div');
+                    notice.className = 'alert alert-success';
+                    notice.innerHTML = `<span><strong>${syncedCount}</strong> offline sale(s) synced to the server!</span><button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;">&times;</button>`;
+                    main.prepend(notice);
+                }
+
+                if (conflicts.length > 0 && main) {
+                    const warn = document.createElement('div');
+                    warn.className = 'alert alert-danger';
+                    const details = conflicts.map(c => `<li><strong>${c.invoice}</strong>: ${c.reason}</li>`).join('');
+                    warn.innerHTML = `<div><strong>${conflicts.length} offline sale(s) could not be synced (conflict):</strong><ul style="margin:0.35rem 0 0 1.1rem;">${details}</ul></div><button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;font-size:1.1rem;">&times;</button>`;
+                    main.prepend(warn);
+                }
+            }
+
+            window.addEventListener('online', function() {
+                updateStatusUi();
+                sync();
+            });
+            window.addEventListener('offline', updateStatusUi);
+            document.addEventListener('DOMContentLoaded', function() {
+                updateStatusUi();
+                if (navigator.onLine && getQueue().length > 0) {
+                    sync();
+                }
+            });
+
+            return { enqueue, getQueue, sync, updateStatusUi };
+        })();
     </script>
+
+    <!-- Low Stock Reminder Modal -->
+    @if(($lowStockReminder['enabled'] ?? false) && ($lowStockReminder['total_count'] ?? 0) > 0)
+        <div id="lowStockReminderModal" class="modal-backdrop" style="z-index: 1210; display: none;" onclick="if(event.target === this) closeLowStockModal()">
+            <div class="modal-box" style="max-width: 620px; width: 95%; max-height: 85vh; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: #ffffff; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+                <div class="modal-header" style="background: #fffbeb; border-bottom: 1px solid #fde68a; padding: 0.9rem 1.25rem; display: flex; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 0.6rem;">
+                        <div style="background: #fef3c7; color: #d97706; width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 0.98rem; font-weight: 800; color: #92400e;">Low Stock Reminder ({{ $lowStockReminder['total_count'] }} Items)</h3>
+                            <div style="font-size: 0.76rem; color: #b45309;">Items at or below your configured limit of <strong>&le; {{ $lowStockReminder['threshold'] }} units</strong></div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeLowStockModal()" style="background: none; border: none; font-size: 1.4rem; color: #92400e; cursor: pointer; line-height: 1;">&times;</button>
+                </div>
+
+                <div style="padding: 1rem 1.25rem; overflow-y: auto; flex: 1;">
+                    @if($lowStockReminder['products']->isNotEmpty())
+                        <div style="margin-bottom: 1rem;">
+                            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #64748b; margin-bottom: 0.45rem;">Products &amp; Accessories ({{ $lowStockReminder['products']->count() }})</div>
+                            <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                                @foreach($lowStockReminder['products'] as $item)
+                                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.55rem 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+                                        <div>
+                                            <div style="font-size: 0.84rem; font-weight: 700; color: #0f172a;">{{ $item->name }}</div>
+                                            <div style="font-size: 0.72rem; color: #64748b;">Code: {{ $item->code ?? $item->sku ?? 'N/A' }}</div>
+                                        </div>
+                                        <span class="badge badge-danger" style="font-weight: 700;">{{ $item->stock_quantity }} left</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    @if($lowStockReminder['spare_parts']->isNotEmpty())
+                        <div>
+                            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #64748b; margin-bottom: 0.45rem;">Repair Spare Parts ({{ $lowStockReminder['spare_parts']->count() }})</div>
+                            <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                                @foreach($lowStockReminder['spare_parts'] as $part)
+                                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.55rem 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+                                        <div>
+                                            <div style="font-size: 0.84rem; font-weight: 700; color: #0f172a;">{{ $part->name }}</div>
+                                            <div style="font-size: 0.72rem; color: #64748b;">Part #: {{ $part->part_number }}</div>
+                                        </div>
+                                        <span class="badge badge-danger" style="font-weight: 700;">{{ $part->stock_quantity }} left</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                </div>
+
+                <div style="padding: 0.85rem 1.25rem; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                    @if(auth()->user()?->isOwnerOrAdmin())
+                        <a href="{{ route('shop.settings') }}#low-stock-settings" class="btn btn-sm btn-secondary" style="font-size: 0.78rem;">Configure Alert Quantity</a>
+                    @else
+                        <span></span>
+                    @endif
+                    <div style="display: flex; gap: 0.5rem;">
+                        <a href="{{ route('shop.purchases') }}" class="btn btn-sm btn-primary" style="font-size: 0.78rem;">Restock via Purchases</a>
+                        <button type="button" onclick="closeLowStockModal()" class="btn btn-sm btn-secondary" style="font-size: 0.78rem;">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
     @stack('scripts')
 </body>
 </html>

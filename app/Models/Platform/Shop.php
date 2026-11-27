@@ -31,12 +31,16 @@ class Shop extends Model
         'sms_sender_id',
         'sms_on_repair_ready',
         'sms_on_sale',
+        'low_stock_reminder_enabled',
+        'low_stock_threshold',
     ];
 
     protected $casts = [
         'sms_enabled' => 'boolean',
         'sms_on_repair_ready' => 'boolean',
         'sms_on_sale' => 'boolean',
+        'low_stock_reminder_enabled' => 'boolean',
+        'low_stock_threshold' => 'integer',
     ];
 
     public function smsLogs(): HasMany

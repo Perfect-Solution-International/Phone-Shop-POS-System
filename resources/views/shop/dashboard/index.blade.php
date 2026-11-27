@@ -228,6 +228,26 @@
             grid-template-columns: 1fr;
         }
     }
+    .invoice-code-pill {
+        color: #4f46e5;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        background: #eef2ff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        border: 1px solid #c7d2fe;
+        display: inline-block;
+    }
+    [data-theme="dark"] .invoice-code-pill {
+        background: rgba(99, 102, 241, 0.18) !important;
+        color: #a5b4fc !important;
+        border-color: rgba(99, 102, 241, 0.35) !important;
+    }
+    [data-theme="dark"] .today-badge-pill {
+        background: #1e293b !important;
+        color: #cbd5e1 !important;
+        border: 1px solid #334155 !important;
+    }
 </style>
 
 <!-- Modern Welcome Hero Banner -->
@@ -303,7 +323,11 @@
         <span class="metric-value">{{ number_format($metrics['low_stock_count']) }} Items</span>
         <span class="metric-sub">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-            Below reorder alert limit
+            @if($metrics['low_stock_reminder']['enabled'] ?? true)
+                At or below &le; {{ $metrics['low_stock_reminder']['threshold'] ?? 5 }} units
+            @else
+                Reminders paused in settings
+            @endif
         </span>
     </div>
 
@@ -320,7 +344,60 @@
             Across {{ $metrics['total_customers'] }} customer profiles
         </span>
     </div>
+
+    @if(!empty($metrics['trial_info']))
+    <a href="{{ route('shop.subscription.index') }}" class="metric-card" style="text-decoration: none; color: inherit;">
+        <div class="metric-card-top">
+            <span class="metric-label">7-Day Free Trial</span>
+            <div class="metric-icon-wrap" style="background: #eef2ff; color: #4f46e5;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+        </div>
+        <span class="metric-value" style="color: #4338ca;">{{ $metrics['trial_info']['days_left'] }} {{ $metrics['trial_info']['days_left'] === 1 ? 'Day' : 'Days' }} Left</span>
+        <span class="metric-sub" style="color: #4f46e5; font-weight: 600;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            Ends {{ $metrics['trial_info']['trial_ends_at']->format('M d, Y') }} • Upgrade Plan
+        </span>
+    </a>
+    @endif
 </div>
+
+@if(($metrics['low_stock_reminder']['enabled'] ?? false) && ($metrics['low_stock_reminder']['total_count'] ?? 0) > 0)
+<!-- Low Stock Reminder Alert Card -->
+<div class="card" style="margin-bottom: 0.85rem; border: 1px solid #fcd34d; background: #fffbeb;">
+    <div class="card-header" style="padding: 0.7rem 1.15rem; background: #fef3c7; border-bottom: 1px solid #fde68a; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+        <div style="display: flex; align-items: center; gap: 0.55rem;">
+            <div style="width: 28px; height: 28px; border-radius: 6px; background: #f59e0b; color: #ffffff; display: flex; align-items: center; justify-content: center;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            </div>
+            <div>
+                <span class="card-title" style="display: block; line-height: 1.2; font-size: 0.9375rem; color: #92400e;">Low Stock Reminder ({{ $metrics['low_stock_reminder']['total_count'] }} Items Need Attention)</span>
+                <span style="font-size: 0.74rem; color: #b45309;">Stock quantity is at or below your alert threshold (&le; {{ $metrics['low_stock_reminder']['threshold'] }} units)</span>
+            </div>
+        </div>
+        <div style="display: flex; gap: 0.45rem; align-items: center;">
+            @if(auth()->user()?->isOwnerOrAdmin())
+                <a href="{{ route('shop.settings') }}#low-stock-settings" class="btn btn-sm btn-secondary" style="font-size: 0.75rem; padding: 0.28rem 0.65rem;">Set Limit</a>
+            @endif
+            <a href="{{ route('shop.purchases') }}" class="btn btn-sm btn-primary" style="font-size: 0.75rem; padding: 0.28rem 0.65rem;">Restock Now</a>
+        </div>
+    </div>
+    <div style="padding: 0.75rem 1.15rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        @foreach($metrics['low_stock_reminder']['products']->take(6) as $lowProduct)
+            <span style="display: inline-flex; align-items: center; gap: 0.4rem; background: #ffffff; border: 1px solid #fde68a; border-radius: 8px; padding: 0.32rem 0.65rem; font-size: 0.78rem; color: #0f172a; font-weight: 600;">
+                <span>{{ $lowProduct->name }}</span>
+                <span class="badge badge-danger" style="font-size: 0.68rem;">{{ $lowProduct->stock_quantity }} left</span>
+            </span>
+        @endforeach
+        @foreach($metrics['low_stock_reminder']['spare_parts']->take(6) as $lowPart)
+            <span style="display: inline-flex; align-items: center; gap: 0.4rem; background: #ffffff; border: 1px solid #fde68a; border-radius: 8px; padding: 0.32rem 0.65rem; font-size: 0.78rem; color: #0f172a; font-weight: 600;">
+                <span>{{ $lowPart->name }} (Part)</span>
+                <span class="badge badge-danger" style="font-size: 0.68rem;">{{ $lowPart->stock_quantity }} left</span>
+            </span>
+        @endforeach
+    </div>
+</div>
+@endif
 
 <!-- Collections Breakdown & Daily Cash Register -->
 <div class="card" style="margin-bottom: 0.85rem;">
@@ -377,7 +454,7 @@
         <div class="card-header" style="padding: 0.65rem 1.15rem;">
             <div style="display: flex; align-items: center; gap: 0.5rem;">
                 <span class="card-title" style="font-size: 0.9375rem;">Recent POS Transactions</span>
-                <span class="badge" style="background: #f1f5f9; color: #475569; font-weight: 700; font-size: 0.72rem;">Today</span>
+                <span class="badge today-badge-pill" style="background: #f1f5f9; color: #475569; font-weight: 700; font-size: 0.72rem;">Today</span>
             </div>
             <a href="{{ route('shop.pos') }}" class="btn btn-sm btn-primary" style="padding: 0.3rem 0.75rem; border-radius: 7px; font-size: 0.78rem;">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -398,7 +475,7 @@
                     @forelse($metrics['recent_sales'] as $sale)
                     <tr>
                         <td>
-                            <strong style="color: #4f46e5; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; background: #eef2ff; padding: 2px 6px; border-radius: 4px; border: 1px solid #c7d2fe;">
+                            <strong class="invoice-code-pill">
                                 {{ $sale->invoice_number }}
                             </strong>
                         </td>
@@ -407,7 +484,7 @@
                         </td>
                         <td style="font-weight: 800; color: #0f172a; font-size: 0.8125rem;">LKR {{ number_format($sale->total_amount, 2) }}</td>
                         <td>
-                            <span class="badge badge-success" style="font-size: 0.7rem;">{{ ucfirst($sale->payment_status) }}</span>
+                            <span class="badge badge-success" style="font-size: 0.7rem;">{{ ucfirst($sale->payment_status ?: $sale->status ?: 'Paid') }}</span>
                         </td>
                     </tr>
                     @empty

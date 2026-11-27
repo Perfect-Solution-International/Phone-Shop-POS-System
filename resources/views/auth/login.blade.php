@@ -8,42 +8,18 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ mix('css/app.min.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --brand-navy-950: #050814;
-            --brand-navy-900: #0a0f1d;
-            --brand-navy-800: #151e32;
-            --brand-indigo-900: #1e1b4b;
-            --brand-indigo-700: #4338ca;
-            --brand-indigo-600: #4f46e5;
-            --brand-indigo-500: #6366f1;
-            --brand-indigo-100: #e0e7ff;
-            --brand-indigo-50: #eef2ff;
-            --brand-violet-600: #7c3aed;
-            --brand-violet-500: #8b5cf6;
-            --brand-emerald-600: #059669;
-            --brand-emerald-50: #ecfdf5;
-            --brand-sky-600: #0284c7;
-            --brand-sky-50: #f0f9ff;
-            --surface-white: #ffffff;
-            --surface-muted: #f8fafc;
-            --surface-border: #e2e8f0;
-            --text-heading: #0f172a;
-            --text-body: #334155;
-            --text-muted: #64748b;
-            --text-light: #94a3b8;
-            --color-danger: #ef4444;
-            --color-danger-bg: #fef2f2;
-            --color-danger-border: #fecaca;
-            --color-success: #10b981;
-            --color-success-bg: #ecfdf5;
-            --color-success-border: #a7f3d0;
-            --radius-xl: 22px;
-            --radius-lg: 14px;
-            --radius-md: 10px;
-            --radius-sm: 6px;
+            --bg-canvas: #050814;
+            --bg-panel: #080b18;
+            --brand-indigo: #4f46e5;
+            --brand-indigo-light: #6366f1;
+            --brand-violet: #7c3aed;
+            --brand-violet-light: #8b5cf6;
+            --text-white: #ffffff;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(99, 102, 241, 0.72);
         }
 
         *, *::before, *::after {
@@ -52,549 +28,457 @@
             padding: 0;
         }
 
-        html {
-            font-size: 16px;
-            -webkit-text-size-adjust: 100%;
-        }
-
-        body {
-            background-color: var(--brand-navy-950) !important;
-            background-image: 
-                radial-gradient(ellipse 90% 60% at 50% -10%, rgba(99, 102, 241, 0.32), transparent 70%),
-                radial-gradient(circle 520px at 85% 75%, rgba(124, 58, 237, 0.18), transparent 70%),
-                radial-gradient(circle 480px at 15% 30%, rgba(79, 70, 229, 0.16), transparent 70%),
-                radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.2px) !important;
-            background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px !important;
-            background-attachment: fixed !important;
+        html, body {
             min-height: 100vh;
             min-height: 100dvh;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(ellipse 75% 55% at 50% 0%, rgba(79, 70, 229, 0.22), transparent 70%),
+                radial-gradient(circle 480px at 80% 80%, rgba(124, 58, 237, 0.16), transparent 70%),
+                radial-gradient(circle 420px at 15% 25%, rgba(79, 70, 229, 0.12), transparent 70%);
+            color: var(--text-white);
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            margin: 0;
-            padding: clamp(1.5rem, 3.5vw, 3rem) clamp(1rem, 2.5vw, 1.5rem);
-            color: var(--text-body);
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            justify-content: center;
+            padding: clamp(1rem, 3vw, 2rem);
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            overflow-x: hidden;
-            position: relative;
         }
 
-        .ambient-aurora {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: clamp(320px, 80vw, 680px);
-            height: clamp(320px, 80vw, 680px);
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(124, 58, 237, 0.1) 40%, transparent 70%);
-            filter: blur(80px);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .auth-container-shell,
-        .login-shell {
+        .login-wrapper {
             width: 100%;
-            max-width: 480px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
+            max-width: 920px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 0 !important;
+            gap: 1rem;
         }
 
-        /* 
-         * ULTRA-PREMIUM CARD DESIGN
-         */
-        .fallback-card,
-        .login-card {
-            background: var(--surface-white) !important;
-            border-radius: var(--radius-xl) !important;
-            border: 1px solid rgba(255, 255, 255, 0.95) !important;
-            box-shadow: 
-                0 0 0 1px rgba(226, 232, 240, 0.8),
-                0 25px 60px -15px rgba(0, 0, 0, 0.5),
-                0 0 50px -10px rgba(99, 102, 241, 0.3) !important;
-            padding: clamp(1.85rem, 4vw, 2.5rem) clamp(1.35rem, 3.5vw, 2.25rem) 2rem !important;
-            width: 100% !important;
-            max-width: 480px !important;
-            position: relative !important;
-            overflow: hidden !important;
-            transition: all 0.25s ease !important;
+        .login-split-card {
+            position: relative;
+            width: 100%;
+            min-height: 540px;
+            background: var(--bg-panel);
+            border: 1.5px solid var(--border-glow);
+            border-radius: 16px;
+            box-shadow:
+                0 0 38px rgba(79, 70, 229, 0.32),
+                0 0 80px -15px rgba(124, 58, 237, 0.25),
+                0 25px 60px rgba(0, 0, 0, 0.75);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
         }
 
-        .fallback-card::before,
-        .login-card::before {
+        /* Diagonal glowing gradient panel on the right */
+        .welcome-diagonal-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .welcome-diagonal-bg::before {
             content: "";
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%) !important;
-            border-radius: 22px 22px 0 0;
-            z-index: 5;
+            top: -12%;
+            left: 44%;
+            right: -18%;
+            height: 126%;
+            background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 40%, #4f46e5 70%, #7c3aed 100%);
+            transform: skewX(15deg);
+            transform-origin: top left;
+            border-left: 2px solid rgba(139, 92, 246, 0.9);
+            box-shadow: -8px 0 30px rgba(99, 102, 241, 0.4);
         }
 
-        /* 
-         * HEADER BRANDING
-         */
-        .card-header-block,
-        .login-header {
-            text-align: center;
-            margin-bottom: 1.5rem;
+        .login-left {
             position: relative;
+            z-index: 2;
+            padding: 2.25rem 3rem 2.25rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
-        .fallback-brand-icon {
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            width: 56px !important;
-            height: 56px !important;
-            background: linear-gradient(135deg, var(--brand-indigo-600) 0%, var(--brand-violet-600) 100%) !important;
-            border-radius: 16px !important;
-            color: #ffffff !important;
-            margin: 0 auto 0.75rem !important;
-            box-shadow: 0 10px 20px -3px rgba(79, 70, 229, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
-            border: 1px solid rgba(255, 255, 255, 0.3) !important;
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+        .login-heading {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.02em;
         }
 
-        .fallback-brand-icon:hover {
-            transform: scale(1.08) rotate(-2deg) !important;
+        .login-right {
+            position: relative;
+            z-index: 2;
+            padding: 2.5rem 2.35rem 2.5rem 5.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            text-align: right;
         }
 
-        .fallback-brand-icon svg {
-            width: 28px !important;
-            height: 28px !important;
+        .welcome-brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            max-width: 100%;
         }
 
-        .brand-kicker-pill {
-            display: inline-flex !important;
-            align-items: center !important;
-            gap: 0.4rem !important;
-            font-size: 0.6875rem !important;
-            font-weight: 700 !important;
-            text-transform: uppercase !important;
-            letter-spacing: 0.08em !important;
-            color: var(--brand-indigo-600) !important;
-            background: var(--brand-indigo-50) !important;
-            border: 1px solid var(--brand-indigo-100) !important;
-            border-radius: 9999px !important;
-            padding: 0.25rem 0.75rem !important;
-            margin: 0 auto 0.5rem !important;
+        .welcome-title {
+            font-size: clamp(1.85rem, 3vw, 2.35rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.85rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
         }
 
-        .brand-kicker-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: var(--brand-indigo-600);
-            display: inline-block;
-            box-shadow: 0 0 8px rgba(79, 70, 229, 0.8);
-            animation: pulse-dot 2s infinite ease-in-out;
+        .welcome-desc {
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 245px;
         }
 
-        @keyframes pulse-dot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.6; transform: scale(1.2); }
+        /* Quick Demo Account Pills */
+        .demo-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(99, 102, 241, 0.28);
+            border-radius: 10px;
+            padding: 0.55rem 0.65rem;
+            margin-bottom: 1.25rem;
         }
 
-        .card-title,
-        #login-heading {
-            font-size: 1.45rem !important;
-            font-weight: 800 !important;
-            color: #0f172a !important;
-            margin-bottom: 0.25rem !important;
-            letter-spacing: -0.025em !important;
-            line-height: 1.25 !important;
-        }
-
-        .card-subtitle {
-            font-size: 0.825rem !important;
-            color: #64748b !important;
-            font-weight: 500 !important;
-            line-height: 1.4 !important;
-        }
-
-        /* 
-         * FORM INPUTS WITH CRISP SVG ICONS
-         */
-        .form-group {
-            margin-bottom: 1.25rem !important;
-        }
-
-        .form-label-row {
+        .demo-box-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.45rem;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
         }
 
-        .form-label {
-            font-size: 0.8125rem;
-            font-weight: 650;
-            color: #1e293b;
+        .demo-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.35rem;
         }
 
-        .required-star {
-            color: #ef4444;
-            margin-left: 2px;
-        }
-
-        .forgot-link {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: #4f46e5;
-            text-decoration: none;
-            transition: color 0.15s ease;
-        }
-
-        .forgot-link:hover {
-            color: #3730a3;
-            text-decoration: underline;
-        }
-
-        .input-shell {
-            position: relative;
-            display: flex;
-            align-items: center;
+        .demo-account-pill {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 7px;
+            padding: 0.4rem 0.5rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: #e2e8f0;
             width: 100%;
         }
 
-        .input-icon-prefix {
-            position: absolute;
-            left: 1rem;
+        .demo-account-pill:hover {
+            border-color: var(--brand-indigo-light);
+            background: rgba(79, 70, 229, 0.18);
+        }
+
+        .demo-account-pill.active {
+            border-color: var(--brand-violet-light);
+            background: rgba(79, 70, 229, 0.28);
+            box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.5);
+        }
+
+        /* Underline Inputs matching the reference design */
+        .underline-field {
+            position: relative;
+            margin-bottom: 1.35rem;
+        }
+
+        .underline-field label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
             color: #94a3b8;
+            margin-bottom: 0.25rem;
+        }
+
+        .underline-input-wrap {
+            position: relative;
             display: flex;
             align-items: center;
-            justify-content: center;
-            pointer-events: none;
-            z-index: 2;
-            transition: color 0.15s ease;
+            border-bottom: 1.5px solid rgba(255, 255, 255, 0.45);
+            transition: border-color 0.2s ease;
         }
 
-        .input-shell:focus-within .input-icon-prefix {
-            color: #4f46e5;
+        .underline-input-wrap:focus-within {
+            border-bottom-color: var(--brand-violet-light);
         }
 
-        .fallback-input {
-            width: 100% !important;
-            min-height: 48px !important;
-            padding: 0.75rem 1rem 0.75rem 2.85rem !important;
-            font-size: 0.9375rem !important;
-            color: #0f172a !important;
-            background-color: #f8fafc !important;
-            border: 1.5px solid #cbd5e1 !important;
-            border-radius: var(--radius-md) !important;
-            outline: none !important;
-            transition: all 0.2s ease !important;
+        .underline-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: 0.94rem;
+            font-weight: 500;
+            padding: 0.5rem 2.2rem 0.5rem 0;
+            font-family: inherit;
         }
 
-        .fallback-input.has-toggle {
-            padding-right: 3.25rem !important;
+        .underline-input::placeholder {
+            color: #64748b;
         }
 
-        .fallback-input:focus {
-            background-color: #ffffff !important;
-            border-color: #6366f1 !important;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+        /* Prevent white autofill flash on dark background */
+        .underline-input:-webkit-autofill,
+        .underline-input:-webkit-autofill:hover,
+        .underline-input:-webkit-autofill:focus {
+            -webkit-text-fill-color: #ffffff;
+            -webkit-box-shadow: 0 0 0px 1000px #080b18 inset;
+            transition: background-color 5000s ease-in-out 0s;
         }
 
-        .input-toggle-btn {
+        .field-right-icon {
             position: absolute;
-            right: 0.75rem;
-            background: transparent !important;
-            border: none !important;
-            color: #64748b !important;
-            cursor: pointer;
-            padding: 0.35rem !important;
-            border-radius: 6px !important;
+            right: 0.15rem;
+            color: #e2e8f0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.15s ease;
-            z-index: 2;
+            background: none;
+            border: none;
+            padding: 0.25rem;
         }
 
-        .input-toggle-btn:hover {
-            color: #4f46e5 !important;
-            background-color: #eef2ff !important;
+        .field-right-btn {
+            cursor: pointer;
+            color: #cbd5e1;
+            transition: color 0.15s ease;
         }
 
-        /* 
-         * REMEMBER ME CHECKBOX
-         */
-        .remember-row {
-            display: flex !important;
-            align-items: center !important;
-            gap: 0.65rem !important;
-            margin: 1.15rem 0 1.35rem !important;
-            cursor: pointer !important;
+        .field-right-btn:hover {
+            color: #ffffff;
         }
 
-        .custom-checkbox {
-            appearance: none;
-            -webkit-appearance: none;
-            width: 18px !important;
-            height: 18px !important;
-            border: 1.5px solid #cbd5e1 !important;
-            border-radius: 5px !important;
-            background-color: #ffffff !important;
-            cursor: pointer !important;
-            position: relative !important;
-            outline: none !important;
-            flex-shrink: 0 !important;
-            transition: all 0.15s ease !important;
-            margin: 0 !important;
+        .form-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 1.35rem;
+            font-size: 0.78rem;
         }
 
-        .custom-checkbox:checked {
-            background-color: #4f46e5 !important;
-            border-color: #4f46e5 !important;
+        .remember-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: #cbd5e1;
+            cursor: pointer;
+            user-select: none;
         }
 
-        .custom-checkbox:checked::after {
-            content: "" !important;
-            position: absolute !important;
-            left: 5px !important;
-            top: 2px !important;
-            width: 5px !important;
-            height: 9px !important;
-            border: solid #ffffff !important;
-            border-width: 0 2px 2px 0 !important;
-            transform: rotate(45deg) !important;
+        .remember-wrap input[type="checkbox"] {
+            accent-color: var(--brand-indigo-light);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
         }
 
-        .remember-label {
-            font-size: 0.8125rem !important;
-            font-weight: 550 !important;
-            color: #475569 !important;
-            cursor: pointer !important;
-            user-select: none !important;
+        .forgot-link {
+            color: #a5b4fc;
+            text-decoration: none;
+            font-weight: 600;
         }
 
-        /* 
-         * HERO LOGIN BUTTON
-         */
-        .fallback-btn {
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 0.6rem !important;
-            width: 100% !important;
-            min-height: 50px !important;
-            padding: 0.875rem 1.5rem !important;
-            font-size: 0.95rem !important;
-            font-weight: 750 !important;
-            letter-spacing: 0.01em !important;
-            color: #ffffff !important;
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #7c3aed 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.25) !important;
-            border-radius: var(--radius-md) !important;
-            cursor: pointer !important;
-            box-shadow: 0 10px 25px -4px rgba(99, 102, 241, 0.5), 0 4px 10px -2px rgba(124, 58, 237, 0.3) !important;
-            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-            position: relative !important;
-            overflow: hidden !important;
+        .forgot-link:hover {
+            color: #ffffff;
+            text-decoration: underline;
         }
 
-        .fallback-btn:hover:not(:disabled) {
-            background: linear-gradient(135deg, #4338ca 0%, #4f46e5 50%, #6d28d9 100%) !important;
-            transform: translateY(-2px) !important;
-            box-shadow: 0 16px 32px -4px rgba(99, 102, 241, 0.6), 0 6px 14px -2px rgba(124, 58, 237, 0.4) !important;
+        .pill-login-btn {
+            width: 100%;
+            height: 44px;
+            border: none;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #4338ca 0%, #6366f1 45%, #7c3aed 100%);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.45);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
         }
 
-        .fallback-btn:hover:not(:disabled) .btn-arrow-icon {
-            transform: translateX(4px) !important;
+        .pill-login-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 28px rgba(124, 58, 237, 0.55);
         }
 
-        .fallback-btn:disabled {
-            opacity: 0.75 !important;
-            cursor: wait !important;
-            transform: none !important;
+        .pill-login-btn:active {
+            transform: translateY(0);
         }
 
-        .btn-arrow-icon {
-            transition: transform 0.2s ease;
+        .signup-row {
+            margin-top: 1.15rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+
+        .signup-row a {
+            color: #a78bfa;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 0.25rem;
+        }
+
+        .signup-row a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .alert-box {
+            border-radius: 10px;
+            padding: 0.7rem 0.85rem;
+            margin-bottom: 1rem;
+            font-size: 0.79rem;
+            line-height: 1.4;
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            color: #fecaca;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            color: #a7f3d0;
+        }
+
+        .alert-info {
+            background: rgba(99, 102, 241, 0.16);
+            border: 1px solid rgba(129, 140, 248, 0.45);
+            color: #e0e7ff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
         }
 
         .btn-spinner {
             display: none;
-            animation: spin 1s linear infinite;
+            animation: spin 0.8s linear infinite;
         }
 
         @keyframes spin {
-            from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
 
-        /* 
-         * REGISTRATION & PUBLIC ACCESS CTA BLOCKS
-         */
-        .auth-actions-card {
-            margin-top: 1.5rem;
-            padding-top: 1.25rem;
-            border-top: 1px solid #f1f5f9;
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-        }
-
-        .action-cta-pill {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.65rem 0.85rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 0.78rem;
-            font-weight: 600;
-            transition: all 0.15s ease;
-        }
-
-        .action-cta-register {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            color: #166534;
-        }
-
-        .action-cta-register:hover {
-            background: #dcfce7;
-            border-color: #86efac;
-            color: #14532d;
-            text-decoration: none;
-        }
-
-        .action-cta-track {
-            background: #f0f9ff;
-            border: 1px solid #bae6fd;
-            color: #0369a1;
-        }
-
-        .action-cta-track:hover {
-            background: #e0f2fe;
-            border-color: #7dd3fc;
-            color: #075985;
-            text-decoration: none;
-        }
-
-        /* Security Trust Seal */
-        .security-badge {
+        .security-footer {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.45rem;
-            margin-top: 1.35rem;
             font-size: 0.72rem;
             color: #64748b;
             text-align: center;
         }
 
-        .security-badge svg {
-            width: 14px;
-            height: 14px;
-            color: var(--color-success);
-            flex-shrink: 0;
-        }
-
-        /* Demo Account Selector Pills */
-        .demo-account-pill {
-            background: #ffffff;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 0.45rem 0.65rem;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            width: 100%;
-        }
-        .demo-account-pill:hover {
-            border-color: #4f46e5;
-            background: #f0f4ff;
-            transform: translateY(-1px);
-        }
-        .demo-account-pill.active {
-            border-color: #4f46e5;
-            background: #eef2ff;
-            box-shadow: 0 0 0 1px #4f46e5;
+        @media (max-width: 780px) {
+            .login-split-card {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+            .welcome-diagonal-bg::before {
+                display: none;
+            }
+            .login-right {
+                order: -1;
+                background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 60%, #7c3aed 100%);
+                align-items: center;
+                text-align: center;
+                padding: 1.75rem 1.5rem;
+                border-bottom: 1.5px solid rgba(139, 92, 246, 0.6);
+            }
+            .welcome-desc {
+                max-width: 100%;
+            }
         }
     </style>
 </head>
 <body data-application-name="{{ $applicationName }}" data-login-preview-url="{{ $loginPreviewUrl }}" data-login-url="{{ route('login', [], false) }}" data-login-store-url="{{ route('login.store', [], false) }}" data-csrf-url="{{ route('sanctum.csrf-cookie', [], false) }}">
-    <div class="ambient-aurora" aria-hidden="true"></div>
+    <div class="login-wrapper" id="login">
+        <main class="login-split-card" role="main">
+            <div class="welcome-diagonal-bg" aria-hidden="true"></div>
 
-    <div class="auth-container-shell">
-        <div id="login">
-            <main class="fallback-card" role="main">
-                <!-- Header with Icon & Branding -->
-                <header class="card-header-block">
-                    <div class="fallback-brand-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                        </svg>
-                    </div>
-
-                    <div class="brand-kicker-pill">
-                        <span class="brand-kicker-dot"></span>
-                        <span id="brandKickerText">Enterprise POS &amp; SaaS Cloud</span>
-                    </div>
-
-                    <h1 class="card-title">{{ $applicationName }}</h1>
-                    <p class="card-subtitle">Retail POS, IMEI Tracking &amp; Repair Center</p>
-                </header>
+            <!-- Left Panel: Login Form -->
+            <section class="login-left">
+                <h1 class="login-heading">Login</h1>
 
                 @auth
-                    <div style="background-color: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1.25rem; font-size: 0.85rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
-                        <span>Signed in as: <strong>{{ auth()->user()->email }}</strong></span>
-                        <a href="{{ auth()->user()->hasRole('Super Administrator') ? route('superadmin.dashboard') : route('shop.dashboard') }}" style="font-weight: 600; color: #2563eb; text-decoration: underline;">Go to Dashboard &rarr;</a>
+                    <div class="alert-box alert-info">
+                        <span>Logged in as: <strong>{{ auth()->user()->email }}</strong></span>
+                        <a href="{{ auth()->user()->hasRole('Super Administrator') ? route('superadmin.dashboard') : route('shop.dashboard') }}" style="color: #a5b4fc; font-weight: 700; text-decoration: underline;">Go to Dashboard &rarr;</a>
                     </div>
                 @endauth
 
                 @if (session('status'))
-                    <div style="background-color: var(--color-success-bg); border: 1px solid var(--color-success-border); color: #065f46; padding: 0.85rem 1rem; border-radius: 10px; margin-bottom: 1.25rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;" role="status">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                        <span>{{ session('status') }}</span>
+                    <div class="alert-box alert-success" role="status">
+                        {{ session('status') }}
                     </div>
                 @endif
 
                 @if ($errors->any())
-                    <div style="background-color: var(--color-danger-bg); border: 1px solid var(--color-danger-border); color: #991b1b; padding: 0.85rem 1rem; border-radius: 10px; margin-bottom: 1.25rem; font-size: 0.8125rem;" role="alert">
-                        <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink: 0; margin-top: 0.15rem;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                            <ul style="margin: 0; padding-left: 1rem; list-style-type: disc;">
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
+                    <div class="alert-box alert-error" role="alert">
+                        <ul style="margin: 0; padding-left: 1.1rem;">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
                     </div>
                 @endif
 
                 @if (isset($currentUser) && $currentUser)
-                    <div style="background: #eef2ff; border: 1.5px solid #c7d2fe; border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-size: 0.8125rem;">
-                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
-                            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span>
-                                <span style="color: #4338ca; font-weight: 600;">Active session:</span>
-                                <strong style="color: #1e1b4b;">{{ $currentUser->name }} ({{ $currentUser->email }})</strong>
-                            </div>
-                            <div style="display: flex; gap: 0.75rem; align-items: center;">
-                                @if (isset($currentDestination) && $currentDestination)
-                                    <a href="{{ $currentDestination }}" style="color: #4f46e5; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;">
-                                        Open Workspace &rarr;
-                                    </a>
-                                @endif
-                                <a href="{{ route('logout') }}" style="color: #ef4444; font-weight: 600; text-decoration: underline;">Sign out</a>
-                            </div>
+                    <div class="alert-box alert-info">
+                        <div>
+                            <span style="color: #a5b4fc;">Active:</span>
+                            <strong>{{ $currentUser->name }}</strong>
+                        </div>
+                        <div style="display: flex; gap: 0.65rem; align-items: center;">
+                            @if (isset($currentDestination) && $currentDestination)
+                                <a href="{{ $currentDestination }}" style="color: #a5b4fc; font-weight: 700; text-decoration: none;">Workspace &rarr;</a>
+                            @endif
+                            <a href="{{ route('logout') }}" style="color: #fca5a5; font-weight: 600; text-decoration: underline;">Log out</a>
                         </div>
                     </div>
                 @endif
@@ -602,99 +486,80 @@
                 <form id="fallbackLoginForm" method="POST" action="{{ route('login.store') }}" novalidate>
                     @csrf
 
-                    <!-- Quick Demo Accounts Auto-fill Box -->
-                    <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 0.65rem 0.75rem; margin-bottom: 1.25rem;">
-                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.45rem;">
-                            <span style="font-size: 0.72rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em;">Default Accounts</span>
-                            <span style="font-size: 0.7rem; font-weight: 600; color: #4f46e5;">Click to auto-fill</span>
+                    <!-- Quick Demo Accounts -->
+                    <div class="demo-box">
+                        <div class="demo-box-header">
+                            <span>Quick Accounts</span>
+                            <span style="color: #a5b4fc;">Click to fill</span>
                         </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.4rem;">
-                            <button type="button" onclick="fillDemoCredentials('shelinim.senevirathna@gmail.com', 'Abc-123456789', 'pillShopOwner')" class="demo-account-pill active" id="pillShopOwner" title="Shop Owner Account (shelinim.senevirathna@gmail.com)">
-                                <div style="font-size: 0.76rem; font-weight: 750; color: #1e1b4b; display: flex; align-items: center; gap: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                    <span>🏪</span>
-                                    <span>Shop Owner</span>
+                        <div class="demo-pills-grid">
+                            <button type="button" onclick="fillDemoCredentials('shelinim.senevirathna@gmail.com', 'Abc-123456789', 'pillShopOwner')" class="demo-account-pill active" id="pillShopOwner" title="Shop Owner Account">
+                                <div style="font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; gap: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                    <span>Owner</span>
                                 </div>
-                                <div style="font-size: 0.67rem; color: #4f46e5; font-family: ui-monospace, monospace; margin-top: 0.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">shelinim...</div>
+                                <div style="font-size: 0.63rem; color: #a5b4fc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">shelinim...</div>
                             </button>
-                            <button type="button" onclick="fillDemoCredentials('s2@gmail.com', 'password123', 'pillStaff')" class="demo-account-pill" id="pillStaff" title="Staff / Cashier Account (s2@gmail.com)">
-                                <div style="font-size: 0.76rem; font-weight: 750; color: #1e1b4b; display: flex; align-items: center; gap: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                    <span>💼</span>
-                                    <span>Staff</span>
+                            <button type="button" onclick="fillDemoCredentials('s2@gmail.com', 'password123', 'pillStaff')" class="demo-account-pill" id="pillStaff" title="Staff / Cashier Account">
+                                <div style="font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; gap: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                    <span>Cashier</span>
                                 </div>
-                                <div style="font-size: 0.67rem; color: #64748b; font-family: ui-monospace, monospace; margin-top: 0.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">s2@gmail.com</div>
+                                <div style="font-size: 0.63rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">s2@gmail.com</div>
                             </button>
-                            <button type="button" onclick="fillDemoCredentials('superadmin@pos.lk', 'password', 'pillSuperAdmin')" class="demo-account-pill" id="pillSuperAdmin" title="Super Administrator Account (superadmin@pos.lk)">
-                                <div style="font-size: 0.76rem; font-weight: 750; color: #1e1b4b; display: flex; align-items: center; gap: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                    <span>👑</span>
-                                    <span>Super Admin</span>
+                            <button type="button" onclick="fillDemoCredentials('superadmin@pos.lk', 'password', 'pillSuperAdmin')" class="demo-account-pill" id="pillSuperAdmin" title="Super Admin Account">
+                                <div style="font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; gap: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                    <span>Admin</span>
                                 </div>
-                                <div style="font-size: 0.67rem; color: #64748b; font-family: ui-monospace, monospace; margin-top: 0.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">superadmin...</div>
+                                <div style="font-size: 0.63rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">superadmin...</div>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Email Input with Icon Prefix -->
-                    <div class="form-group">
-                        <div class="form-label-row">
-                            <label for="email" class="form-label">
-                                Email address <span class="required-star">*</span>
-                            </label>
-                        </div>
-                        <div class="input-shell">
-                            <span class="input-icon-prefix" aria-hidden="true">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                    <polyline points="22,6 12,13 2,6"></polyline>
+                    <!-- Email / Username Field -->
+                    <div class="underline-field">
+                        <label for="email">Email / Username</label>
+                        <div class="underline-input-wrap">
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                autocomplete="username"
+                                inputmode="email"
+                                class="underline-input"
+                                value="{{ old('email', 'shelinim.senevirathna@gmail.com') }}"
+                                required
+                                autofocus
+                                placeholder="Enter your email"
+                            >
+                            <span class="field-right-icon" aria-hidden="true">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
                                 </svg>
                             </span>
-                            <input 
-                                id="email" 
-                                name="email" 
-                                type="email" 
-                                autocomplete="username" 
-                                inputmode="email" 
-                                class="fallback-input" 
-                                value="{{ old('email', 'shelinim.senevirathna@gmail.com') }}" 
-                                required 
-                                autofocus 
-                                placeholder="name@yourshop.com"
-                                aria-required="true"
-                            >
                         </div>
                     </div>
 
-                    <!-- Password Input with Lock Icon Prefix & Eye Toggle -->
-                    <div class="form-group">
-                        <div class="form-label-row">
-                            <label for="password" class="form-label">
-                                Password <span class="required-star">*</span>
-                            </label>
-                            <a href="{{ route('password.request') }}" class="forgot-link">Forgot password?</a>
-                        </div>
-                        <div class="input-shell">
-                            <span class="input-icon-prefix" aria-hidden="true">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                                </svg>
-                            </span>
-                            <input 
-                                id="password" 
-                                name="password" 
-                                type="password" 
-                                autocomplete="current-password" 
-                                class="fallback-input has-toggle" 
-                                value="Abc-123456789"
-                                required 
-                                placeholder="••••••••••••"
-                                aria-required="true"
+                    <!-- Password Field -->
+                    <div class="underline-field">
+                        <label for="password">Password</label>
+                        <div class="underline-input-wrap">
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                autocomplete="current-password"
+                                class="underline-input"
+                                value="{{ old('email') ? '' : 'Abc-123456789' }}"
+                                required
+                                placeholder="Enter your password"
                             >
-                            <button type="button" class="input-toggle-btn" onclick="toggleFallbackPassword('password', this)" aria-label="Toggle password visibility">
-                                <svg id="eyeIconOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                    <circle cx="12" cy="12" r="3"></circle>
+                            <button type="button" class="field-right-icon field-right-btn" onclick="toggleFallbackPassword('password', this)" aria-label="Toggle password visibility" title="Show / Hide Password">
+                                <svg id="eyeIconOpen" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
                                 </svg>
-                                <svg id="eyeIconClosed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                                <svg id="eyeIconClosed" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
                                     <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
                                     <line x1="1" y1="1" x2="23" y2="23"></line>
                                 </svg>
@@ -702,45 +567,50 @@
                         </div>
                     </div>
 
-                    <!-- Remember Me Checkbox -->
-                    <label class="remember-row" for="remember">
-                        <input type="checkbox" id="remember" name="remember" value="1" class="custom-checkbox" checked>
-                        <span class="remember-label">Keep me signed in on this device</span>
-                    </label>
+                    <div class="form-meta-row">
+                        <label class="remember-wrap" for="remember">
+                            <input type="checkbox" id="remember" name="remember" value="1" checked>
+                            <span>Keep me logged in</span>
+                        </label>
+                        <a href="{{ route('password.request') }}" class="forgot-link">Forgot password?</a>
+                    </div>
 
-                    <!-- Submit Hero Button -->
-                    <button type="submit" id="loginSubmitBtn" class="fallback-btn">
-                        <svg id="loginSpinner" class="btn-spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <button type="submit" id="loginSubmitBtn" class="pill-login-btn">
+                        <svg id="loginSpinner" class="btn-spinner" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                             <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
                             <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
                         </svg>
                         <span id="loginSubmitText">Login</span>
-                        <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
                     </button>
+
+                    <div class="signup-row">
+                        Don't have an account?
+                        <a href="{{ route('register') }}">Sign Up</a>
+                    </div>
                 </form>
+            </section>
 
-                <!-- Dedicated Registration Action Card -->
-                <div class="auth-actions-card">
-                    <a href="{{ route('register') }}" class="action-cta-pill action-cta-register">
-                        <div style="display: flex; align-items: center; gap: 0.5rem;">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
-                            <span>New Store Owner? <strong>Register Shop (7-Day Trial)</strong></span>
-                        </div>
-                        <span>&rarr;</span>
-                    </a>
+            <!-- Right Panel: Welcome Back Diagonal Banner -->
+            <aside class="login-right">
+                <div class="welcome-brand-pill">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                    </svg>
+                    <span>{{ $applicationName }}</span>
                 </div>
-            </main>
-        </div>
+                <h2 class="welcome-title">WELCOME<br>BACK!</h2>
+                <p class="welcome-desc">
+                    Smart Phone Shop POS, IMEI Stock Control, Cashier Tills &amp; Repair Management in one unified cloud workspace.
+                </p>
+            </aside>
+        </main>
 
-        <!-- Enterprise Security Trust Seal -->
-        <div class="security-badge" aria-label="Security status">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <div class="security-footer" aria-label="Security status">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             </svg>
-            <span>Strict Multi-Tenant Isolation &bull; Automatic Role Routing</span>
+            <span>Secure Multi-Tenant POS &bull; 7-Day Free Trial Ready</span>
         </div>
     </div>
 
@@ -749,12 +619,8 @@
             const emailInput = document.getElementById('email');
             const passwordInput = document.getElementById('password');
 
-            if (emailInput) {
-                emailInput.value = email;
-            }
-            if (passwordInput) {
-                passwordInput.value = password;
-            }
+            if (emailInput) emailInput.value = email;
+            if (passwordInput) passwordInput.value = password;
 
             document.querySelectorAll('.demo-account-pill').forEach(function(pill) {
                 pill.classList.remove('active');
@@ -785,6 +651,16 @@
         }
 
         const loginForm = document.getElementById('fallbackLoginForm');
+        const emailField = document.getElementById('email');
+        const passwordField = document.getElementById('password');
+        if (emailField && passwordField) {
+            emailField.addEventListener('input', function() {
+                document.querySelectorAll('.demo-account-pill').forEach(p => p.classList.remove('active'));
+                if (passwordField.value === 'Abc-123456789') {
+                    passwordField.value = '';
+                }
+            });
+        }
         const loginBtn = document.getElementById('loginSubmitBtn');
         const loginBtnText = document.getElementById('loginSubmitText');
         const loginSpinner = document.getElementById('loginSpinner');
@@ -793,7 +669,7 @@
             loginForm.addEventListener('submit', function() {
                 loginBtn.disabled = true;
                 if (loginSpinner) loginSpinner.style.display = 'inline-block';
-                loginBtnText.textContent = 'Authenticating...';
+                loginBtnText.textContent = 'Logging in...';
                 loginBtn.style.opacity = '0.85';
                 loginBtn.style.cursor = 'wait';
             });

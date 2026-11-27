@@ -6,6 +6,13 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'My Account') — Customer Portal</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <script>
+        (function() {
+            if (localStorage.getItem('pos_theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
 
     <style>
         :root {
@@ -16,11 +23,71 @@
             --surface-card: #ffffff;
             --border-color: #e2e8f0;
             --text-heading: #0f172a;
-            --text-body: #334155;
-            --text-muted: #64748b;
+            --text-body: #1e293b;
+            --text-muted: #475569;
             --color-success: #10b981;
             --color-warning: #f59e0b;
             --color-danger: #ef4444;
+        }
+
+        [data-theme="dark"] {
+            --surface-bg: #0b1120;
+            --surface-card: #111827;
+            --border-color: #1f2937;
+            --text-heading: #f8fafc;
+            --text-body: #e2e8f0;
+            --text-muted: #cbd5e1;
+            color-scheme: dark;
+        }
+        [data-theme="dark"] body {
+            background-color: #0b1120;
+            color: #e2e8f0;
+        }
+        [data-theme="dark"] .portal-header {
+            background-color: #0f172a !important;
+            border-bottom-color: #1e293b !important;
+        }
+        [data-theme="dark"] .card,
+        [data-theme="dark"] .portal-main [style*="background: #fff"],
+        [data-theme="dark"] .portal-main [style*="background: #ffffff"] {
+            background: #111827 !important;
+            border-color: #1f2937 !important;
+        }
+        [data-theme="dark"] .portal-main [style*="background: #f8fafc"],
+        [data-theme="dark"] .portal-main [style*="background: #f1f5f9"],
+        [data-theme="dark"] table.data-table th {
+            background: #0f172a !important;
+            border-color: #1e293b !important;
+            color: #cbd5e1 !important;
+        }
+        [data-theme="dark"] table.data-table td {
+            border-bottom-color: #1f2937 !important;
+            color: #e2e8f0 !important;
+        }
+        [data-theme="dark"] table.data-table tr:hover td {
+            background-color: #1e293b !important;
+        }
+        [data-theme="dark"] .portal-main [style*="color: #0f172a"],
+        [data-theme="dark"] .portal-main [style*="color: #1e293b"],
+        [data-theme="dark"] .portal-main h1,
+        [data-theme="dark"] .portal-main h2,
+        [data-theme="dark"] .portal-main h3 {
+            color: #f8fafc !important;
+        }
+        [data-theme="dark"] .portal-main [style*="color: #334155"],
+        [data-theme="dark"] .portal-main [style*="color: #475569"],
+        [data-theme="dark"] .portal-main [style*="color: #64748b"] {
+            color: #cbd5e1 !important;
+        }
+        [data-theme="dark"] .badge-success { background: rgba(16, 185, 129, 0.16) !important; color: #34d399 !important; }
+        [data-theme="dark"] .badge-warning { background: rgba(245, 158, 11, 0.16) !important; color: #fbbf24 !important; }
+        [data-theme="dark"] .badge-danger { background: rgba(239, 68, 68, 0.16) !important; color: #f87171 !important; }
+        [data-theme="dark"] .badge-info { background: rgba(59, 130, 246, 0.16) !important; color: #60a5fa !important; }
+        [data-theme="dark"] .badge-purple { background: rgba(139, 92, 246, 0.16) !important; color: #c4b5fd !important; }
+        [data-theme="dark"] .theme-toggle-btn {
+            background: #1e293b !important;
+            color: #fde047 !important;
+            border-color: #334155 !important;
         }
 
         *, *::before, *::after {
@@ -164,10 +231,14 @@
         .card {
             background: var(--surface-card);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-            margin-bottom: 1.5rem;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+            margin-bottom: 1.25rem;
             overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        [data-theme="dark"] .card {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
         }
 
         .card-header {
@@ -463,6 +534,31 @@
                 justify-content: center;
             }
         }
+
+        @media (max-width: 640px) {
+            .portal-header-inner {
+                padding: 0.7rem 1rem;
+                gap: 0.6rem;
+                flex-wrap: wrap;
+            }
+            .user-greeting .user-email {
+                display: none;
+            }
+            .portal-main {
+                padding: 1rem;
+            }
+            .card-header, .card-body {
+                padding: 0.9rem 1rem;
+            }
+            table.data-table th,
+            table.data-table td {
+                padding: 0.6rem 0.75rem;
+                font-size: 0.8rem;
+            }
+            [style*="grid-template-columns: 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -482,19 +578,24 @@
             </a>
 
             <div class="portal-user-meta">
+                <button type="button" id="customerThemeToggle" class="btn btn-outline theme-toggle-btn" onclick="toggleCustomerTheme()" style="border-radius: 9999px; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.75rem; background: var(--surface-card); color: var(--text-heading); border-color: var(--border-color);" title="Switch Light / Dark Mode">
+                    <svg id="customerThemeMoon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <svg id="customerThemeSun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <span id="customerThemeLabel">Dark</span>
+                </button>
                 <div class="user-greeting">
                     <span class="user-name">{{ auth()->user()->name }}</span>
                     <span class="user-email">{{ auth()->user()->email }}</span>
                 </div>
                 <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
                     @csrf
-                    <button type="submit" class="btn btn-outline" title="Sign out" style="display: inline-flex; align-items: center; gap: 0.35rem; color: #dc2626; border-color: #fca5a5; background: #fef2f2;">
+                    <button type="submit" class="btn btn-outline" title="Log out" style="display: inline-flex; align-items: center; gap: 0.35rem; color: #dc2626; border-color: #fca5a5; background: rgba(239, 68, 68, 0.1);">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                             <polyline points="16 17 21 12 16 7"></polyline>
                             <line x1="21" y1="12" x2="9" y2="12"></line>
                         </svg>
-                        <span>Sign Out</span>
+                        <span>Log out</span>
                     </button>
                 </form>
             </div>
@@ -614,6 +715,29 @@
             </div>
         </div>
     </footer>
+    <script>
+        function syncCustomerThemeLabel() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const lbl = document.getElementById('customerThemeLabel');
+            const moon = document.getElementById('customerThemeMoon');
+            const sun = document.getElementById('customerThemeSun');
+            if (lbl) lbl.textContent = isDark ? 'Light' : 'Dark';
+            if (moon) moon.style.display = isDark ? 'none' : 'inline-block';
+            if (sun) sun.style.display = isDark ? 'inline-block' : 'none';
+        }
+        function toggleCustomerTheme() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('pos_theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('pos_theme', 'dark');
+            }
+            syncCustomerThemeLabel();
+        }
+        document.addEventListener('DOMContentLoaded', syncCustomerThemeLabel);
+    </script>
     @stack('scripts')
 </body>
 </html>

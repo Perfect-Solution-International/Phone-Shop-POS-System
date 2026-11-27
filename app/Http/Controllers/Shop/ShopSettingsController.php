@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Shop;
 
 use App\Http\Controllers\Controller;
 use App\Models\Platform\Shop;
+use App\Models\Product;
 use App\Models\Setting;
+use App\Models\SparePart;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -41,9 +43,12 @@ class ShopSettingsController extends Controller
             'invoice_header_note' => ['nullable', 'string', 'max:1000'],
             'invoice_footer_note' => ['nullable', 'string', 'max:1000'],
             'warranty_terms' => ['nullable', 'string', 'max:2000'],
+            'low_stock_reminder_enabled' => ['nullable', 'boolean'],
+            'low_stock_threshold' => ['nullable', 'integer', 'min:0', 'max:10000'],
+            'sync_existing_alerts' => ['nullable', 'boolean'],
         ]);
 
-        $shop->update([
+        $shopUpdates = [
             'name' => $data['name'],
             'phone' => $data['phone'] ?? null,
             'email' => $data['email'] ?? null,
@@ -53,7 +58,27 @@ class ShopSettingsController extends Controller
             'invoice_header_note' => $data['invoice_header_note'] ?? null,
             'invoice_footer_note' => $data['invoice_footer_note'] ?? null,
             'warranty_terms' => $data['warranty_terms'] ?? null,
-        ]);
+        ];
+
+        if ($request->has('low_stock_reminder_enabled')) {
+            $shopUpdates['low_stock_reminder_enabled'] = $request->boolean('low_stock_reminder_enabled');
+        }
+
+        if (array_key_exists('low_stock_threshold', $data) && $data['low_stock_threshold'] !== null) {
+            $shopUpdates['low_stock_threshold'] = (int) $data['low_stock_threshold'];
+        }
+
+        $shop->update($shopUpdates);
+
+        if ($request->boolean('sync_existing_alerts') && isset($shopUpdates['low_stock_threshold'])) {
+            Product::withoutGlobalScopes()
+                ->where('shop_id', $shop->id)
+                ->update(['alert_quantity' => $shopUpdates['low_stock_threshold']]);
+
+            SparePart::withoutGlobalScopes()
+                ->where('shop_id', $shop->id)
+                ->update(['alert_quantity' => $shopUpdates['low_stock_threshold']]);
+        }
 
         Setting::updateOrCreate(
             ['shop_id' => $shop->id],

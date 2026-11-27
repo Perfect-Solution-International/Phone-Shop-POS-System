@@ -19,7 +19,7 @@ class ProductViewController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Product::with(['category', 'brand', 'supplier']);
+        $query = Product::with(['category', 'brand', 'supplier', 'outletStocks.outlet']);
 
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search): void {
@@ -104,7 +104,20 @@ class ProductViewController extends Controller
             $validated['image_path'] = $request->file('image')->store('products', 'public');
         }
 
-        Product::create($validated);
+        $product = Product::create($validated);
+
+        $targetOutletId = session('active_outlet_id')
+            ?: auth()->user()?->outlet_id
+            ?: \App\Models\Outlet::where('shop_id', $shopId)->orderByDesc('is_main')->orderBy('id')->value('id');
+
+        if ($targetOutletId && (int) $validated['stock_quantity'] > 0) {
+            \App\Models\OutletProductStock::withoutGlobalScopes()->create([
+                'shop_id' => $shopId,
+                'outlet_id' => (int) $targetOutletId,
+                'product_id' => $product->id,
+                'stock_quantity' => (int) $validated['stock_quantity'],
+            ]);
+        }
 
         return redirect()->route('shop.products')->with('success', 'Product registered to inventory successfully!');
     }

@@ -37,7 +37,7 @@
     @endif
 
     <!-- Metric Summary Grid -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.65rem; margin-bottom: 0.9rem;">
         <div class="metric-card" style="position: relative; overflow: hidden; border-left: 4px solid #4f46e5;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                 <span class="metric-label" style="font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em;">Registered Shop Owners</span>
@@ -227,19 +227,16 @@
                                         $planName = $owner->shop->subscription->plan->name ?? 'Starter Plan';
                                         $pLower = strtolower($planName);
                                         $planClass = 'plan-badge-starter';
-                                        $planEmoji = '⚡';
                                         if (str_contains($pLower, 'growth') || str_contains($pLower, 'pro')) {
                                             $planClass = 'plan-badge-growth';
-                                            $planEmoji = '🚀';
                                         } elseif (str_contains($pLower, 'enterprise') || str_contains($pLower, 'vip') || str_contains($pLower, 'max')) {
                                             $planClass = 'plan-badge-enterprise';
-                                            $planEmoji = '👑';
                                         }
                                         $priceVal = $owner->shop->subscription->recurring_amount ?? $owner->shop->subscription->plan->monthly_price ?? 0;
                                     @endphp
                                     <div>
-                                        <span class="plan-badge {{ $planClass }}">
-                                            <span>{{ $planEmoji }}</span>
+                                        <span class="plan-badge {{ $planClass }}" style="display: inline-flex; align-items: center; gap: 0.3rem;">
+                                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                                             <span>{{ $planName }}</span>
                                         </span>
                                         <div class="plan-price-tag">
@@ -291,8 +288,8 @@
                                     @endif
                                 </div>
                             </td>
-                            <td>
-                                <div style="font-size: 0.8125rem; font-weight: 650; color: #1e293b; display: flex; align-items: center; gap: 0.35rem;">
+                            <td style="white-space: nowrap;">
+                                <div style="font-size: 0.8125rem; font-weight: 650; color: #1e293b; display: flex; align-items: center; gap: 0.35rem; white-space: nowrap;">
                                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                                     <span>{{ $owner->created_at->format('Y-m-d') }}</span>
                                 </div>
@@ -752,49 +749,49 @@
             display: flex;
         }
         .owner-modal-box {
-            background: #ffffff;
+            background: var(--surface-card, #ffffff);
             border-radius: 12px;
             width: 100%;
             max-width: 580px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--surface-border, #e2e8f0);
             overflow: hidden;
             animation: modalFadeIn 0.2s ease-out;
             margin: 1rem;
         }
         .owner-modal-header {
             padding: 1.15rem 1.5rem;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid var(--surface-border, #e2e8f0);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #f8fafc;
+            background: var(--surface-bg, #f8fafc);
         }
         .owner-modal-header h3 {
             margin: 0;
             font-size: 1.1rem;
             font-weight: 700;
-            color: #0f172a;
+            color: var(--text-heading, #0f172a);
         }
         .owner-modal-close {
             background: none;
             border: none;
             font-size: 1.5rem;
-            color: #64748b;
+            color: var(--text-muted, #64748b);
             cursor: pointer;
             line-height: 1;
             padding: 0;
         }
         .owner-modal-close:hover {
-            color: #0f172a;
+            color: var(--text-heading, #0f172a);
         }
         .owner-modal-body {
             padding: 1.5rem;
         }
         .owner-modal-footer {
             padding: 1rem 1.5rem;
-            border-top: 1px solid #e2e8f0;
-            background: #f8fafc;
+            border-top: 1px solid var(--surface-border, #e2e8f0);
+            background: var(--surface-bg, #f8fafc);
             display: flex;
             justify-content: flex-end;
             gap: 0.75rem;
@@ -804,15 +801,16 @@
             margin-bottom: 0.35rem;
             font-size: 0.8125rem;
             font-weight: 650;
-            color: #334155;
+            color: var(--text-body, #334155);
         }
         .owner-form-control {
             width: 100%;
             padding: 0.5rem 0.85rem;
-            border: 1.5px solid #cbd5e1;
+            border: 1.5px solid var(--surface-border, #cbd5e1);
             border-radius: 8px;
             font-size: 0.875rem;
-            color: #1e293b;
+            background: var(--surface-card, #ffffff);
+            color: var(--text-heading, #1e293b);
             transition: all 0.15s ease;
         }
         .owner-form-control:focus {

@@ -85,6 +85,91 @@ class Product extends Model
         return $this->hasMany(PhoneDevice::class);
     }
 
+    public function outletStocks(): HasMany
+    {
+        return $this->hasMany(OutletProductStock::class);
+    }
+
+    /**
+     * Get available stock for a specific branch, falling back to shop-wide stock
+     * when no branch-level stock rows have been initialized yet for this product.
+     */
+    public function stockForOutlet(?int $outletId): int
+    {
+        if (! $outletId) {
+            return (int) $this->stock_quantity;
+        }
+
+        if ($this->relationLoaded('outletStocks')) {
+            if ($this->outletStocks->isEmpty()) {
+                return (int) $this->stock_quantity;
+            }
+            $row = $this->outletStocks->firstWhere('outlet_id', $outletId);
+            return $row ? (int) $row->stock_quantity : 0;
+        }
+
+        $row = OutletProductStock::withoutGlobalScopes()
+            ->where('product_id', $this->id)
+            ->where('outlet_id', $outletId)
+            ->first();
+
+        if ($row) {
+            return (int) $row->stock_quantity;
+        }
+
+        $hasAnyOutletRows = OutletProductStock::withoutGlobalScopes()
+            ->where('product_id', $this->id)
+            ->exists();
+
+        return $hasAnyOutletRows ? 0 : (int) $this->stock_quantity;
+    }
+
+    /**
+     * Adjust stock for a specific branch and keep total products.stock_quantity in sync.
+     */
+    public function adjustStockForOutlet(?int $outletId, int $delta): void
+    {
+        if (! $outletId) {
+            $this->update(['stock_quantity' => max(0, (int) $this->stock_quantity + $delta)]);
+            return;
+        }
+
+        $hasAnyOutletRows = OutletProductStock::withoutGlobalScopes()
+            ->where('product_id', $this->id)
+            ->exists();
+
+        if (! $hasAnyOutletRows && (int) $this->stock_quantity > 0) {
+            OutletProductStock::withoutGlobalScopes()->create([
+                'shop_id' => $this->shop_id,
+                'outlet_id' => $outletId,
+                'product_id' => $this->id,
+                'stock_quantity' => (int) $this->stock_quantity,
+            ]);
+        }
+
+        $row = OutletProductStock::withoutGlobalScopes()
+            ->where('product_id', $this->id)
+            ->where('outlet_id', $outletId)
+            ->first();
+
+        if ($row) {
+            $row->update(['stock_quantity' => max(0, (int) $row->stock_quantity + $delta)]);
+        } else {
+            OutletProductStock::withoutGlobalScopes()->create([
+                'shop_id' => $this->shop_id,
+                'outlet_id' => $outletId,
+                'product_id' => $this->id,
+                'stock_quantity' => max(0, $delta),
+            ]);
+        }
+
+        $total = (int) OutletProductStock::withoutGlobalScopes()
+            ->where('product_id', $this->id)
+            ->sum('stock_quantity');
+
+        $this->update(['stock_quantity' => $total]);
+    }
+
     public function isPhone(): bool
     {
         return $this->type === 'phone_device';

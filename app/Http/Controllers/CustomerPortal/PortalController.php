@@ -139,19 +139,27 @@ class PortalController extends Controller
                 $phone = null;
                 $product = null;
 
+                $targetOutletId = \App\Models\Outlet::withoutGlobalScopes()
+                    ->where('shop_id', $shopId)
+                    ->orderByDesc('is_main')
+                    ->orderBy('id')
+                    ->value('id');
+
                 if ($data['item_type'] === 'phone') {
                     $phone = PhoneDevice::lockForUpdate()->findOrFail($data['phone_device_id']);
                     if (! in_array(strtolower($phone->status), ['in_stock', 'in stock'])) {
                         throw new \Exception('Sorry, this device is no longer in stock.');
                     }
+                    $targetOutletId = $phone->outlet_id ?: $targetOutletId;
                     $unitPrice = (float) $phone->selling_price;
                     $itemName = "{$phone->brand} {$phone->model} (IMEI: {$phone->imei_1})";
                     $qty = 1;
                 } else {
                     $product = Product::lockForUpdate()->findOrFail($data['product_id']);
                     $qty = (int) ($data['quantity'] ?? 1);
-                    if ($product->stock_quantity < $qty) {
-                        throw new \Exception("Sorry, only {$product->stock_quantity} units available in stock.");
+                    $available = $product->stockForOutlet($targetOutletId ? (int) $targetOutletId : null);
+                    if ($available < $qty) {
+                        throw new \Exception("Sorry, only {$available} units available in stock.");
                     }
                     $unitPrice = (float) $product->selling_price;
                     $itemName = $product->name;
@@ -161,6 +169,7 @@ class PortalController extends Controller
 
                 $sale = Sale::create([
                     'shop_id' => $shopId,
+                    'outlet_id' => $targetOutletId,
                     'customer_id' => $customer->id,
                     'user_id' => $cashierId,
                     'invoice_number' => $invoiceNumber,
@@ -202,7 +211,7 @@ class PortalController extends Controller
                 }
 
                 if ($product) {
-                    $product->decrement('stock_quantity', $qty);
+                    $product->adjustStockForOutlet($targetOutletId ? (int) $targetOutletId : null, -$qty);
                     InventoryMovement::create([
                         'shop_id' => $shopId,
                         'product_id' => $product->id,

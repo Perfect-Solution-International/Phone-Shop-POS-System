@@ -112,7 +112,7 @@ return [
     */
 
     'verification' => [
-        'enabled' => (bool) env('AUTH_VERIFICATION_ENABLED', true), // Email verification is enabled by default
+        'enabled' => (bool) env('AUTH_VERIFICATION_ENABLED', false),
         'expire' => (int) env('AUTH_VERIFICATION_EXPIRE', 60),
     ],
 

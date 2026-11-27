@@ -63,6 +63,14 @@ Route::prefix('shop')->name('shop.')->middleware(['auth', 'verified', 'shop'])->
     Route::get('/sales', [\App\Http\Controllers\Shop\SaleViewController::class, 'index'])->name('sales');
     Route::get('/sales/{sale}', [\App\Http\Controllers\Shop\SaleViewController::class, 'show'])->name('sales.show');
 
+    // Cashier Tills & Shift Management
+    Route::get('/tills', [\App\Http\Controllers\Shop\CashierTillController::class, 'index'])->name('tills.index');
+    Route::post('/tills', [\App\Http\Controllers\Shop\CashierTillController::class, 'store'])->name('tills.store');
+    Route::post('/tills/cashier-account', [\App\Http\Controllers\Shop\CashierTillController::class, 'createCashierAccount'])->name('tills.cashier-account');
+    Route::post('/tills/switch', [\App\Http\Controllers\Shop\CashierTillController::class, 'switchTill'])->name('tills.switch');
+    Route::post('/tills/{till}/close', [\App\Http\Controllers\Shop\CashierTillController::class, 'close'])->name('tills.close');
+    Route::get('/tills/{till}', [\App\Http\Controllers\Shop\CashierTillController::class, 'show'])->name('tills.show');
+
     // Serialized Phone Inventory & Dual IMEI (Section 8)
     Route::get('/phones', [\App\Http\Controllers\Shop\PhoneViewController::class, 'index'])->name('phones');
     Route::post('/phones', [\App\Http\Controllers\Shop\PhoneViewController::class, 'store'])->name('phones.store');

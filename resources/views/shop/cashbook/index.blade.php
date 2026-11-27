@@ -191,6 +191,45 @@
 </div>
 
 <!-- Details Split Grid -->
+@if(isset($tillsForDate) && $tillsForDate->isNotEmpty())
+<div class="card" style="margin-bottom: 0.85rem;">
+    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="card-title" style="font-size: 0.9rem;">Cashier Tills &amp; Staff Shift Breakdown</span>
+        <a href="{{ route('shop.tills.index') }}" class="btn btn-sm btn-secondary" style="font-size: 0.75rem;">Manage Tills</a>
+    </div>
+    <div class="table-responsive">
+        <table class="data-table compact-table" style="margin: 0;">
+            <thead>
+                <tr>
+                    <th>Till / Shift</th>
+                    <th>Cashier</th>
+                    <th>Opening Cash</th>
+                    <th>Sales</th>
+                    <th>Cash Collected</th>
+                    <th>Total Sales</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($tillsForDate as $t)
+                <tr>
+                    <td><a href="{{ route('shop.tills.show', $t) }}" style="font-weight: 700; color: #4f46e5; text-decoration: none;">{{ $t->till_name }}</a></td>
+                    <td><strong>{{ $t->cashier?->name ?? 'Staff' }}</strong></td>
+                    <td>LKR {{ number_format($t->opening_cash, 2) }}</td>
+                    <td>{{ $t->sales_count }}</td>
+                    <td><strong style="color: #059669;">LKR {{ number_format($t->cash_sales_amount, 2) }}</strong></td>
+                    <td><strong>LKR {{ number_format($t->total_sales_amount, 2) }}</strong></td>
+                    <td>
+                        <span class="badge {{ $t->isOpen() ? 'badge-success' : 'badge-info' }}">{{ ucfirst($t->status) }}</span>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+</div>
+@endif
+
 <div class="cashbook-split-grid" style="margin-bottom: 0.85rem;">
     <!-- Cash In -->
     <div class="card" style="border-radius: 10px; overflow: hidden; margin-bottom: 0;">
@@ -217,6 +256,12 @@
                             <div style="display: flex; align-items: center; gap: 0.4rem;">
                                 <span class="badge badge-success" style="font-size: 0.65rem; padding: 0.15rem 0.4rem;">POS Sale</span>
                                 <span style="font-size: 0.78rem; font-weight: 600; color: #1e293b;">{{ $p->sale->customer->name ?? 'Walk-in Customer' }}</span>
+                            </div>
+                            <div style="font-size: 0.68rem; color: #64748b; margin-top: 2px;">
+                                Cashier: <strong>{{ $p->sale->cashier->name ?? 'Staff' }}</strong>
+                                @if($p->sale?->till)
+                                    • {{ $p->sale->till->till_name }}
+                                @endif
                             </div>
                         </td>
                         <td style="font-family: monospace; font-size: 0.78rem; color: #4f46e5;">

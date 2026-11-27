@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Shop;
 
 use App\Http\Controllers\Controller;
 use App\Models\Sale;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -12,7 +13,7 @@ class SaleViewController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Sale::with(['customer', 'cashier', 'items.phoneDevice', 'payments']);
+        $query = Sale::with(['customer', 'cashier', 'till', 'items.phoneDevice', 'payments']);
 
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search): void {
@@ -44,7 +45,17 @@ class SaleViewController extends Controller
             $query->where('status', $status);
         }
 
+        if ($cashierId = $request->input('cashier_id')) {
+            $query->where('user_id', (int) $cashierId);
+        }
+
         $sales = $query->latest()->paginate(20)->withQueryString();
+
+        $shopId = (int) (auth()->user()?->shop_id ?? session('superadmin_active_shop_id'));
+        $cashiers = User::where('shop_id', $shopId)
+            ->whereDoesntHave('roles', fn ($q) => $q->where('name', 'Customer'))
+            ->orderBy('name')
+            ->get();
 
         $today = now()->toDateString();
         $todayTotal = (float) Sale::whereDate('sale_date', $today)->sum('total_amount');
@@ -54,6 +65,7 @@ class SaleViewController extends Controller
 
         return view('shop.sales.index', compact(
             'sales',
+            'cashiers',
             'todayTotal',
             'todayCount',
             'totalSalesAmount',

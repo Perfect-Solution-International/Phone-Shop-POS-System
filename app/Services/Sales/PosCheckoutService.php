@@ -88,11 +88,13 @@ class PosCheckoutService
                         throw new InvalidArgumentException("Product ID #{$item['product_id']} does not exist in inventory.");
                     }
 
-                    if ($product->stock_quantity < $qty) {
-                        throw new InvalidArgumentException("Insufficient stock for product '{$product->name}'. Available: {$product->stock_quantity}, Requested: {$qty}.");
+                    $activeOutlet = $payload['outlet_id'] ?? session('active_outlet_id') ?? auth()->user()?->outlet_id;
+                    $availableStock = $product->stockForOutlet($activeOutlet ? (int) $activeOutlet : null);
+                    if ($availableStock < $qty) {
+                        throw new InvalidArgumentException("Insufficient stock for product '{$product->name}'. Available: {$availableStock}, Requested: {$qty}.");
                     }
 
-                    $productsToDecrement[] = ['product' => $product, 'qty' => $qty];
+                    $productsToDecrement[] = ['product' => $product, 'qty' => $qty, 'outlet_id' => $activeOutlet ? (int) $activeOutlet : null];
                 }
 
                 $saleItemsToInsert[] = [
@@ -170,6 +172,7 @@ class PosCheckoutService
                 'outlet_id' => $payload['outlet_id'] ?? (session('active_outlet_id') ?: auth()->user()?->outlet_id),
                 'customer_id' => $payload['customer_id'] ?? null,
                 'user_id' => $cashierId,
+                'till_id' => $payload['till_id'] ?? null,
                 'invoice_number' => $invoiceNumber,
                 'sale_date' => now()->toDateString(),
                 'subtotal' => $subtotal,
@@ -227,7 +230,7 @@ class PosCheckoutService
 
             // 8. Decrement standard product stocks
             foreach ($productsToDecrement as $entry) {
-                $entry['product']->decrement('stock_quantity', $entry['qty']);
+                $entry['product']->adjustStockForOutlet($entry['outlet_id'] ?? null, -$entry['qty']);
             }
 
             // 9. Update customer balance if credit sale

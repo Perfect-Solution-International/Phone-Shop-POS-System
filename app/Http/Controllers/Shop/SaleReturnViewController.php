@@ -112,7 +112,8 @@ class SaleReturnViewController extends Controller
                 if ($saleItem->product_id && $restock && $condition === 'resalable') {
                     $prod = Product::find($saleItem->product_id);
                     if ($prod) {
-                        $prod->increment('stock_quantity', $qty);
+                        $returnOutletId = $sale->outlet_id ?? (session('active_outlet_id') ?: auth()->user()?->outlet_id);
+                        $prod->adjustStockForOutlet($returnOutletId ? (int) $returnOutletId : null, $qty);
                         StockMovement::create([
                             'shop_id' => $shopId,
                             'product_id' => $prod->id,

@@ -3,13 +3,16 @@
 namespace App\Providers;
 
 use App\Models\Platform\Shop;
+use App\Services\LowStockService;
 use App\Services\Tenancy\TenantContext;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -37,6 +40,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Paginator::defaultView('vendor.pagination.pos-clean');
+        Paginator::defaultSimpleView('vendor.pagination.pos-clean');
+
         Date::use(CarbonImmutable::class);
 
         Event::listen(
@@ -47,6 +53,22 @@ class AppServiceProvider extends ServiceProvider
         // Super Administrator possesses universal access across all tenant shop modules
         Gate::before(function ($user, $ability) {
             return $user->hasRole('Super Administrator') ? true : null;
+        });
+
+        View::composer('layouts.shop', function ($view): void {
+            $user = auth()->user();
+            $shop = null;
+
+            if ($user) {
+                $shopId = $user->shop_id ?? session('superadmin_active_shop_id');
+                if ($shopId) {
+                    $shop = ($user->shop && (int) $user->shop->id === (int) $shopId)
+                        ? $user->shop
+                        : Shop::find($shopId);
+                }
+            }
+
+            $view->with('lowStockReminder', app(LowStockService::class)->forShop($shop));
         });
     }
 }
