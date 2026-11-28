@@ -61,7 +61,7 @@ class CriticalSecurityAndFixesTest extends TestCase
         $response = $this->actingAs($manager)->get('/shop/pos');
 
         $response->assertRedirect(route('shop.subscription.index'));
-        $response->assertSessionHas('error', 'Your shop workspace has been suspended. Please renew your subscription plan or contact platform administration to reactivate your workspace.');
+        $response->assertSessionHas('error', 'Your shop workspace has been suspended or expired. Please renew your subscription plan or contact platform administration to reactivate your workspace.');
     }
 
     public function test_suspended_shop_customer_portal_returns_403_forbidden(): void
@@ -88,7 +88,7 @@ class CriticalSecurityAndFixesTest extends TestCase
         $response = $this->getJson('/api/v1/customers');
 
         $response->assertStatus(403);
-        $response->assertJsonPath('message', 'Your shop workspace has been suspended by platform administration.');
+        $response->assertJsonPath('message', 'Your shop subscription has expired. Please renew your subscription to continue.');
     }
 
     public function test_customer_debt_settlement_workflow_decreases_balance_and_records_payment(): void

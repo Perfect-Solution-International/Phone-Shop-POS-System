@@ -944,9 +944,6 @@
         </div>
     </div>
 </div>
-        </form>
-    </div>
-</div>
 
 <!-- Modal: Clock Attendance -->
 <div class="modal-backdrop" id="attendanceModal">
@@ -1250,7 +1247,7 @@
         </div>
         <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--surface-border); display: flex; justify-content: flex-end; gap: 0.5rem;">
             <button type="button" class="btn btn-secondary" onclick="closeModal('payslipModal')">Close</button>
-            <button type="button" class="btn btn-primary" onclick="window.print()" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+            <button type="button" class="btn btn-primary" onclick="printPayslipModal()" style="display: inline-flex; align-items: center; gap: 0.35rem;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                 Print Payslip
             </button>
@@ -1511,6 +1508,32 @@
             </div>
         `;
         openModal('payslipModal');
+    }
+
+    function printPayslipModal() {
+        const content = document.getElementById('payslipContent');
+        if (!content) return;
+        const win = window.open('', '', 'width=600,height=720');
+        win.document.write(`
+            <html>
+                <head>
+                    <title>Employee Salary Slip</title>
+                    <style>
+                        * { box-sizing: border-box; }
+                        body { font-family: monospace; margin: 0; padding: 24px 16px; color: #0f172a; background: #ffffff; }
+                        .payslip-print-sheet { max-width: 520px; margin: 0 auto; }
+                        @media print {
+                            @page { margin: 10mm; }
+                            body { padding: 0; }
+                        }
+                    </style>
+                </head>
+                <body><div class="payslip-print-sheet">${content.innerHTML}</div></body>
+            </html>
+        `);
+        win.document.close();
+        win.focus();
+        setTimeout(() => { win.print(); win.close(); }, 250);
     }
 </script>
 @endpush
