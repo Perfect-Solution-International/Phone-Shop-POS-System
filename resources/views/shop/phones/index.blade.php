@@ -606,10 +606,10 @@
                         <input type="text" name="color" id="edit_phone_color" class="form-control" placeholder="e.g. Space Black, Titanium">
                     </div>
                 </div>
-                    <div class="form-group">
-                        <label>Internal Storage</label>
-                        <input type="text" name="storage" id="edit_phone_storage" class="form-control" placeholder="e.g. 128GB, 256GB">
-                    </div>
+
+                <div class="form-group">
+                    <label>Internal Storage</label>
+                    <input type="text" name="storage" id="edit_phone_storage" class="form-control" placeholder="e.g. 128GB, 256GB">
                 </div>
 
                 <div class="form-row">

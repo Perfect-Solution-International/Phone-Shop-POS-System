@@ -136,10 +136,6 @@
         </form>
 
         <div class="cashbook-action-buttons" style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
-            <a href="{{ route('shop.expenses') }}" class="btn btn-secondary btn-sm" style="height: 32px; padding: 0.3rem 0.75rem; font-size: 0.775rem; font-weight: 600; border-radius: 6px; display: inline-flex; align-items: center; gap: 0.35rem; background: #f8fafc; border: 1px solid #cbd5e1; color: #334155;">
-                <span>View Operating Expenses</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </a>
             <a href="{{ route('shop.sales') }}" class="btn btn-secondary btn-sm" style="height: 32px; padding: 0.3rem 0.75rem; font-size: 0.775rem; font-weight: 600; border-radius: 6px; display: inline-flex; align-items: center; gap: 0.35rem; background: #f8fafc; border: 1px solid #cbd5e1; color: #334155;">
                 <span>View Sales Invoices</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>

@@ -111,6 +111,21 @@
             border-color: #1f2937 !important;
             color: #e2e8f0 !important;
         }
+        [data-theme="dark"] .combobox-item {
+            color: #e2e8f0 !important;
+        }
+        [data-theme="dark"] .combobox-item:hover {
+            background: #1e293b !important;
+            color: #93c5fd !important;
+        }
+        [data-theme="dark"] .combobox-item.selected {
+            background: rgba(99, 102, 241, 0.25) !important;
+            color: #c7d2fe !important;
+        }
+        [data-theme="dark"] .shop-content select option {
+            background: #111827;
+            color: #f8fafc;
+        }
         [data-theme="dark"] .settlement-card.cash {
             background: linear-gradient(145deg, rgba(16, 185, 129, 0.14) 0%, #111827 100%) !important;
             border-color: rgba(16, 185, 129, 0.35) !important;
@@ -252,7 +267,9 @@
         [data-theme="dark"] .shop-content [style*="background: #ffffff"],
         [data-theme="dark"] .shop-content [style*="background:#ffffff"],
         [data-theme="dark"] .shop-content [style*="background-color: #fff"],
-        [data-theme="dark"] .shop-content [style*="background-color: #ffffff"] {
+        [data-theme="dark"] .shop-content [style*="background-color: #ffffff"],
+        [data-theme="dark"] .shop-content [style*="background: rgb(255, 255, 255)"],
+        [data-theme="dark"] .shop-content [style*="background-color: rgb(255, 255, 255)"] {
             background: #111827 !important;
             background-color: #111827 !important;
             border-color: #1f2937 !important;
@@ -263,7 +280,11 @@
         [data-theme="dark"] .shop-content [style*="background: #f1f5f9"],
         [data-theme="dark"] .shop-content [style*="background:#f1f5f9"],
         [data-theme="dark"] .shop-content [style*="background: #fbfcfe"],
-        [data-theme="dark"] .shop-content [style*="background: #fbfcfd"] {
+        [data-theme="dark"] .shop-content [style*="background: #fbfcfd"],
+        [data-theme="dark"] .shop-content [style*="background: rgb(248, 250, 252)"],
+        [data-theme="dark"] .shop-content [style*="background-color: rgb(248, 250, 252)"],
+        [data-theme="dark"] .shop-content [style*="background: rgb(241, 245, 249)"],
+        [data-theme="dark"] .shop-content [style*="background-color: rgb(241, 245, 249)"] {
             background: #0f172a !important;
             background-color: #0f172a !important;
             border-color: #1e293b !important;
@@ -1530,10 +1551,19 @@
             </a>
 
             <!-- 2. POS Counter & Sales -->
-            <a href="{{ route('shop.pos') }}" class="shop-nav-item {{ request()->routeIs('shop.pos*') || request()->routeIs('shop.sales*') || request()->routeIs('shop.quotations*') ? 'active' : '' }}" title="Point of Sale Counter & Sold Invoices">
+            <a href="{{ route('shop.pos') }}" class="shop-nav-item {{ (request()->routeIs('shop.pos*') && request('custom_sale') != '1') || request()->routeIs('shop.sales*') || request()->routeIs('shop.quotations*') ? 'active' : '' }}" title="Point of Sale Counter & Sold Invoices">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9h20"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M6 16h4"></path><path d="M14 16h4"></path></svg>
                 <span>POS &amp; Sales</span>
                 <span class="shop-nav-badge" style="background:#06b6d4; color:#fff;">Live</span>
+            </a>
+
+            <!-- 2b. Custom Sales -->
+            <a href="{{ route('shop.pos', ['custom_sale' => 1]) }}"
+               onclick="if (typeof openQuickSellModal === 'function') { event.preventDefault(); openQuickSellModal('custom', 0, 'Custom Sale / Quick Bill', 0, 9999); }"
+               class="shop-nav-item {{ request()->routeIs('shop.pos*') && request('custom_sale') == '1' ? 'active' : '' }}"
+               title="Quick Custom Sale / Non-Inventory Service Billing">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                <span>Custom Sales</span>
             </a>
 
             <!-- 3. Inventory & Stock -->

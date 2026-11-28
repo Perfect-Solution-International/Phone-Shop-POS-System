@@ -9,7 +9,7 @@
         display: flex;
         gap: 0.5rem;
         flex-wrap: wrap;
-        margin-bottom: 1.5rem;
+        margin-bottom: 1rem;
     }
 
     .stage-pill {
@@ -19,29 +19,68 @@
         padding: 0.45rem 0.85rem;
         border-radius: 9999px;
         font-size: 0.8125rem;
-        font-weight: 600;
+        font-weight: 700;
         text-decoration: none;
-        background: #ffffff;
-        border: 1px solid var(--surface-border);
-        color: var(--text-body);
+        background: var(--surface-card, #ffffff);
+        border: 1.5px solid #cbd5e1;
+        color: #1e293b;
         transition: all 0.15s ease;
     }
 
-    .stage-pill:hover, .stage-pill.active {
-        background: var(--brand-navy-950);
+    .stage-pill:hover {
+        background: #eef2ff;
+        color: #4338ca;
+        border-color: #818cf8;
+        transform: translateY(-1px);
+    }
+
+    .stage-pill.active {
+        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #7c3aed 100%);
         color: #ffffff;
-        border-color: var(--brand-navy-950);
+        border-color: #4f46e5;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
     }
 
     .stage-count {
-        background: rgba(0, 0, 0, 0.08);
-        padding: 0.1rem 0.45rem;
+        background: rgba(79, 70, 229, 0.12);
+        color: #4338ca;
+        padding: 0.1rem 0.5rem;
         border-radius: 9999px;
         font-size: 0.7rem;
+        font-weight: 800;
     }
 
     .stage-pill.active .stage-count {
-        background: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.24);
+        color: #ffffff;
+    }
+
+    [data-theme="dark"] .stage-pill {
+        background: #172033;
+        border-color: rgba(99, 102, 241, 0.38);
+        color: #f1f5f9;
+    }
+    [data-theme="dark"] .stage-pill:hover {
+        background: #1e293b;
+        border-color: #818cf8;
+        color: #ffffff;
+    }
+    [data-theme="dark"] .stage-pill.active {
+        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #7c3aed 100%);
+        border-color: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+    }
+    [data-theme="dark"] .stage-count {
+        background: rgba(99, 102, 241, 0.24);
+        color: #c7d2fe;
+    }
+    [data-theme="dark"] .stage-pill.active .stage-count {
+        background: rgba(255, 255, 255, 0.24);
+        color: #ffffff;
+    }
+    [data-theme="dark"] .combobox-item {
+        color: #e2e8f0;
     }
 
     .combobox-item {

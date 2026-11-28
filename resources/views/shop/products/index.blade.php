@@ -113,8 +113,8 @@
                             <div style="display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.25rem;">
                                 @foreach($product->outletStocks as $os)
                                     @if($os->stock_quantity > 0 && $os->outlet)
-                                        <span style="font-size: 0.68rem; background: var(--surface-subtle, #f1f5f9); color: var(--text-muted); padding: 0.1rem 0.35rem; border-radius: 4px; border: 1px solid var(--surface-border);">
-                                            {{ $os->outlet->name }}: <strong>{{ $os->stock_quantity }}</strong>
+                                        <span style="font-size: 0.68rem; background: var(--surface-border-subtle); color: var(--text-body); padding: 0.12rem 0.45rem; border-radius: 4px; border: 1px solid var(--surface-border); font-weight: 500;">
+                                            {{ $os->outlet->name }}: <strong style="color: var(--text-heading); font-weight: 700;">{{ $os->stock_quantity }}</strong>
                                         </span>
                                     @endif
                                 @endforeach

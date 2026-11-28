@@ -1285,6 +1285,72 @@
     [data-theme="dark"] #quickSellModal label {
         color: #cbd5e1 !important;
     }
+    [data-theme="dark"] #quickSellModal .qs-summary-strip {
+        background: rgba(16, 185, 129, 0.14) !important;
+        border-color: rgba(16, 185, 129, 0.38) !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-summary-buyer {
+        color: #f8fafc !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-summary-item,
+    [data-theme="dark"] #quickSellModal .qs-summary-item span {
+        color: #cbd5e1 !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-summary-edit-btn {
+        background: #0f172a !important;
+        border-color: rgba(16, 185, 129, 0.45) !important;
+        color: #34d399 !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-pay-card {
+        background: #0f172a !important;
+        border-color: #1e293b !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-pay-card:hover {
+        background: #1e293b !important;
+        border-color: rgba(16, 185, 129, 0.5) !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-pay-card.active,
+    [data-theme="dark"] #quickSellModal .qs-pay-card:has(input:checked) {
+        background: rgba(16, 185, 129, 0.16) !important;
+        border-color: #10b981 !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-pay-icon {
+        background: #1e293b !important;
+        color: #94a3b8 !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-pay-card.active .qs-pay-icon,
+    [data-theme="dark"] #quickSellModal .qs-pay-card:has(input:checked) .qs-pay-icon {
+        background: rgba(16, 185, 129, 0.24) !important;
+        color: #34d399 !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-pay-name {
+        color: #f8fafc !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-pay-card.active .qs-pay-name,
+    [data-theme="dark"] #quickSellModal .qs-pay-card:has(input:checked) .qs-pay-name {
+        color: #34d399 !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-pay-sub {
+        color: #94a3b8 !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-cash-calculator,
+    [data-theme="dark"] #quickSellModal #qsCardFields,
+    [data-theme="dark"] #quickSellModal #qsBankFields {
+        background: #0f172a !important;
+        border-color: #1e293b !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-quick-pill,
+    [data-theme="dark"] #quickSellModal .qs-card-brand-btn {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+        color: #e2e8f0 !important;
+    }
+    [data-theme="dark"] #quickSellModal .qs-quick-pill:hover,
+    [data-theme="dark"] #quickSellModal .qs-card-brand-btn:hover {
+        background: #334155 !important;
+        color: #ffffff !important;
+        border-color: #10b981 !important;
+    }
 
     .qs-btn-confirm {
         height: 36px;
@@ -1384,10 +1450,6 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
             <span>Recent Invoices ({{ count($recentSales) }})</span>
         </button>
-        <a href="{{ route('shop.sales') }}" class="btn btn-primary btn-sm" style="border-radius: 8px; font-weight: 700; gap: 0.45rem; padding: 0.45rem 0.85rem;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-            <span>Sales &amp; Customer Purchases &rarr;</span>
-        </a>
     </div>
 </div>
 
@@ -3060,18 +3122,56 @@
         const printContent = document.getElementById('posReceiptPrintArea');
         if (!printContent) return;
 
-        const printWindow = window.open('', '', 'width=450,height=600');
+        const printWindow = window.open('', '', 'width=480,height=680');
         printWindow.document.write(`
             <html>
                 <head>
-                    <title>Receipt</title>
+                    <title>POS Receipt</title>
                     <style>
-                        body { font-family: 'JetBrains Mono', monospace, Courier; margin: 15px; font-size: 12px; }
-                        @media print { body { margin: 0; } }
+                        * { box-sizing: border-box; }
+                        body {
+                            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                            margin: 0;
+                            padding: 24px 16px;
+                            background: #f8fafc;
+                            color: #0f172a;
+                            font-size: 13px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: flex-start;
+                        }
+                        .receipt-print-sheet {
+                            width: 100%;
+                            max-width: 380px;
+                            margin: 0 auto;
+                            background: #ffffff;
+                            border: 1px solid #e2e8f0;
+                            border-radius: 10px;
+                            padding: 20px 18px;
+                            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+                        }
+                        @media print {
+                            @page { margin: 10mm; }
+                            body {
+                                background: #ffffff;
+                                padding: 0;
+                                display: block;
+                            }
+                            .receipt-print-sheet {
+                                max-width: 360px;
+                                margin: 0 auto;
+                                border: 1px solid #cbd5e1;
+                                border-radius: 6px;
+                                box-shadow: none;
+                                padding: 16px 14px;
+                            }
+                        }
                     </style>
                 </head>
                 <body>
-                    ${printContent.innerHTML}
+                    <div class="receipt-print-sheet">
+                        ${printContent.innerHTML}
+                    </div>
                 </body>
             </html>
         `);
@@ -3082,6 +3182,13 @@
             printWindow.close();
         }, 300);
     }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('custom_sale') === '1' && typeof openQuickSellModal === 'function') {
+            openQuickSellModal('custom', 0, 'Custom Sale / Quick Bill', 0, 9999);
+        }
+    });
 </script>
 @endpush
 @endsection

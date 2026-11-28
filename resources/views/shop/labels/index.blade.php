@@ -41,13 +41,13 @@
                 </p>
             </div>
             @if($labelData)
-                <a href="{{ route('shop.labels.print', ['type' => $selectedType, 'id' => $labelData['id'], 'quantity' => $quantity, 'template' => $template]) }}"
-                   target="_blank"
+                <button type="button"
+                   onclick="openLabelPrintModal('{{ route('shop.labels.print', ['type' => $selectedType, 'id' => $labelData['id'], 'quantity' => $quantity, 'template' => $template]) }}')"
                    class="btn"
                    style="background: #ffffff; color: #4338ca; font-weight: 700; padding: 0.65rem 1.25rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                     Print Label Now
-                </a>
+                </button>
             @endif
         </div>
     </div>
@@ -160,13 +160,13 @@
                         Refresh Preview
                     </button>
                     @if($labelData)
-                        <a href="{{ route('shop.labels.print', ['type' => $selectedType, 'id' => $labelData['id'], 'quantity' => $quantity, 'template' => $template]) }}"
-                           target="_blank"
+                        <button type="button"
+                           onclick="openLabelPrintModal('{{ route('shop.labels.print', ['type' => $selectedType, 'id' => $labelData['id'], 'quantity' => $quantity, 'template' => $template]) }}')"
                            class="btn btn-primary"
                            style="padding: 0.6rem 1.5rem; display: inline-flex; align-items: center; gap: 0.5rem;">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                             Print Labels
-                        </a>
+                        </button>
                     @endif
                 </div>
             </form>
@@ -229,4 +229,59 @@
         </div>
     </div>
 </div>
+
+<!-- Modal: Label Print Popup -->
+<div class="modal-backdrop" id="labelPrintModal">
+    <div class="modal-box" style="max-width: 680px;">
+        <div class="modal-header">
+            <h3>Print Barcode Labels</h3>
+            <button type="button" class="modal-close" onclick="closeModal('labelPrintModal')">&times;</button>
+        </div>
+        <div class="modal-body" style="padding: 0; background: #ffffff;">
+            <iframe id="labelPrintFrame" src="about:blank" style="width: 100%; height: 420px; border: none; display: block; background: #ffffff;"></iframe>
+        </div>
+        <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--surface-border); display: flex; justify-content: flex-end; gap: 0.5rem;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('labelPrintModal')">Close</button>
+            <button type="button" class="btn btn-primary" onclick="printLabelFrame()" style="display: inline-flex; align-items: center; gap: 0.4rem;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                Print Now
+            </button>
+        </div>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+    function openLabelPrintModal(printUrl) {
+        const frame = document.getElementById('labelPrintFrame');
+        if (!frame) return;
+
+        const qtyInput = document.querySelector('#labelForm input[name="quantity"]');
+        const templateInput = document.querySelector('#labelForm input[name="template"]:checked');
+        const url = new URL(printUrl, window.location.origin);
+        if (qtyInput && qtyInput.value) {
+            url.searchParams.set('quantity', qtyInput.value);
+        }
+        if (templateInput && templateInput.value) {
+            url.searchParams.set('template', templateInput.value);
+        }
+
+        frame.onload = function () {
+            try {
+                const toolbar = frame.contentDocument?.querySelector('.print-toolbar');
+                if (toolbar) toolbar.style.display = 'none';
+            } catch (e) {}
+        };
+        frame.src = url.toString();
+        openModal('labelPrintModal');
+    }
+
+    function printLabelFrame() {
+        const frame = document.getElementById('labelPrintFrame');
+        if (!frame || !frame.contentWindow) return;
+        frame.contentWindow.focus();
+        frame.contentWindow.print();
+    }
+</script>
+@endpush
 @endsection

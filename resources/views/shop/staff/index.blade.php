@@ -648,19 +648,72 @@
 <!-- TAB 5: USERS & ROLES                       -->
 <!-- ========================================== -->
 @if($tab === 'roles')
+@php
+    $portalBaseUrl = preg_replace('/:\d+$/', '', request()->getSchemeAndHttpHost());
+@endphp
+<style>
+    .staff-portal-banner {
+        background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 100%);
+        border: 1.5px solid #c7d2fe;
+        border-radius: 12px;
+        padding: 1.15rem 1.35rem;
+        margin-bottom: 1.35rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .staff-portal-title {
+        font-weight: 700;
+        color: #1e1b4b;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+    .staff-portal-desc {
+        font-size: 0.8125rem;
+        color: #475569;
+        margin: 0.35rem 0 0;
+    }
+    .staff-portal-code {
+        color: #4338ca;
+        background: #ffffff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        border: 1px solid #cbd5e1;
+        font-family: monospace;
+    }
+    [data-theme="dark"] .staff-portal-banner {
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.16) 0%, rgba(16, 185, 129, 0.12) 100%);
+        border-color: rgba(99, 102, 241, 0.35);
+    }
+    [data-theme="dark"] .staff-portal-title {
+        color: #f8fafc !important;
+    }
+    [data-theme="dark"] .staff-portal-desc {
+        color: #cbd5e1 !important;
+    }
+    [data-theme="dark"] .staff-portal-code {
+        color: #93c5fd !important;
+        background: #0f172a !important;
+        border-color: #334155 !important;
+    }
+</style>
 <!-- Staff Login Portal Banner -->
-<div style="background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 100%); border: 1.5px solid #c7d2fe; border-radius: 12px; padding: 1.15rem 1.35rem; margin-bottom: 1.35rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+<div class="staff-portal-banner">
     <div>
-        <div style="font-weight: 700; color: #1e1b4b; font-size: 0.95rem; display: flex; align-items: center; gap: 0.45rem;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: #4f46e5;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <div class="staff-portal-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: #6366f1;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             Staff Login Portal Access &amp; Workspace Routing
         </div>
-        <p style="font-size: 0.8125rem; color: #475569; margin: 0.35rem 0 0;">
-            Staff members (Cashiers, Technicians, Managers) log in using their credentials at <strong><code style="color: #4338ca; background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">{{ url('/login') }}</code></strong> or <strong><code style="color: #4338ca; background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">{{ url('/staff/login') }}</code></strong>.
+        <p class="staff-portal-desc">
+            Staff members (Cashiers, Technicians, Managers) log in using their credentials on the Staff Login Portal.
             Their workspace automatically opens according to their assigned role.
         </p>
     </div>
-    <button type="button" class="btn btn-secondary btn-sm" onclick="copyStaffPortalUrl()" style="display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; background: #ffffff; border: 1px solid #cbd5e1;">
+    <button type="button" class="btn btn-secondary btn-sm" onclick="copyStaffPortalUrl()" style="display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
         <span id="copyPortalBtnText">Copy Staff Portal URL</span>
     </button>
@@ -807,10 +860,10 @@
                 </div>
 
                 <!-- Create Login User checkbox (for new employees or update login) -->
-                <div id="createUserSection" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 1.15rem; margin-top: 1rem;">
+                <div id="createUserSection" style="background: var(--surface-bg); border: 1.5px solid var(--surface-border); border-radius: 10px; padding: 1.15rem; margin-top: 1rem;">
                     <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
                         <input type="checkbox" name="create_user_account" value="1" id="chkCreateUser" onchange="toggleUserAccountFields(this.checked)">
-                        <label for="chkCreateUser" id="lblCreateUser" style="font-weight: 700; margin: 0; cursor: pointer; color: #0f172a; font-size: 0.9375rem;">
+                        <label for="chkCreateUser" id="lblCreateUser" style="font-weight: 700; margin: 0; cursor: pointer; color: var(--text-heading); font-size: 0.9375rem;">
                             Create POS / Panel Login Account for this Staff Member
                         </label>
                     </div>
@@ -1299,7 +1352,7 @@
     }
 
     function copyStaffPortalUrl() {
-        const url = "{{ url('/login') }}";
+        const url = "{{ preg_replace('/:\d+$/', '', request()->getSchemeAndHttpHost()) }}/login";
         if (navigator.clipboard) {
             navigator.clipboard.writeText(url).then(() => {
                 const btnText = document.getElementById('copyPortalBtnText');

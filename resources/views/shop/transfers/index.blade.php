@@ -150,7 +150,7 @@
                         @endif
                         <button type="button" class="btn btn-secondary btn-sm" onclick='viewTransferChallan(@json($trf))' style="padding: 0.25rem 0.6rem; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 0.25rem;">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-                            Challan
+                            Print
                         </button>
                     </td>
                 </tr>
@@ -179,7 +179,7 @@
             <h3>Dispatch Branch Stock Transfer</h3>
             <button type="button" class="modal-close" onclick="closeModal('transferModal')">&times;</button>
         </div>
-        <form action="{{ route('shop.transfers.store') }}" method="POST">
+        <form id="dispatchTransferForm" action="{{ route('shop.transfers.store') }}" method="POST">
             @csrf
             <div class="modal-body">
                 <div class="form-row">
@@ -227,14 +227,14 @@
 <!-- Modal: Transfer Challan Print -->
 <div class="modal-backdrop" id="challanModal">
     <div class="modal-box" style="max-width: 520px; font-family: monospace;">
-        <div class="modal-header">
+        <div class="modal-header no-print">
             <h3>Branch Transfer Dispatch Challan</h3>
             <button type="button" class="modal-close" onclick="closeModal('challanModal')">&times;</button>
         </div>
         <div class="modal-body" id="challanContent">
             <!-- Dynamically populated -->
         </div>
-        <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--surface-border); display: flex; justify-content: flex-end; gap: 0.5rem;">
+        <div class="no-print" style="padding: 1rem 1.5rem; border-top: 1px solid var(--surface-border); display: flex; justify-content: flex-end; gap: 0.5rem;">
             <button type="button" class="btn btn-secondary" onclick="closeModal('challanModal')">Close</button>
             <button type="button" class="btn btn-primary" onclick="window.print()" style="display: inline-flex; align-items: center; gap: 0.35rem;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
@@ -250,7 +250,8 @@
         return [
             'id' => $p->id,
             'outlet_id' => $p->outlet_id,
-            'label' => trim("{$p->brand} {$p->model} (IMEI: {$p->imei_1})" . ($p->color ? " • {$p->color}" : '')),
+            'outlet_name' => $p->outlet?->name,
+            'label' => trim("{$p->brand} {$p->model} (IMEI: {$p->imei_1})" . ($p->color ? " • {$p->color}" : '') . ($p->outlet ? " [{$p->outlet->name}]" : '')),
         ];
     })->values();
 
@@ -267,44 +268,209 @@
         ];
     })->values();
 @endphp
+<style>
+    .transfer-combo-wrap {
+        position: relative;
+    }
+    .transfer-combo-toggle {
+        position: absolute;
+        right: 0.45rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #64748b;
+        padding: 0.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .transfer-combo-dropdown {
+        display: none;
+        position: fixed;
+        background: #ffffff;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.22);
+        max-height: 220px;
+        overflow-y: auto;
+        z-index: 9999;
+        padding: 0.35rem;
+    }
+    .transfer-combo-dropdown .combobox-item {
+        padding: 0.48rem 0.7rem;
+        font-size: 0.8125rem;
+        color: #1e293b;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.12s ease;
+    }
+    .transfer-combo-dropdown .combobox-item:hover {
+        background: #eef2ff;
+        color: #4338ca;
+        font-weight: 600;
+    }
+    .transfer-combo-dropdown .combobox-item.selected {
+        background: #e0e7ff;
+        color: #3730a3;
+        font-weight: 700;
+    }
+</style>
 <script>
     const TRANSFER_PHONES = @json($phonesJson);
     const TRANSFER_PRODUCTS = @json($productsJson);
     let transferRowIndex = 0;
 
-    function buildPhoneOptionsHtml(fromOutletId, selectedId) {
-        let html = '<option value="">— Select Available Phone —</option>';
-        TRANSFER_PHONES.forEach(p => {
-            if (!fromOutletId || !p.outlet_id || String(p.outlet_id) === String(fromOutletId)) {
-                const sel = String(p.id) === String(selectedId || '') ? 'selected' : '';
-                html += `<option value="${p.id}" ${sel}>${p.label}</option>`;
-            }
+    function getFilteredPhones(fromOutletId, query) {
+        const q = (query || '').trim().toLowerCase();
+        const matching = TRANSFER_PHONES.filter(p => !q || p.label.toLowerCase().includes(q));
+        if (!fromOutletId) return matching;
+        return matching.slice().sort((a, b) => {
+            const aMatch = String(a.outlet_id) === String(fromOutletId) ? 0 : 1;
+            const bMatch = String(b.outlet_id) === String(fromOutletId) ? 0 : 1;
+            return aMatch - bMatch;
         });
-        return html;
     }
 
-    function buildProductOptionsHtml(fromOutletId, selectedId) {
-        let html = '<option value="">— Select Product —</option>';
-        TRANSFER_PRODUCTS.forEach(prod => {
-            const avail = fromOutletId && prod.outlet_stocks && (fromOutletId in prod.outlet_stocks)
-                ? prod.outlet_stocks[fromOutletId]
-                : prod.total_stock;
-            if (avail > 0) {
-                const sel = String(prod.id) === String(selectedId || '') ? 'selected' : '';
-                html += `<option value="${prod.id}" data-avail="${avail}" ${sel}>${prod.name} (Branch Stock: ${avail})</option>`;
+    function getFilteredProducts(fromOutletId, query) {
+        const q = (query || '').trim().toLowerCase();
+        return TRANSFER_PRODUCTS
+            .map(prod => {
+                const avail = fromOutletId && prod.outlet_stocks && (fromOutletId in prod.outlet_stocks)
+                    ? prod.outlet_stocks[fromOutletId]
+                    : prod.total_stock;
+                return { ...prod, avail };
+            })
+            .filter(prod => prod.avail > 0 && (!q || prod.name.toLowerCase().includes(q)));
+    }
+
+    function renderPhoneDropdown(row, query) {
+        const fromOutletId = document.getElementById('selFromOutlet').value;
+        const dropdown = row.querySelector('.transfer-phone-dropdown');
+        const hiddenId = row.querySelector('.transfer-phone-id').value;
+        const phones = getFilteredPhones(fromOutletId, query);
+
+        if (phones.length === 0) {
+            dropdown.innerHTML = '<div style="padding: 0.5rem 0.7rem; font-size: 0.78rem; color: #94a3b8;">No matching in-stock phones found.</div>';
+            return;
+        }
+
+        dropdown.innerHTML = '';
+        phones.forEach(p => {
+            const item = document.createElement('div');
+            item.className = 'combobox-item' + (String(p.id) === String(hiddenId) ? ' selected' : '');
+            item.textContent = p.label;
+            item.addEventListener('click', function (e) {
+                e.stopPropagation();
+                row.querySelector('.transfer-phone-id').value = p.id;
+                const searchInput = row.querySelector('.transfer-phone-search');
+                searchInput.value = p.label;
+                searchInput.setCustomValidity('');
+                dropdown.style.display = 'none';
+
+                if (p.outlet_id && String(document.getElementById('selFromOutlet').value) !== String(p.outlet_id)) {
+                    document.getElementById('selFromOutlet').value = p.outlet_id;
+                    refreshTransferItemOptions();
+                }
+            });
+            dropdown.appendChild(item);
+        });
+    }
+
+    function renderProductDropdown(row, query) {
+        const fromOutletId = document.getElementById('selFromOutlet').value;
+        const dropdown = row.querySelector('.transfer-product-dropdown');
+        const hiddenId = row.querySelector('.transfer-product-id').value;
+        const products = getFilteredProducts(fromOutletId, query);
+
+        if (products.length === 0) {
+            dropdown.innerHTML = '<div style="padding: 0.5rem 0.7rem; font-size: 0.78rem; color: #94a3b8;">No matching products in stock.</div>';
+            return;
+        }
+
+        dropdown.innerHTML = '';
+        products.forEach(prod => {
+            const item = document.createElement('div');
+            item.className = 'combobox-item' + (String(prod.id) === String(hiddenId) ? ' selected' : '');
+            item.textContent = `${prod.name} (Branch Stock: ${prod.avail})`;
+            item.addEventListener('click', function (e) {
+                e.stopPropagation();
+                row.querySelector('.transfer-product-id').value = prod.id;
+                const searchInput = row.querySelector('.transfer-product-search');
+                searchInput.value = `${prod.name} (Branch Stock: ${prod.avail})`;
+                searchInput.setCustomValidity('');
+                const qtyInput = row.querySelector('.transfer-qty-input');
+                qtyInput.max = prod.avail;
+                if (parseInt(qtyInput.value || '1', 10) > prod.avail) {
+                    qtyInput.value = prod.avail;
+                }
+                dropdown.style.display = 'none';
+            });
+            dropdown.appendChild(item);
+        });
+    }
+
+    function closeAllTransferDropdowns(exceptDropdown = null) {
+        document.querySelectorAll('.transfer-combo-dropdown').forEach(dd => {
+            if (dd !== exceptDropdown) dd.style.display = 'none';
+        });
+    }
+
+    function positionTransferDropdown(searchInput, dropdown) {
+        const rect = searchInput.getBoundingClientRect();
+        dropdown.style.left = rect.left + 'px';
+        dropdown.style.top = (rect.bottom + 4) + 'px';
+        dropdown.style.width = rect.width + 'px';
+    }
+
+    function bindRowCombobox(row, type) {
+        const isPhone = type === 'phone';
+        const searchInput = row.querySelector(isPhone ? '.transfer-phone-search' : '.transfer-product-search');
+        const hiddenInput = row.querySelector(isPhone ? '.transfer-phone-id' : '.transfer-product-id');
+        const toggleBtn = row.querySelector(isPhone ? '.transfer-phone-toggle' : '.transfer-product-toggle');
+        const dropdown = row.querySelector(isPhone ? '.transfer-phone-dropdown' : '.transfer-product-dropdown');
+        const renderFn = isPhone ? renderPhoneDropdown : renderProductDropdown;
+
+        function showDropdown(queryText) {
+            closeAllTransferDropdowns(dropdown);
+            renderFn(row, queryText);
+            positionTransferDropdown(searchInput, dropdown);
+            dropdown.style.display = 'block';
+        }
+
+        searchInput.addEventListener('focus', function () {
+            showDropdown('');
+        });
+
+        searchInput.addEventListener('click', function (e) {
+            e.stopPropagation();
+            showDropdown('');
+        });
+
+        searchInput.addEventListener('input', function () {
+            hiddenInput.value = '';
+            showDropdown(searchInput.value);
+        });
+
+        toggleBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (dropdown.style.display === 'block') {
+                dropdown.style.display = 'none';
+            } else {
+                showDropdown('');
+                searchInput.focus();
             }
         });
-        return html;
     }
 
     function addTransferItemRow() {
         const container = document.getElementById('transferItemsContainer');
         const idx = transferRowIndex++;
-        const fromOutletId = document.getElementById('selFromOutlet').value;
 
         const row = document.createElement('div');
         row.className = 'transfer-item-row';
-        row.style.cssText = 'border: 1px solid var(--surface-border, #e2e8f0); border-radius: 10px; padding: 0.75rem; background: var(--surface-subtle, #f8fafc);';
+        row.style.cssText = 'border: 1px solid var(--surface-border, #e2e8f0); border-radius: 10px; padding: 0.75rem; background: var(--surface-bg, #f8fafc);';
         row.innerHTML = `
             <div style="display: grid; grid-template-columns: 165px 1fr auto; gap: 0.6rem; align-items: end;">
                 <div>
@@ -316,17 +482,27 @@
                 </div>
                 <div class="transfer-phone-wrap">
                     <label style="font-size: 0.72rem; font-weight: 700;">In-Stock Phone *</label>
-                    <select name="items[${idx}][phone_device_id]" class="form-control transfer-phone-select" required>
-                        ${buildPhoneOptionsHtml(fromOutletId)}
-                    </select>
+                    <div class="transfer-combo-wrap">
+                        <input type="hidden" name="items[${idx}][phone_device_id]" class="transfer-phone-id">
+                        <input type="text" class="form-control transfer-phone-search" placeholder="Search or select phone (Model / IMEI)..." autocomplete="off" style="padding-right: 2rem;" required>
+                        <button type="button" class="transfer-combo-toggle transfer-phone-toggle" tabindex="-1" title="Show all available phones">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="combobox-dropdown transfer-combo-dropdown transfer-phone-dropdown"></div>
+                    </div>
                 </div>
                 <div class="transfer-product-wrap" style="display: none;">
                     <div style="display: grid; grid-template-columns: 1fr 90px; gap: 0.5rem;">
                         <div>
                             <label style="font-size: 0.72rem; font-weight: 700;">Product *</label>
-                            <select name="items[${idx}][product_id]" class="form-control transfer-product-select" onchange="onTransferProductChange(this)">
-                                ${buildProductOptionsHtml(fromOutletId)}
-                            </select>
+                            <div class="transfer-combo-wrap">
+                                <input type="hidden" name="items[${idx}][product_id]" class="transfer-product-id">
+                                <input type="text" class="form-control transfer-product-search" placeholder="Search or select product..." autocomplete="off" style="padding-right: 2rem;">
+                                <button type="button" class="transfer-combo-toggle transfer-product-toggle" tabindex="-1" title="Show all products">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="combobox-dropdown transfer-combo-dropdown transfer-product-dropdown"></div>
+                            </div>
                         </div>
                         <div>
                             <label style="font-size: 0.72rem; font-weight: 700;">Qty *</label>
@@ -340,6 +516,8 @@
             </div>
         `;
         container.appendChild(row);
+        bindRowCombobox(row, 'phone');
+        bindRowCombobox(row, 'product');
     }
 
     function removeTransferItemRow(btn) {
@@ -355,42 +533,72 @@
         const isPhone = selectEl.value === 'phone';
         const phoneWrap = row.querySelector('.transfer-phone-wrap');
         const prodWrap = row.querySelector('.transfer-product-wrap');
-        const phoneSelect = row.querySelector('.transfer-phone-select');
-        const prodSelect = row.querySelector('.transfer-product-select');
+        const phoneSearch = row.querySelector('.transfer-phone-search');
+        const prodSearch = row.querySelector('.transfer-product-search');
 
         phoneWrap.style.display = isPhone ? 'block' : 'none';
         prodWrap.style.display = isPhone ? 'none' : 'block';
-        phoneSelect.required = isPhone;
-        prodSelect.required = !isPhone;
-    }
-
-    function onTransferProductChange(selectEl) {
-        const opt = selectEl.options[selectEl.selectedIndex];
-        const avail = opt ? parseInt(opt.getAttribute('data-avail') || '0', 10) : 0;
-        const qtyInput = selectEl.closest('.transfer-product-wrap').querySelector('.transfer-qty-input');
-        if (avail > 0) {
-            qtyInput.max = avail;
-            if (parseInt(qtyInput.value || '1', 10) > avail) {
-                qtyInput.value = avail;
-            }
-        } else {
-            qtyInput.removeAttribute('max');
-        }
+        phoneSearch.required = isPhone;
+        prodSearch.required = !isPhone;
+        phoneSearch.setCustomValidity('');
+        prodSearch.setCustomValidity('');
+        closeAllTransferDropdowns();
     }
 
     function refreshTransferItemOptions() {
-        const fromOutletId = document.getElementById('selFromOutlet').value;
         document.querySelectorAll('.transfer-item-row').forEach(row => {
-            const phoneSelect = row.querySelector('.transfer-phone-select');
-            const prodSelect = row.querySelector('.transfer-product-select');
-            phoneSelect.innerHTML = buildPhoneOptionsHtml(fromOutletId, phoneSelect.value);
-            prodSelect.innerHTML = buildProductOptionsHtml(fromOutletId, prodSelect.value);
+            if (row.querySelector('.transfer-phone-dropdown').style.display === 'block') {
+                renderPhoneDropdown(row, row.querySelector('.transfer-phone-search').value);
+            }
+            if (row.querySelector('.transfer-product-dropdown').style.display === 'block') {
+                renderProductDropdown(row, row.querySelector('.transfer-product-search').value);
+            }
         });
     }
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.transfer-combo-wrap')) {
+            closeAllTransferDropdowns();
+        }
+    });
 
     document.addEventListener('DOMContentLoaded', () => {
         if (document.getElementById('transferItemsContainer').children.length === 0) {
             addTransferItemRow();
+        }
+
+        const form = document.getElementById('dispatchTransferForm');
+        if (form) {
+            form.addEventListener('submit', function (e) {
+                let valid = true;
+                document.querySelectorAll('.transfer-item-row').forEach(row => {
+                    const type = row.querySelector('.transfer-type-select').value;
+                    if (type === 'phone') {
+                        const id = row.querySelector('.transfer-phone-id').value;
+                        const input = row.querySelector('.transfer-phone-search');
+                        if (!id) {
+                            input.setCustomValidity('Please select a phone from the list.');
+                            input.reportValidity();
+                            valid = false;
+                        } else {
+                            input.setCustomValidity('');
+                        }
+                    } else {
+                        const id = row.querySelector('.transfer-product-id').value;
+                        const input = row.querySelector('.transfer-product-search');
+                        if (!id) {
+                            input.setCustomValidity('Please select a product from the list.');
+                            input.reportValidity();
+                            valid = false;
+                        } else {
+                            input.setCustomValidity('');
+                        }
+                    }
+                });
+                if (!valid) {
+                    e.preventDefault();
+                }
+            });
         }
     });
 

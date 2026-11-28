@@ -142,6 +142,7 @@ Route::prefix('shop')->name('shop.')->middleware(['auth', 'verified', 'shop'])->
     // Expenses & Daily Cashbook (Section 16)
     Route::get('/expenses', [\App\Http\Controllers\Shop\ExpenseViewController::class, 'index'])->name('expenses');
     Route::post('/expenses', [\App\Http\Controllers\Shop\ExpenseViewController::class, 'store'])->name('expenses.store');
+    Route::put('/expenses/{expense}', [\App\Http\Controllers\Shop\ExpenseViewController::class, 'update'])->name('expenses.update');
     Route::delete('/expenses/{expense}', [\App\Http\Controllers\Shop\ExpenseViewController::class, 'destroy'])->name('expenses.destroy');
     Route::get('/cashbook', [\App\Http\Controllers\Shop\CashbookViewController::class, 'index'])->name('cashbook');
 

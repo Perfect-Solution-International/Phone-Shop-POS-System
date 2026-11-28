@@ -271,16 +271,16 @@
 <!-- Modal: Printable Quotation Document -->
 <div class="modal-backdrop" id="quoteDocModal">
     <div class="modal-box" style="max-width: 540px; font-family: monospace;">
-        <div class="modal-header">
+        <div class="modal-header no-print">
             <h3>Price Quotation Document</h3>
             <button type="button" class="modal-close" onclick="closeModal('quoteDocModal')">&times;</button>
         </div>
         <div class="modal-body" id="quoteDocContent">
             <!-- Dynamically populated -->
         </div>
-        <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--surface-border); display: flex; justify-content: flex-end; gap: 0.5rem;">
+        <div class="no-print" style="padding: 1rem 1.5rem; border-top: 1px solid var(--surface-border); display: flex; justify-content: flex-end; gap: 0.5rem;">
             <button type="button" class="btn btn-secondary" onclick="closeModal('quoteDocModal')">Close</button>
-            <button type="button" class="btn btn-primary" onclick="window.print()" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+            <button type="button" class="btn btn-primary" onclick="printQuotationDocument()" style="display: inline-flex; align-items: center; gap: 0.35rem;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                 Print Quotation
             </button>
@@ -290,6 +290,33 @@
 
 @push('scripts')
 <script>
+    function printQuotationDocument() {
+        const content = document.getElementById('quoteDocContent');
+        if (!content) return;
+        const win = window.open('', '', 'width=600,height=720');
+        win.document.write(`
+            <html>
+                <head>
+                    <title>Price Quotation</title>
+                    <style>
+                        * { box-sizing: border-box; }
+                        body { font-family: monospace; margin: 0; padding: 24px 16px; color: #0f172a; background: #ffffff; }
+                        .quote-print-sheet { max-width: 520px; margin: 0 auto; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; }
+                        @media print {
+                            @page { margin: 10mm; }
+                            body { padding: 0; }
+                            .quote-print-sheet { border: none; padding: 0; }
+                        }
+                    </style>
+                </head>
+                <body><div class="quote-print-sheet">${content.innerHTML}</div></body>
+            </html>
+        `);
+        win.document.close();
+        win.focus();
+        setTimeout(() => { win.print(); win.close(); }, 250);
+    }
+
     let quoteItemIndex = 1;
 
     function addQuoteItemRow() {

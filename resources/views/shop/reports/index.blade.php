@@ -93,14 +93,28 @@
     @media print {
         @page {
             size: A4 portrait;
-            margin: 0;
+            margin: 10mm 12mm;
         }
-        html, body {
+        html,
+        body,
+        [data-theme="dark"],
+        [data-theme="dark"] body,
+        .shop-shell,
+        .shop-workspace,
+        [data-theme="dark"] .shop-workspace,
+        .shop-content {
             background: #ffffff !important;
             color: #0f172a !important;
-            font-size: 10pt !important;
+            font-size: 9pt !important;
             margin: 0 !important;
-            padding: 12mm 15mm !important;
+            padding: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            min-height: auto !important;
+            display: block !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
@@ -113,70 +127,180 @@
         .btn {
             display: none !important;
         }
-        .shop-workspace, 
-        .shop-content {
-            padding: 0 !important;
-            margin: 0 !important;
-            width: 100% !important;
-            max-width: 100% !important;
+
+        /* Override dark-mode inline-style color rules on print paper */
+        [data-theme="dark"] .shop-content h1,
+        [data-theme="dark"] .shop-content h2,
+        [data-theme="dark"] .shop-content h3,
+        [data-theme="dark"] .shop-content h4,
+        [data-theme="dark"] .shop-content strong,
+        [data-theme="dark"] .shop-content [style*="color: #000"],
+        [data-theme="dark"] .shop-content [style*="color:#000"],
+        [data-theme="dark"] .shop-content [style*="color: #0f172a"],
+        [data-theme="dark"] .shop-content [style*="color:#0f172a"],
+        [data-theme="dark"] .shop-content [style*="color: #1e293b"],
+        [data-theme="dark"] .shop-content [style*="color:#1e293b"] {
+            color: #0f172a !important;
+        }
+        [data-theme="dark"] .shop-content [style*="color: #334155"],
+        [data-theme="dark"] .shop-content [style*="color:#334155"],
+        [data-theme="dark"] .shop-content [style*="color: #475569"],
+        [data-theme="dark"] .shop-content [style*="color:#475569"] {
+            color: #1e293b !important;
+        }
+        [data-theme="dark"] .shop-content [style*="color: #64748b"],
+        [data-theme="dark"] .shop-content [style*="color:#64748b"],
+        [data-theme="dark"] .shop-content [style*="color: #94a3b8"] {
+            color: #475569 !important;
+        }
+        [data-theme="dark"] .shop-content [style*="color: #065f46"],
+        [data-theme="dark"] .shop-content [style*="color: #166534"],
+        [data-theme="dark"] .shop-content [style*="color: #15803d"],
+        [data-theme="dark"] .shop-content [style*="color: #047857"],
+        [data-theme="dark"] .shop-content [style*="color: #14532d"] {
+            color: #15803d !important;
+        }
+        [data-theme="dark"] .shop-content [style*="color: #991b1b"],
+        [data-theme="dark"] .shop-content [style*="color: #b91c1c"],
+        [data-theme="dark"] .shop-content [style*="color: #dc2626"] {
+            color: #b91c1c !important;
+        }
+        [data-theme="dark"] .shop-content [style*="color: #4338ca"],
+        [data-theme="dark"] .shop-content [style*="color: #3730a3"],
+        [data-theme="dark"] .shop-content [style*="color: #1e40af"],
+        [data-theme="dark"] .shop-content [style*="color: #1d4ed8"],
+        [data-theme="dark"] .shop-content [style*="color: #0369a1"] {
+            color: #3730a3 !important;
         }
 
         .print-only-header {
             display: block !important;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid #0f172a;
+            margin-bottom: 1rem !important;
+            padding-bottom: 0.75rem !important;
+            border-bottom: 2px solid #0f172a !important;
+            color: #0f172a !important;
+        }
+        .print-only-header h1,
+        .print-only-header h2,
+        .print-only-header strong {
+            color: #0f172a !important;
         }
         .print-only-footer {
             display: block !important;
-            margin-top: 2rem;
+            margin-top: 1.5rem !important;
             page-break-inside: avoid;
+            color: #1e293b !important;
         }
-
-        .report-metric-card {
-            border: 1px solid #cbd5e1 !important;
-            box-shadow: none !important;
-            padding: 0.85rem 1rem !important;
-            background: #f8fafc !important;
-            border-radius: 8px !important;
-            page-break-inside: avoid;
+        .print-signatures-grid {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 2.5rem !important;
+            margin-top: 1.5rem !important;
+            padding-top: 0.5rem !important;
         }
 
         .reports-summary-cards {
             display: grid !important;
-            grid-template-columns: repeat(4, 1fr) !important;
-            gap: 0.75rem !important;
-            margin-bottom: 1.25rem !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 0.55rem !important;
+            margin-bottom: 0.9rem !important;
+            width: 100% !important;
         }
 
-        .card {
+        .report-metric-card,
+        [data-theme="dark"] .report-metric-card {
+            border: 1px solid #cbd5e1 !important;
+            box-shadow: none !important;
+            padding: 0.65rem 0.7rem !important;
+            background: #f8fafc !important;
+            border-radius: 8px !important;
+            page-break-inside: avoid;
+            min-width: 0 !important;
+        }
+        .report-metric-label {
+            color: #334155 !important;
+            font-size: 0.65rem !important;
+        }
+        .report-metric-val {
+            font-size: 0.92rem !important;
+            line-height: 1.25 !important;
+            word-break: break-word !important;
+        }
+        .report-metric-sub {
+            color: #475569 !important;
+            font-size: 0.65rem !important;
+        }
+
+        .card,
+        [data-theme="dark"] .card {
+            background: #ffffff !important;
+            color: #0f172a !important;
             border: 1px solid #cbd5e1 !important;
             box-shadow: none !important;
             border-radius: 8px !important;
             page-break-inside: avoid;
-            margin-bottom: 1rem !important;
+            margin-bottom: 0.85rem !important;
+            width: 100% !important;
+            min-width: 0 !important;
         }
 
-        .card-header {
+        .card-header,
+        [data-theme="dark"] .card-header {
             background: #f1f5f9 !important;
+            color: #0f172a !important;
             border-bottom: 1px solid #cbd5e1 !important;
-            padding: 0.5rem 0.85rem !important;
+            padding: 0.45rem 0.75rem !important;
+        }
+        .card-header strong,
+        [data-theme="dark"] .card-header strong {
+            color: #0f172a !important;
         }
 
         .reports-analytics-grid {
             display: grid !important;
-            grid-template-columns: 1fr 1fr !important;
-            gap: 1rem !important;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+            gap: 0.75rem !important;
+            margin-bottom: 0.85rem !important;
+            width: 100% !important;
+        }
+        .reports-analytics-grid strong {
+            color: #0f172a !important;
         }
 
-        .data-table th, .data-table td {
-            border-bottom: 1px solid #e2e8f0 !important;
-            padding: 0.45rem 0.75rem !important;
-            font-size: 0.8125rem !important;
+        .table-responsive {
+            overflow: visible !important;
+            width: 100% !important;
         }
-        .data-table th {
-            background: #f8fafc !important;
+        .data-table {
+            width: 100% !important;
+            min-width: 0 !important;
+            table-layout: auto !important;
+        }
+        .data-table th,
+        [data-theme="dark"] .data-table th,
+        [data-theme="dark"] .shop-content table th {
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
             border-bottom: 2px solid #cbd5e1 !important;
+            padding: 0.45rem 0.65rem !important;
+            font-size: 0.75rem !important;
+        }
+        .data-table td,
+        [data-theme="dark"] .data-table td,
+        [data-theme="dark"] .shop-content table td {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            padding: 0.45rem 0.65rem !important;
+            font-size: 0.78rem !important;
+        }
+        .data-table td strong,
+        [data-theme="dark"] .data-table td strong,
+        [data-theme="dark"] .shop-content table td strong:not(.badge),
+        [data-theme="dark"] .shop-content table td p,
+        [data-theme="dark"] .shop-content table td div,
+        [data-theme="dark"] .shop-content table td span:not(.badge):not([class*="badge-"]) {
+            color: #0f172a !important;
         }
     }
 </style>
@@ -425,7 +549,7 @@
 
 <!-- Official Sign-off Footer (Only visible on paper / PDF printout) -->
 <div class="print-only-footer">
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2rem; padding-top: 1rem;">
+    <div class="print-signatures-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem; padding-top: 1rem;">
         <div style="text-align: center;">
             <div style="border-top: 1.5px solid #0f172a; padding-top: 0.5rem;">
                 <strong style="font-size: 0.85rem; color: #0f172a; display: block;">Prepared &amp; Verified By</strong>

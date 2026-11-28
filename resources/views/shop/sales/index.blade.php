@@ -215,14 +215,14 @@
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                                 Details
                             </button>
-                            <a href="{{ route('shop.sales.show', $sale) }}" 
-                               class="btn btn-primary btn-sm" 
-                               target="_blank"
-                               title="Full Invoice / Print" 
-                               style="padding: 0.35rem 0.65rem; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 0.3rem;">
+                            <button type="button"
+                                    class="btn btn-primary btn-sm"
+                                    onclick="openPrintInvoicePopup({{ $sale->id }})"
+                                    title="Print Invoice Popup"
+                                    style="padding: 0.35rem 0.65rem; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 0.3rem;">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                                 Print
-                            </a>
+                            </button>
                         </div>
                     </td>
                 </tr>
@@ -313,9 +313,9 @@
                     <button type="button" class="btn btn-secondary btn-sm" onclick='viewInvoiceModal({{ $sale->id }})' style="font-size: 0.75rem; padding: 0.4rem 0.65rem; border-radius: 6px;">
                         Details
                     </button>
-                    <a href="{{ route('shop.sales.show', $sale) }}" class="btn btn-primary btn-sm" target="_blank" style="font-size: 0.75rem; padding: 0.4rem 0.65rem; border-radius: 6px;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openPrintInvoicePopup({{ $sale->id }})" style="font-size: 0.75rem; padding: 0.4rem 0.65rem; border-radius: 6px;">
                         Print
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -517,26 +517,54 @@
         `;
     }
 
+    function openPrintInvoicePopup(saleId) {
+        viewInvoiceModal(saleId);
+    }
+
     function printModalInvoice() {
         const printContent = document.getElementById('printableReceiptArea');
         if (!printContent) return;
 
-        const printWindow = window.open('', '', 'width=650,height=700');
+        const printWindow = window.open('', '', 'width=520,height=700');
         printWindow.document.write(`
             <html>
                 <head>
                     <title>Print Invoice</title>
                     <style>
-                        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; margin: 20px; font-size: 12px; color: #0f172a; }
+                        * { box-sizing: border-box; }
+                        body {
+                            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                            margin: 0;
+                            padding: 20px 14px;
+                            background: #f8fafc;
+                            color: #0f172a;
+                            font-size: 12px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: flex-start;
+                        }
+                        .invoice-print-sheet {
+                            width: 100%;
+                            max-width: 440px;
+                            margin: 0 auto;
+                            background: #ffffff;
+                            border: 1px solid #e2e8f0;
+                            border-radius: 10px;
+                            padding: 20px 18px;
+                        }
                         table { width: 100%; border-collapse: collapse; }
                         th, td { padding: 5px; }
                         @media print {
-                            body { margin: 0; }
+                            @page { margin: 10mm; }
+                            body { background: #ffffff; padding: 0; display: block; }
+                            .invoice-print-sheet { max-width: 440px; margin: 0 auto; border: none; padding: 0; }
                         }
                     </style>
                 </head>
                 <body>
-                    ${printContent.innerHTML}
+                    <div class="invoice-print-sheet">
+                        ${printContent.innerHTML}
+                    </div>
                 </body>
             </html>
         `);

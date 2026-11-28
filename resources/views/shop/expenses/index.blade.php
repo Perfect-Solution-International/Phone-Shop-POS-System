@@ -151,13 +151,31 @@
                             LKR {{ number_format($exp->amount, 2) }}
                         </strong>
                     </td>
-                    <td style="text-align: right;">
+                    <td style="text-align: right; white-space: nowrap;">
                         @if(auth()->user()?->isOwnerOrAdmin())
-                        <form action="{{ route('shop.expenses.destroy', $exp) }}" method="POST" style="display: inline-block;" onsubmit="return confirm('Remove expense: {{ $exp->title }}?');">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-sm" style="background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.25rem 0.5rem; font-size: 0.75rem;">Delete</button>
-                        </form>
+                        <div style="display: inline-flex; align-items: center; gap: 0.35rem;">
+                            <button type="button"
+                                    class="btn btn-secondary btn-sm"
+                                    data-expense="{{ json_encode([
+                                        'id' => $exp->id,
+                                        'update_url' => route('shop.expenses.update', $exp),
+                                        'category' => $exp->category,
+                                        'title' => $exp->title,
+                                        'amount' => $exp->amount,
+                                        'expense_date' => optional($exp->expense_date)->format('Y-m-d') ?? (string) $exp->expense_date,
+                                        'payment_method' => $exp->payment_method,
+                                        'notes' => $exp->notes ?? '',
+                                    ]) }}"
+                                    onclick="openEditExpenseModal(this)"
+                                    style="padding: 0.25rem 0.55rem; font-size: 0.75rem;">
+                                Edit
+                            </button>
+                            <form action="{{ route('shop.expenses.destroy', $exp) }}" method="POST" style="display: inline-block; margin: 0;" onsubmit="return confirm('Remove expense: {{ $exp->title }}?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm" style="background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.25rem 0.5rem; font-size: 0.75rem;">Delete</button>
+                            </form>
+                        </div>
                         @else
                         <span class="badge" style="background: #f1f5f9; color: #64748b; font-size: 0.72rem;">View Only</span>
                         @endif
@@ -262,84 +280,177 @@
         </form>
     </div>
 </div>
+
+<!-- Modal: Edit Expense -->
+<div class="modal-backdrop" id="editExpenseModal">
+    <div class="modal-box" style="max-width: 520px;">
+        <div class="modal-header">
+            <h3>Edit Operating Expense</h3>
+            <button type="button" class="modal-close" onclick="closeModal('editExpenseModal')">&times;</button>
+        </div>
+        <form id="editExpenseForm" action="" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="modal-body">
+                <div class="form-group" style="position: relative;">
+                    <label>Expense Category *</label>
+                    <div class="combobox-wrapper" style="position: relative;">
+                        <input
+                            type="text"
+                            name="category"
+                            id="edit_expense_category_input"
+                            class="form-control"
+                            required
+                            placeholder="Select from list or type custom category..."
+                            autocomplete="off"
+                            style="padding-right: 2.25rem;"
+                        >
+                        <button
+                            type="button"
+                            id="edit_expense_category_toggle"
+                            tabindex="-1"
+                            style="position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #64748b; padding: 0.25rem; display: flex; align-items: center; justify-content: center;"
+                            title="Choose from list or type custom"
+                        >
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+
+                        <div id="edit_expense_category_dropdown" class="combobox-dropdown" style="display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.12), 0 8px 10px -6px rgba(0,0,0,0.06); max-height: 220px; overflow-y: auto; z-index: 1050; padding: 0.35rem;">
+                            <div class="combobox-item" data-value="Shop Rent">Shop Rent</div>
+                            <div class="combobox-item" data-value="Electricity / Water / Utilities">Electricity / Water / Utilities</div>
+                            <div class="combobox-item" data-value="Staff Salaries &amp; Allowances">Staff Salaries &amp; Allowances</div>
+                            <div class="combobox-item" data-value="Transport / Delivery &amp; Courier">Transport / Delivery &amp; Courier</div>
+                            <div class="combobox-item" data-value="Internet, Telephone &amp; Software">Internet, Telephone &amp; Software</div>
+                            <div class="combobox-item" data-value="Store Stationery &amp; Packaging">Store Stationery &amp; Packaging</div>
+                            <div class="combobox-item" data-value="Equipment &amp; Shop Maintenance">Equipment &amp; Shop Maintenance</div>
+                            <div class="combobox-item" data-value="Other Operating Expense">Other Operating Expense</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Expense Title / Description *</label>
+                    <input type="text" name="title" id="edit_expense_title" class="form-control" required placeholder="e.g. Monthly Electricity Bill - Main Branch">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Amount (LKR) *</label>
+                        <input type="number" step="0.01" name="amount" id="edit_expense_amount" class="form-control" required placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Expense Date *</label>
+                        <input type="date" name="expense_date" id="edit_expense_date" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Paid Out From *</label>
+                    <select name="payment_method" id="edit_expense_payment_method" class="form-control" required>
+                        <option value="cash">Cash (Shop Drawer)</option>
+                        <option value="card">Company Card</option>
+                        <option value="bank_transfer">Bank Transfer / Online</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Notes / Voucher Reference</label>
+                    <textarea name="notes" id="edit_expense_notes" class="form-control" rows="2" placeholder="e.g. Receipt voucher #9283 signed by manager"></textarea>
+                </div>
+            </div>
+            <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--surface-border); display: flex; justify-content: flex-end; gap: 0.5rem;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('editExpenseModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Update Expense</button>
+            </div>
+        </form>
+    </div>
+</div>
 @endif
 @endsection
 
 @push('scripts')
 <script>
-    // Expense Category Combobox (Dropdown + Free Custom Typing)
-    const expCatInput = document.getElementById('expense_category_input');
-    const expCatToggle = document.getElementById('expense_category_toggle');
-    const expCatDropdown = document.getElementById('expense_category_dropdown');
-    const expCatItems = expCatDropdown ? expCatDropdown.querySelectorAll('.combobox-item') : [];
+    function initExpenseCombobox(inputId, toggleId, dropdownId) {
+        const input = document.getElementById(inputId);
+        const toggle = document.getElementById(toggleId);
+        const dropdown = document.getElementById(dropdownId);
+        const items = dropdown ? dropdown.querySelectorAll('.combobox-item') : [];
 
-    function openExpCatDropdown() {
-        if (!expCatDropdown) return;
-        expCatDropdown.style.display = 'block';
-        expCatItems.forEach(item => {
-            item.style.display = 'block';
-            if (item.getAttribute('data-value') === (expCatInput ? expCatInput.value : '')) {
-                item.classList.add('selected');
-            } else {
-                item.classList.remove('selected');
-            }
-        });
-    }
+        function openDropdown() {
+            if (!dropdown) return;
+            dropdown.style.display = 'block';
+            items.forEach(item => {
+                item.style.display = 'block';
+                item.classList.toggle('selected', item.getAttribute('data-value') === (input ? input.value : ''));
+            });
+        }
 
-    function closeExpCatDropdown() {
-        if (expCatDropdown) expCatDropdown.style.display = 'none';
-    }
+        function closeDropdown() {
+            if (dropdown) dropdown.style.display = 'none';
+        }
 
-    if (expCatToggle) {
-        expCatToggle.addEventListener('click', function(e) {
-            e.stopPropagation();
-            if (expCatDropdown && expCatDropdown.style.display === 'block') {
-                closeExpCatDropdown();
-            } else {
-                openExpCatDropdown();
-                if (expCatInput) expCatInput.focus();
-            }
-        });
-    }
-
-    if (expCatInput) {
-        expCatInput.addEventListener('focus', function() {
-            openExpCatDropdown();
-        });
-
-        expCatInput.addEventListener('input', function() {
-            if (!expCatDropdown) return;
-            const query = expCatInput.value.trim().toLowerCase();
-            let matches = 0;
-            expCatItems.forEach(item => {
-                const text = item.getAttribute('data-value').toLowerCase();
-                if (text.includes(query) || query === '') {
-                    item.style.display = 'block';
-                    matches++;
+        if (toggle) {
+            toggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (dropdown && dropdown.style.display === 'block') {
+                    closeDropdown();
                 } else {
-                    item.style.display = 'none';
+                    openDropdown();
+                    if (input) input.focus();
                 }
             });
-            expCatDropdown.style.display = matches > 0 ? 'block' : 'none';
+        }
+
+        if (input) {
+            input.addEventListener('focus', openDropdown);
+            input.addEventListener('input', function() {
+                if (!dropdown) return;
+                const query = input.value.trim().toLowerCase();
+                let matches = 0;
+                items.forEach(item => {
+                    const text = item.getAttribute('data-value').toLowerCase();
+                    if (text.includes(query) || query === '') {
+                        item.style.display = 'block';
+                        matches++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                dropdown.style.display = matches > 0 ? 'block' : 'none';
+            });
+        }
+
+        items.forEach(function(item) {
+            item.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (input) {
+                    input.value = item.getAttribute('data-value');
+                    input.focus();
+                }
+                closeDropdown();
+            });
         });
+
+        return closeDropdown;
     }
 
-    expCatItems.forEach(function(item) {
-        item.addEventListener('click', function(e) {
-            e.stopPropagation();
-            if (expCatInput) {
-                expCatInput.value = item.getAttribute('data-value');
-                expCatInput.focus();
-            }
-            closeExpCatDropdown();
-        });
-    });
+    const closeCreateDropdown = initExpenseCombobox('expense_category_input', 'expense_category_toggle', 'expense_category_dropdown');
+    const closeEditDropdown = initExpenseCombobox('edit_expense_category_input', 'edit_expense_category_toggle', 'edit_expense_category_dropdown');
 
     window.addEventListener('click', function(e) {
         if (!e.target.closest('.combobox-wrapper')) {
-            closeExpCatDropdown();
+            closeCreateDropdown();
+            closeEditDropdown();
         }
     });
+
+    function openEditExpenseModal(button) {
+        const exp = JSON.parse(button.getAttribute('data-expense'));
+        document.getElementById('editExpenseForm').action = exp.update_url;
+        document.getElementById('edit_expense_category_input').value = exp.category || '';
+        document.getElementById('edit_expense_title').value = exp.title || '';
+        document.getElementById('edit_expense_amount').value = exp.amount || '';
+        document.getElementById('edit_expense_date').value = exp.expense_date || '';
+        document.getElementById('edit_expense_payment_method').value = exp.payment_method || 'cash';
+        document.getElementById('edit_expense_notes').value = exp.notes || '';
+        openModal('editExpenseModal');
+    }
 </script>
 @endpush
 

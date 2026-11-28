@@ -54,20 +54,22 @@ class ExpenseViewController extends Controller
     {
         abort_unless(auth()->user()?->isOwnerOrAdmin(), 403, 'Only shop owners and administrators can record expenses.');
 
-        $data = $request->validate([
-            'category' => ['required', 'string', 'max:100'],
-            'title' => ['required', 'string', 'max:255'],
-            'amount' => ['required', 'numeric', 'min:0.01'],
-            'expense_date' => ['required', 'date'],
-            'payment_method' => ['required', 'in:cash,card,bank_transfer'],
-            'notes' => ['nullable', 'string', 'max:1000'],
-        ]);
-
+        $data = $this->validateExpenseData($request);
         $data['user_id'] = auth()->id();
 
         Expense::create($data);
 
         return redirect()->route('shop.expenses')->with('success', "Expense '{$data['title']}' recorded successfully.");
+    }
+
+    public function update(Request $request, Expense $expense): RedirectResponse
+    {
+        abort_unless(auth()->user()?->isOwnerOrAdmin(), 403, 'Only shop owners and administrators can edit expenses.');
+
+        $data = $this->validateExpenseData($request);
+        $expense->update($data);
+
+        return redirect()->route('shop.expenses')->with('success', "Expense '{$data['title']}' updated successfully.");
     }
 
     public function destroy(Expense $expense): RedirectResponse
@@ -78,6 +80,18 @@ class ExpenseViewController extends Controller
         $expense->delete();
 
         return redirect()->route('shop.expenses')->with('success', "Expense '{$title}' removed.");
+    }
+
+    private function validateExpenseData(Request $request): array
+    {
+        return $request->validate([
+            'category' => ['required', 'string', 'max:100'],
+            'title' => ['required', 'string', 'max:255'],
+            'amount' => ['required', 'numeric', 'min:0.01'],
+            'expense_date' => ['required', 'date'],
+            'payment_method' => ['required', 'in:cash,card,bank_transfer'],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ]);
     }
 }
 
