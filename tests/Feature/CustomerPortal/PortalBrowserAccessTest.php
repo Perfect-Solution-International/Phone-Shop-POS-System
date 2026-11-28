@@ -35,7 +35,9 @@ test('admin logged in can open login page directly in another tab without being 
 
     $response = $this->get('/login');
     $response->assertOk();
-    $response->assertSee('Sign In');
+    $response->assertSee('Signed in as:');
+    $response->assertSee($superadmin->email);
+    $response->assertSee('WELCOME');
 });
 
 test('admin logged in can open portal page directly in another tab without being redirected to admin dashboard', function (): void {
