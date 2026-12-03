@@ -1078,6 +1078,7 @@
 
             @yield('content')
         </main>
+        @include('partials.developed-by-footer')
     </div>
 
     <script>

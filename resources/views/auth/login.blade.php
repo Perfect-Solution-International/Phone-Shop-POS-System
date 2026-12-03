@@ -606,11 +606,19 @@
             </aside>
         </main>
 
-        <div class="security-footer" aria-label="Security status">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-            <span>Secure Multi-Tenant POS &bull; 7-Day Free Trial Ready</span>
+        <div class="security-footer" aria-label="Security status" style="flex-wrap: wrap; justify-content: center; gap: 0.5rem 1rem;">
+            <span style="display: inline-flex; align-items: center; gap: 0.45rem;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>Secure Multi-Tenant POS &bull; 7-Day Free Trial Ready</span>
+            </span>
+            <span style="display: inline-flex; align-items: center; gap: 0.45rem;">
+                <span>Developed by</span>
+                <a href="https://www.perfectsolutioninternational.com/" target="_blank" rel="noopener noreferrer" title="Perfect Solution International — Visit Website" style="display: inline-flex; align-items: center; background: #ffffff; padding: 3px 8px; border-radius: 6px; text-decoration: none;">
+                    <img src="{{ asset('images/perfect-solution-logo.jpg') }}" alt="Perfect Solution International" style="height: 20px; width: auto; object-fit: contain; display: block;">
+                </a>
+            </span>
         </div>
     </div>
 

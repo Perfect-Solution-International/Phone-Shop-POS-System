@@ -1697,6 +1697,7 @@
 
             @yield('content')
         </main>
+        @include('partials.developed-by-footer')
     </div>
 
     <!-- Global Quick Search & Live Repair Tracker Modal -->

@@ -709,7 +709,7 @@
                 <div class="footer-developer">
                     <span class="developer-label">Developed by</span>
                     <a href="https://www.perfectsolutioninternational.com/" target="_blank" rel="noopener noreferrer" class="developer-brand-badge" title="Perfect Solution International — Visit Website">
-                        <img src="{{ asset('images/perfect-solution-logo.png') }}" alt="Perfect Solution International" class="developer-logo-img">
+                        <img src="{{ asset('images/perfect-solution-logo.jpg') }}" alt="Perfect Solution International" class="developer-logo-img">
                     </a>
                 </div>
             </div>
