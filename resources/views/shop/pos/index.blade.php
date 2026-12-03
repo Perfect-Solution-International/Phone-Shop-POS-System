@@ -1482,10 +1482,14 @@
     <div class="pos-catalog">
         <!-- Top Search & Category Filter -->
         <div class="pos-catalog-header">
-            <div class="search-input-shell">
+            <div class="search-input-shell" style="flex: 1;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                <input type="text" id="searchInput" class="form-control" placeholder="Scan Barcode or Search by Model, IMEI, Brand..." onkeyup="filterItems()">
+                <input type="text" id="searchInput" class="form-control" placeholder="Scan Barcode or Search by Model, IMEI, Brand..." onkeyup="filterItems()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); handleBarcodeLookup(this.value); }">
             </div>
+            <button type="button" id="openBarcodeScannerBtn" class="btn btn-primary btn-sm" onclick="openBarcodeScannerModal()" style="height: 38px; padding: 0 0.9rem; border-radius: 10px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;" title="Scan Barcode / IMEI / QR with Camera">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><line x1="7" y1="12" x2="17" y2="12"></line></svg>
+                <span>Scan</span>
+            </button>
             <select id="categoryFilter" class="pos-category-select" onchange="filterItems()">
                 <option value="">All Categories</option>
                 <option value="Phones">Phones</option>
@@ -2112,6 +2116,39 @@
                 </div>
             </div>
         </form>
+    </div>
+</div>
+
+<!-- Camera Barcode Scanner Modal -->
+<div class="modal-backdrop" id="barcodeScannerModal">
+    <div class="modal-box" style="max-width: 480px; border-radius: 18px; overflow: hidden;">
+        <div class="modal-header">
+            <h3 style="display: flex; align-items: center; gap: 0.5rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><line x1="7" y1="12" x2="17" y2="12"></line></svg>
+                <span>Barcode / IMEI Camera Scanner</span>
+            </h3>
+            <button type="button" class="modal-close" onclick="closeBarcodeScannerModal()">&times;</button>
+        </div>
+        <div class="modal-body" style="padding: 1rem 1.25rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem;">
+                <select id="scannerCameraSelect" class="form-control" style="display: none; height: 32px; font-size: 0.78rem; padding: 0.2rem 0.5rem;" onchange="switchScannerCamera(this.value)"></select>
+                <label class="btn btn-secondary btn-sm" style="margin: 0; cursor: pointer; white-space: nowrap; font-size: 0.75rem;">
+                    Scan Image
+                    <input type="file" id="scannerFileInput" accept="image/*" style="display: none;" onchange="scanBarcodeFromFile(this)">
+                </label>
+            </div>
+            <div id="qrScannerReader" style="width: 100%; border-radius: 12px; overflow: hidden; background: #050814; border: 1.5px solid var(--surface-border); min-height: 260px;"></div>
+            <div id="scannerStatusMsg" style="margin-top: 0.75rem; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+                Point your camera at a QR code, barcode, or IMEI sticker.
+            </div>
+            <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem;">
+                <input type="text" id="manualScanInput" class="form-control" placeholder="Or type / scan with USB scanner and press Enter..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); applyScannedCode(this.value); }">
+                <button type="button" class="btn btn-primary btn-sm" onclick="applyScannedCode(document.getElementById('manualScanInput').value)">Find</button>
+            </div>
+        </div>
+        <div style="padding: 0.85rem 1.25rem; border-top: 1px solid var(--surface-border); display: flex; justify-content: flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeBarcodeScannerModal()">Close</button>
+        </div>
     </div>
 </div>
 
@@ -3189,6 +3226,159 @@
             openQuickSellModal('custom', 0, 'Custom Sale / Quick Bill', 0, 9999);
         }
     });
+
+    let html5QrInstance = null;
+
+    function playScanBeep() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 1040;
+            gain.gain.value = 0.08;
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            setTimeout(() => { osc.stop(); ctx.close(); }, 110);
+        } catch (e) {}
+    }
+
+    function handleBarcodeLookup(rawCode) {
+        const code = (rawCode || '').trim();
+        if (!code) return;
+        const searchEl = document.getElementById('searchInput');
+        if (searchEl) {
+            searchEl.value = code;
+            filterItems();
+        }
+        const visibleAvailable = Array.from(document.querySelectorAll('.item-card')).filter(card =>
+            card.style.display !== 'none' && !card.classList.contains('item-sold')
+        );
+        if (visibleAvailable.length === 1) {
+            const sellBtn = visibleAvailable[0].querySelector('button[onclick*="openQuickSellModal"]');
+            if (sellBtn) sellBtn.click();
+        }
+    }
+
+    function applyScannedCode(rawCode) {
+        const code = (rawCode || '').trim();
+        if (!code) return;
+        playScanBeep();
+        closeBarcodeScannerModal();
+        handleBarcodeLookup(code);
+    }
+
+    async function startScannerWithTarget(cameraTarget, cameraLabel) {
+        const statusEl = document.getElementById('scannerStatusMsg');
+        if (html5QrInstance) {
+            try { await html5QrInstance.stop(); html5QrInstance.clear(); } catch (e) {}
+            html5QrInstance = null;
+        }
+        html5QrInstance = new Html5Qrcode('qrScannerReader', {
+            verbose: false,
+            experimentalFeatures: { useBarCodeDetectorIfSupported: true }
+        });
+        const config = {
+            fps: 15,
+            disableFlip: false,
+            videoConstraints: typeof cameraTarget === 'string'
+                ? { deviceId: { exact: cameraTarget }, width: { ideal: 1280 }, height: { ideal: 720 } }
+                : { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }
+        };
+        if (statusEl) statusEl.textContent = 'Starting camera' + (cameraLabel ? ' (' + cameraLabel + ')' : '') + '...';
+        await html5QrInstance.start(
+            cameraTarget,
+            config,
+            (decodedText) => {
+                if (decodedText) {
+                    applyScannedCode(decodedText);
+                }
+            },
+            () => {}
+        );
+        if (statusEl) statusEl.textContent = 'Camera active' + (cameraLabel ? ' (' + cameraLabel + ')' : '') + ' — hold QR code or barcode steady.';
+    }
+
+    async function switchScannerCamera(cameraId) {
+        if (!cameraId) return;
+        const selectEl = document.getElementById('scannerCameraSelect');
+        const label = selectEl?.options[selectEl.selectedIndex]?.text || '';
+        try {
+            await startScannerWithTarget(cameraId, label);
+        } catch (err) {
+            const statusEl = document.getElementById('scannerStatusMsg');
+            if (statusEl) statusEl.textContent = 'Could not switch camera: ' + (err?.message || 'error');
+        }
+    }
+
+    async function scanBarcodeFromFile(input) {
+        const file = input?.files?.[0];
+        if (!file || typeof Html5Qrcode === 'undefined') return;
+        const statusEl = document.getElementById('scannerStatusMsg');
+        try {
+            if (html5QrInstance) {
+                try { await html5QrInstance.stop(); html5QrInstance.clear(); } catch (e) {}
+                html5QrInstance = null;
+            }
+            const fileScanner = new Html5Qrcode('qrScannerReader', {
+                verbose: false,
+                experimentalFeatures: { useBarCodeDetectorIfSupported: true }
+            });
+            const decoded = await fileScanner.scanFile(file, false);
+            if (decoded) {
+                applyScannedCode(decoded);
+            }
+        } catch (err) {
+            if (statusEl) statusEl.textContent = 'No QR code or barcode detected in that image. Try a clearer photo or type the code below.';
+        } finally {
+            input.value = '';
+        }
+    }
+
+    async function openBarcodeScannerModal() {
+        const statusEl = document.getElementById('scannerStatusMsg');
+        const manualEl = document.getElementById('manualScanInput');
+        const camSelect = document.getElementById('scannerCameraSelect');
+        if (manualEl) manualEl.value = '';
+        if (camSelect) camSelect.style.display = 'none';
+        openModal('barcodeScannerModal');
+
+        if (typeof Html5Qrcode === 'undefined') {
+            if (statusEl) statusEl.textContent = 'Scanner library unavailable. Type or use USB scanner below.';
+            return;
+        }
+
+        try {
+            const cameras = await Html5Qrcode.getCameras();
+            if (cameras && cameras.length > 0) {
+                const preferred = cameras.find(c => /back|rear|environment/i.test(c.label || '')) || cameras[0];
+                if (camSelect && cameras.length > 1) {
+                    camSelect.innerHTML = cameras.map(c =>
+                        `<option value="${c.id}" ${c.id === preferred.id ? 'selected' : ''}>${c.label || 'Camera'}</option>`
+                    ).join('');
+                    camSelect.style.display = 'block';
+                }
+                await startScannerWithTarget(preferred.id, preferred.label || 'Camera');
+            } else {
+                await startScannerWithTarget({ facingMode: 'environment' }, 'Default');
+            }
+        } catch (err) {
+            if (statusEl) statusEl.textContent = 'Camera unavailable (' + (err?.message || 'permission denied') + '). Type, scan image, or use USB scanner below.';
+        }
+    }
+
+    async function closeBarcodeScannerModal() {
+        if (html5QrInstance) {
+            try {
+                await html5QrInstance.stop();
+                html5QrInstance.clear();
+            } catch (e) {}
+            html5QrInstance = null;
+        }
+        closeModal('barcodeScannerModal');
+    }
 </script>
+<script src="{{ asset('js/html5-qrcode.min.js') }}"></script>
 @endpush
 @endsection

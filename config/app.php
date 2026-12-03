@@ -67,7 +67,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => env('APP_TIMEZONE', 'Asia/Colombo'),
 
     'business_timezone' => env('APP_TIMEZONE', 'Asia/Colombo'),
 

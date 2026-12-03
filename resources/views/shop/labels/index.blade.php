@@ -98,19 +98,23 @@
                     </label>
                     <select name="id" class="form-control" onchange="document.getElementById('labelForm').submit();" style="width: 100%; padding: 0.6rem 0.75rem; border-radius: 8px; font-size: 0.9rem;">
                         @if($selectedType === 'phone')
-                            @foreach($phones as $phone)
+                            @forelse($phones as $phone)
                                 <option value="{{ $phone->id }}" {{ $selectedId == $phone->id ? 'selected' : '' }}>
                                     {{ is_object($phone->brand) ? $phone->brand->name . ' ' : ($phone->brand ? $phone->brand . ' ' : '') }}{{ $phone->model }}
                                     ({{ $phone->storage ?? 'N/A' }} / {{ $phone->color ?? 'Standard' }}) -
                                     IMEI: {{ $phone->imei_1 ?? $phone->imei1 }} - Rs. {{ number_format($phone->selling_price, 2) }}
                                 </option>
-                            @endforeach
+                            @empty
+                                <option value="">— No devices found in inventory —</option>
+                            @endforelse
                         @else
-                            @foreach($products as $product)
+                            @forelse($products as $product)
                                 <option value="{{ $product->id }}" {{ $selectedId == $product->id ? 'selected' : '' }}>
                                     {{ $product->name }} (Code: {{ $product->code ?? $product->barcode }}) - Rs. {{ number_format($product->retail_price ?? $product->selling_price, 2) }}
                                 </option>
-                            @endforeach
+                            @empty
+                                <option value="">— No products found in inventory —</option>
+                            @endforelse
                         @endif
                     </select>
                 </div>
@@ -196,9 +200,12 @@
                         </div>
                     @endif
 
-                    <!-- Code128 Barcode Graphic -->
-                    <div style="margin: 6px 0 2px 0;">
-                        {!! $labelData['barcode_svg'] !!}
+                    <!-- Code128 Barcode + QR Code -->
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0 3px 0;">
+                        <div style="flex: 1; min-width: 0;">
+                            {!! $labelData['barcode_svg'] !!}
+                        </div>
+                        <div id="previewQrBox" style="width: 70px; height: 70px; flex-shrink: 0; border: 1px solid #e2e8f0; padding: 4px; border-radius: 4px; background: #ffffff;"></div>
                     </div>
 
                     <!-- Barcode Code / IMEI Text -->
@@ -251,7 +258,27 @@
 </div>
 
 @push('scripts')
+<script src="{{ asset('js/qrcode.min.js') }}"></script>
 <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const qrBox = document.getElementById('previewQrBox');
+        if (qrBox && typeof qrcode === 'function') {
+            const codeText = @json($labelData['code'] ?? '');
+            if (codeText) {
+                const qr = qrcode(0, 'M');
+                qr.addData(codeText);
+                qr.make();
+                qrBox.innerHTML = qr.createSvgTag({ cellSize: 2, margin: 0, scalable: true });
+                const svg = qrBox.querySelector('svg');
+                if (svg) {
+                    svg.style.width = '100%';
+                    svg.style.height = '100%';
+                    svg.style.display = 'block';
+                }
+            }
+        }
+    });
+
     function openLabelPrintModal(printUrl) {
         const frame = document.getElementById('labelPrintFrame');
         if (!frame) return;

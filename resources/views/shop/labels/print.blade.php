@@ -229,7 +229,10 @@
                 <div class="label-page">
                     <div class="shop-name">{{ $shop->name ?? 'PHONE SHOP POS' }}</div>
                     <div class="item-title">{{ $labelData['title'] }}</div>
-                    <div class="barcode-svg">{!! $labelData['barcode_svg'] !!}</div>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 2mm; margin: 0.5mm 0;">
+                        <div class="barcode-svg" style="flex: 1; min-width: 0;">{!! $labelData['barcode_svg'] !!}</div>
+                        <div class="label-qr-slot" style="width: 11mm; height: 11mm; flex-shrink: 0;"></div>
+                    </div>
                     <div class="code-text">{{ $labelData['code'] }}</div>
                     <div class="price-tag">LKR {{ number_format($labelData['price'], 2) }}</div>
                 </div>
@@ -245,8 +248,11 @@
                         <div class="item-sub">{{ $labelData['subtitle'] }}</div>
                     @endif
                 </div>
-                <div class="barcode-svg">
-                    {!! $labelData['barcode_svg'] !!}
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1.5mm;">
+                    <div class="barcode-svg" style="flex: 1; min-width: 0;">
+                        {!! $labelData['barcode_svg'] !!}
+                    </div>
+                    <div class="label-qr-slot" style="width: {{ $template === 'thermal_50x30' ? '10mm' : '8mm' }}; height: {{ $template === 'thermal_50x30' ? '10mm' : '8mm' }}; flex-shrink: 0;"></div>
                 </div>
                 <div class="code-text">{{ $labelData['code'] }}</div>
                 <div class="price-tag">LKR {{ number_format($labelData['price'], 2) }}</div>
@@ -254,7 +260,27 @@
         @endfor
     @endif
 
+    <script src="{{ asset('js/qrcode.min.js') }}"></script>
     <script>
+        (function renderLabelQrs() {
+            if (typeof qrcode !== 'function') return;
+            const codeText = @json($labelData['code'] ?? '');
+            if (!codeText) return;
+            const qr = qrcode(0, 'M');
+            qr.addData(codeText);
+            qr.make();
+            const svgMarkup = qr.createSvgTag({ cellSize: 2, margin: 0, scalable: true });
+            document.querySelectorAll('.label-qr-slot').forEach(function (el) {
+                el.innerHTML = svgMarkup;
+                const svg = el.querySelector('svg');
+                if (svg) {
+                    svg.style.width = '100%';
+                    svg.style.height = '100%';
+                    svg.style.display = 'block';
+                }
+            });
+        })();
+
         window.addEventListener('load', function() {
             setTimeout(function() {
                 window.print();

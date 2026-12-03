@@ -23,13 +23,15 @@ class BarcodeLabelController extends Controller
         $shopId = auth()->user()->shop_id ?? session('superadmin_active_shop_id');
         $shop = Shop::find($shopId);
 
-        $phones = PhoneDevice::where('status', 'in_stock')
+        $phones = PhoneDevice::when($shopId, fn ($q) => $q->where('shop_id', $shopId))
+            ->orderByRaw("CASE WHEN LOWER(REPLACE(COALESCE(status, ''), ' ', '_')) = 'in_stock' THEN 0 ELSE 1 END")
             ->latest()
-            ->take(50)
+            ->take(100)
             ->get();
 
-        $products = Product::latest()
-            ->take(50)
+        $products = Product::when($shopId, fn ($q) => $q->where('shop_id', $shopId))
+            ->latest()
+            ->take(100)
             ->get();
 
         $selectedType = $request->input('type', 'phone');

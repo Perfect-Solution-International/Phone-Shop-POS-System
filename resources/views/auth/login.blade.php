@@ -10,274 +10,328 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-canvas: #050814;
-            --bg-panel: #080b18;
-            --brand-indigo: #4f46e5;
-            --brand-indigo-light: #6366f1;
-            --brand-violet: #7c3aed;
-            --brand-violet-light: #8b5cf6;
-            --text-white: #ffffff;
-            --text-muted: #94a3b8;
-            --border-glow: rgba(99, 102, 241, 0.72);
-        }
-
         *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
-        html, body {
+        html {
+            min-height: 100%;
+            background-color: #050914;
+            background-image:
+                radial-gradient(ellipse 75% 55% at 50% 15%, rgba(6, 182, 212, 0.22), transparent 65%),
+                radial-gradient(circle 480px at 80% 78%, rgba(124, 58, 237, 0.2), transparent 68%),
+                radial-gradient(circle 440px at 20% 70%, rgba(79, 70, 229, 0.22), transparent 68%);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        body {
             min-height: 100vh;
             min-height: 100dvh;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-canvas);
-            background-image:
-                radial-gradient(ellipse 75% 55% at 50% 0%, rgba(79, 70, 229, 0.22), transparent 70%),
-                radial-gradient(circle 480px at 80% 80%, rgba(124, 58, 237, 0.16), transparent 70%),
-                radial-gradient(circle 420px at 15% 25%, rgba(79, 70, 229, 0.12), transparent 70%);
-            color: var(--text-white);
+            background: transparent;
+            color: #ffffff;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: clamp(1rem, 3vw, 2rem);
+            justify-content: space-between;
             -webkit-font-smoothing: antialiased;
         }
 
-        .login-wrapper {
+        .login-stage {
+            flex: 1;
             width: 100%;
-            max-width: 920px;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 1rem;
+            justify-content: center;
+            padding: clamp(1rem, 2.5vw, 1.85rem) 1rem;
         }
 
-        .login-split-card {
+        /* Realistic Tall Smartphone Chassis */
+        .phone-device-shell {
             position: relative;
             width: 100%;
-            min-height: 540px;
-            background: var(--bg-panel);
-            border: 1.5px solid var(--border-glow);
-            border-radius: 16px;
+            max-width: 336px;
+            padding: 8px;
+            border-radius: 48px;
+            background: linear-gradient(160deg, #64748b 0%, #334155 22%, #0f172a 58%, #475569 100%);
             box-shadow:
-                0 0 38px rgba(79, 70, 229, 0.32),
-                0 0 80px -15px rgba(124, 58, 237, 0.25),
-                0 25px 60px rgba(0, 0, 0, 0.75);
+                0 0 0 1px rgba(255, 255, 255, 0.2),
+                0 32px 75px -12px rgba(0, 0, 0, 0.9),
+                0 0 85px -18px rgba(6, 182, 212, 0.42);
+        }
+
+        .phone-btn-power {
+            position: absolute;
+            right: -3px;
+            top: 175px;
+            width: 2.5px;
+            height: 64px;
+            background: linear-gradient(180deg, #94a3b8, #475569);
+            border-radius: 0 3px 3px 0;
+        }
+        .phone-btn-action {
+            position: absolute;
+            left: -3px;
+            top: 122px;
+            width: 2.5px;
+            height: 22px;
+            background: linear-gradient(180deg, #94a3b8, #475569);
+            border-radius: 3px 0 0 3px;
+        }
+        .phone-btn-vol-up {
+            position: absolute;
+            left: -3px;
+            top: 160px;
+            width: 2.5px;
+            height: 44px;
+            background: linear-gradient(180deg, #94a3b8, #475569);
+            border-radius: 3px 0 0 3px;
+        }
+        .phone-btn-vol-down {
+            position: absolute;
+            left: -3px;
+            top: 214px;
+            width: 2.5px;
+            height: 44px;
+            background: linear-gradient(180deg, #94a3b8, #475569);
+            border-radius: 3px 0 0 3px;
+        }
+
+        /* OLED Screen */
+        .phone-screen {
+            position: relative;
+            width: 100%;
+            min-height: 675px;
+            border-radius: 40px;
+            background:
+                radial-gradient(ellipse 100% 42% at 50% 6%, rgba(6, 182, 212, 0.26), transparent 68%),
+                radial-gradient(circle 200px at 75% 24%, rgba(124, 58, 237, 0.28), transparent 70%),
+                linear-gradient(180deg, #0c1428 0%, #091022 45%, #060a16 100%);
+            border: 1px solid rgba(148, 163, 184, 0.14);
             overflow: hidden;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
-
-        /* Diagonal glowing gradient panel on the right */
-        .welcome-diagonal-bg {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .welcome-diagonal-bg::before {
-            content: "";
-            position: absolute;
-            top: -12%;
-            left: 44%;
-            right: -18%;
-            height: 126%;
-            background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 40%, #4f46e5 70%, #7c3aed 100%);
-            transform: skewX(15deg);
-            transform-origin: top left;
-            border-left: 2px solid rgba(139, 92, 246, 0.9);
-            box-shadow: -8px 0 30px rgba(99, 102, 241, 0.4);
-        }
-
-        .login-left {
-            position: relative;
-            z-index: 2;
-            padding: 2.25rem 3rem 2.25rem 2.5rem;
+            padding: 0.8rem 1rem 0.75rem;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
+            gap: 0.7rem;
         }
 
-        .login-heading {
-            font-size: 1.85rem;
-            font-weight: 800;
-            color: #ffffff;
-            text-align: center;
-            margin-bottom: 1.25rem;
-            letter-spacing: -0.02em;
-        }
-
-        .login-right {
-            position: relative;
-            z-index: 2;
-            padding: 2.5rem 2.35rem 2.5rem 5.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-end;
-            text-align: right;
-        }
-
-        .welcome-brand-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(8px);
-            color: #ffffff;
-            padding: 0.35rem 0.85rem;
-            border-radius: 9999px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            max-width: 100%;
-        }
-
-        .welcome-title {
-            font-size: clamp(1.85rem, 3vw, 2.35rem);
-            font-weight: 800;
-            line-height: 1.1;
-            color: #ffffff;
-            text-transform: uppercase;
-            letter-spacing: -0.01em;
-            margin-bottom: 0.85rem;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-        }
-
-        .welcome-desc {
-            font-size: 0.875rem;
-            line-height: 1.6;
-            color: rgba(255, 255, 255, 0.9);
-            max-width: 245px;
-        }
-
-        /* Quick Demo Account Pills */
-        .demo-box {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(99, 102, 241, 0.28);
-            border-radius: 10px;
-            padding: 0.55rem 0.65rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .demo-box-header {
+        /* Status Bar + Dynamic Island */
+        .phone-status-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 0.45rem;
-            font-size: 0.68rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-muted);
-        }
-
-        .demo-pills-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.35rem;
-        }
-
-        .demo-account-pill {
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            border-radius: 7px;
-            padding: 0.4rem 0.5rem;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            color: #e2e8f0;
-            width: 100%;
-        }
-
-        .demo-account-pill:hover {
-            border-color: var(--brand-indigo-light);
-            background: rgba(79, 70, 229, 0.18);
-        }
-
-        .demo-account-pill.active {
-            border-color: var(--brand-violet-light);
-            background: rgba(79, 70, 229, 0.28);
-            box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.5);
-        }
-
-        /* Underline Inputs matching the reference design */
-        .underline-field {
-            position: relative;
-            margin-bottom: 1.35rem;
-        }
-
-        .underline-field label {
-            display: block;
+            padding: 0.05rem 0.35rem 0.15rem;
             font-size: 0.72rem;
-            font-weight: 600;
-            color: #94a3b8;
-            margin-bottom: 0.25rem;
+            font-weight: 700;
+            color: #e2e8f0;
         }
 
-        .underline-input-wrap {
-            position: relative;
+        .dynamic-island {
+            width: 92px;
+            height: 22px;
+            background: #02040a;
+            border-radius: 999px;
             display: flex;
             align-items: center;
-            border-bottom: 1.5px solid rgba(255, 255, 255, 0.45);
-            transition: border-color 0.2s ease;
+            justify-content: flex-end;
+            padding-right: 7px;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
         }
 
-        .underline-input-wrap:focus-within {
-            border-bottom-color: var(--brand-violet-light);
+        .camera-lens {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #1e3a8a 45%, #020617 100%);
         }
 
-        .underline-input {
-            width: 100%;
+        .status-icons {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            color: #e2e8f0;
+        }
+
+        /* Holographic Dual-Phone Illustration */
+        .hero-art-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-top: 0.1rem;
+        }
+
+        .brand-lockup {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 0.15rem;
+        }
+
+        .brand-wordmark {
+            font-size: 1.28rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+
+        .login-heading {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-top: 0.2rem;
+            letter-spacing: -0.01em;
+        }
+
+        .login-subheading {
+            font-size: 0.71rem;
+            color: #94a3b8;
+            margin-top: 0.12rem;
+            font-weight: 500;
+        }
+
+        /* Glassmorphic Form Container inside Phone */
+        .glass-auth-card {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 20px;
+            padding: 0.85rem;
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Segmented Quick-Role Tabs */
+        .segmented-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.25rem;
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 10px;
+            padding: 0.2rem;
+            margin-bottom: 0.78rem;
+        }
+        .demo-account-pill {
             background: transparent;
             border: none;
-            outline: none;
-            color: #ffffff;
-            font-size: 0.94rem;
-            font-weight: 500;
-            padding: 0.5rem 2.2rem 0.5rem 0;
+            border-radius: 8px;
+            padding: 0.36rem 0.25rem;
             font-family: inherit;
-        }
-
-        .underline-input::placeholder {
-            color: #64748b;
-        }
-
-        /* Prevent white autofill flash on dark background */
-        .underline-input:-webkit-autofill,
-        .underline-input:-webkit-autofill:hover,
-        .underline-input:-webkit-autofill:focus {
-            -webkit-text-fill-color: #ffffff;
-            -webkit-box-shadow: 0 0 0px 1000px #080b18 inset;
-            transition: background-color 5000s ease-in-out 0s;
-        }
-
-        .field-right-icon {
-            position: absolute;
-            right: 0.15rem;
-            color: #e2e8f0;
+            font-size: 0.71rem;
+            font-weight: 700;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.15s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 0.28rem;
+        }
+        .demo-account-pill:hover {
+            color: #e2e8f0;
+        }
+        .demo-account-pill.active {
+            background: rgba(56, 189, 248, 0.18);
+            color: #ffffff;
+            box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+        }
+
+        /* Alerts */
+        .alert-box {
+            padding: 0.48rem 0.65rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            margin-bottom: 0.65rem;
+            line-height: 1.38;
+        }
+        .alert-error {
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+        }
+        .alert-success {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #6ee7b7;
+        }
+        .alert-info {
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.38);
+            color: #e0f2fe;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        /* Inputs */
+        .field-group {
+            margin-bottom: 0.68rem;
+        }
+        .field-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 0.26rem;
+        }
+        .input-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            border-radius: 10px;
+            padding: 0 0.72rem;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .input-box:focus-within {
+            border-color: #22d3ee;
+            box-shadow: 0 0 0 2.5px rgba(34, 211, 238, 0.18);
+        }
+        .input-icon {
+            color: #94a3b8;
+            display: inline-flex;
+            align-items: center;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+        .clean-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.54rem 0;
+            outline: none;
+        }
+        .clean-input::placeholder {
+            color: #64748b;
+        }
+        .clean-input:-webkit-autofill,
+        .clean-input:-webkit-autofill:focus {
+            -webkit-box-shadow: 0 0 0 100px #1e293b inset !important;
+            -webkit-text-fill-color: #ffffff !important;
+        }
+        .phone-eye-btn {
             background: none;
             border: none;
-            padding: 0.25rem;
-        }
-
-        .field-right-btn {
+            color: #94a3b8;
             cursor: pointer;
-            color: #cbd5e1;
-            transition: color 0.15s ease;
+            padding: 0.2rem;
+            display: inline-flex;
+            align-items: center;
+            margin-left: 0.25rem;
         }
-
-        .field-right-btn:hover {
+        .phone-eye-btn:hover {
             color: #ffffff;
         }
 
@@ -285,344 +339,380 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.5rem;
-            margin-bottom: 1.35rem;
-            font-size: 0.78rem;
+            margin: 0.05rem 0 0.78rem;
+            font-size: 0.7rem;
         }
-
         .remember-wrap {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.35rem;
             color: #cbd5e1;
+            font-weight: 500;
             cursor: pointer;
-            user-select: none;
         }
-
         .remember-wrap input[type="checkbox"] {
-            accent-color: var(--brand-indigo-light);
-            width: 15px;
-            height: 15px;
+            width: 13px;
+            height: 13px;
+            accent-color: #22d3ee;
             cursor: pointer;
         }
-
         .forgot-link {
-            color: #a5b4fc;
+            color: #38bdf8;
             text-decoration: none;
             font-weight: 600;
         }
-
         .forgot-link:hover {
-            color: #ffffff;
+            color: #7dd3fc;
             text-decoration: underline;
         }
 
+        /* Vibrant Cyan -> Indigo -> Violet CTA */
         .pill-login-btn {
             width: 100%;
-            height: 44px;
+            height: 41px;
             border: none;
-            border-radius: 9999px;
-            background: linear-gradient(90deg, #4338ca 0%, #6366f1 45%, #7c3aed 100%);
+            border-radius: 11px;
+            background: linear-gradient(90deg, #06b6d4 0%, #4f46e5 52%, #7c3aed 100%);
             color: #ffffff;
-            font-size: 0.95rem;
-            font-weight: 700;
             font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
-            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.45);
-            transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+            gap: 0.45rem;
+            box-shadow: 0 8px 22px -4px rgba(6, 182, 212, 0.45);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
         }
-
         .pill-login-btn:hover {
             transform: translateY(-1px);
-            box-shadow: 0 10px 28px rgba(124, 58, 237, 0.55);
+            box-shadow: 0 12px 26px -4px rgba(79, 70, 229, 0.65);
         }
-
-        .pill-login-btn:active {
-            transform: translateY(0);
+        .pill-login-btn:disabled {
+            opacity: 0.75;
+            cursor: wait;
         }
-
-        .signup-row {
-            margin-top: 1.15rem;
-            text-align: center;
-            font-size: 0.8rem;
-            color: #cbd5e1;
-        }
-
-        .signup-row a {
-            color: #a78bfa;
-            font-weight: 700;
-            text-decoration: none;
-            margin-left: 0.25rem;
-        }
-
-        .signup-row a:hover {
-            color: #ffffff;
-            text-decoration: underline;
-        }
-
-        .alert-box {
-            border-radius: 10px;
-            padding: 0.7rem 0.85rem;
-            margin-bottom: 1rem;
-            font-size: 0.79rem;
-            line-height: 1.4;
-        }
-
-        .alert-error {
-            background: rgba(239, 68, 68, 0.14);
-            border: 1px solid rgba(248, 113, 113, 0.45);
-            color: #fecaca;
-        }
-
-        .alert-success {
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(52, 211, 153, 0.45);
-            color: #a7f3d0;
-        }
-
-        .alert-info {
-            background: rgba(99, 102, 241, 0.16);
-            border: 1px solid rgba(129, 140, 248, 0.45);
-            color: #e0e7ff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
         .btn-spinner {
             display: none;
             animation: spin 0.8s linear infinite;
         }
-
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
 
-        .security-footer {
+        /* Bottom Trial Strip inside Phone */
+        .phone-trial-banner {
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 12px;
+            padding: 0.5rem 0.7rem;
+            font-size: 0.69rem;
+            color: #cbd5e1;
+            text-align: center;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.45rem;
-            font-size: 0.72rem;
-            color: #64748b;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+        .phone-trial-banner a {
+            color: #38bdf8;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .phone-trial-banner a:hover {
+            text-decoration: underline;
+        }
+
+        .phone-home-bar {
+            width: 112px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(248, 250, 252, 0.35);
+            margin: 0.15rem auto 0;
+        }
+
+        /* Page-Bottom Footer (Outside Login Container) */
+        .page-bottom-footer {
+            width: 100%;
+            padding: 0.85rem 1.5rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+            background: rgba(4, 7, 18, 0.55);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.25rem;
+            font-size: 0.76rem;
+            color: #94a3b8;
             text-align: center;
         }
 
-        @media (max-width: 780px) {
-            .login-split-card {
-                grid-template-columns: 1fr;
-                min-height: auto;
+        @media (max-width: 400px) {
+            .phone-device-shell {
+                border-radius: 36px;
+                padding: 6px;
             }
-            .welcome-diagonal-bg::before {
+            .phone-screen {
+                border-radius: 30px;
+                padding: 0.65rem 0.85rem;
+            }
+            .phone-btn-power,
+            .phone-btn-action,
+            .phone-btn-vol-up,
+            .phone-btn-vol-down {
                 display: none;
-            }
-            .login-right {
-                order: -1;
-                background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 60%, #7c3aed 100%);
-                align-items: center;
-                text-align: center;
-                padding: 1.75rem 1.5rem;
-                border-bottom: 1.5px solid rgba(139, 92, 246, 0.6);
-            }
-            .welcome-desc {
-                max-width: 100%;
             }
         }
     </style>
 </head>
 <body data-application-name="{{ $applicationName }}" data-login-preview-url="{{ $loginPreviewUrl }}" data-login-url="{{ route('login', [], false) }}" data-login-store-url="{{ route('login.store', [], false) }}" data-csrf-url="{{ route('sanctum.csrf-cookie', [], false) }}">
-    <div class="login-wrapper" id="login">
-        <main class="login-split-card" role="main">
-            <div class="welcome-diagonal-bg" aria-hidden="true"></div>
+    <main class="login-stage" id="login" role="main">
+        <div class="phone-device-shell">
+            <span class="phone-btn-action" aria-hidden="true"></span>
+            <span class="phone-btn-vol-up" aria-hidden="true"></span>
+            <span class="phone-btn-vol-down" aria-hidden="true"></span>
+            <span class="phone-btn-power" aria-hidden="true"></span>
 
-            <!-- Left Panel: Login Form -->
-            <section class="login-left">
-                <h1 class="login-heading">Login</h1>
-
-                @auth
-                    <div class="alert-box alert-info">
-                        <span>Logged in as: <strong>{{ auth()->user()->email }}</strong></span>
-                        <a href="{{ auth()->user()->hasRole('Super Administrator') ? route('superadmin.dashboard') : route('shop.dashboard') }}" style="color: #a5b4fc; font-weight: 700; text-decoration: underline;">Go to Dashboard &rarr;</a>
+            <div class="phone-screen">
+                <!-- Status Bar + Dynamic Island -->
+                <div class="phone-status-bar" aria-hidden="true">
+                    <span id="phoneLiveClock">{{ now()->format('H:i') }}</span>
+                    <div class="dynamic-island">
+                        <span class="camera-lens"></span>
                     </div>
-                @endauth
-
-                @if (session('status'))
-                    <div class="alert-box alert-success" role="status">
-                        {{ session('status') }}
-                    </div>
-                @endif
-
-                @if ($errors->any())
-                    <div class="alert-box alert-error" role="alert">
-                        <ul style="margin: 0; padding-left: 1.1rem;">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
-                @if (isset($currentUser) && $currentUser)
-                    <div class="alert-box alert-info">
-                        <div>
-                            <span style="color: #a5b4fc;">Active:</span>
-                            <strong>{{ $currentUser->name }}</strong>
-                        </div>
-                        <div style="display: flex; gap: 0.65rem; align-items: center;">
-                            @if (isset($currentDestination) && $currentDestination)
-                                <a href="{{ $currentDestination }}" style="color: #a5b4fc; font-weight: 700; text-decoration: none;">Workspace &rarr;</a>
-                            @endif
-                            <a href="{{ route('logout') }}" style="color: #fca5a5; font-weight: 600; text-decoration: underline;">Log out</a>
-                        </div>
-                    </div>
-                @endif
-
-                <form id="fallbackLoginForm" method="POST" action="{{ route('login.store') }}" novalidate>
-                    @csrf
-
-                    <!-- Quick Demo Accounts -->
-                    <div class="demo-box">
-                        <div class="demo-box-header">
-                            <span>Quick Accounts</span>
-                            <span style="color: #a5b4fc;">Click to fill</span>
-                        </div>
-                        <div class="demo-pills-grid">
-                            <button type="button" onclick="fillDemoCredentials('shelinim.senevirathna@gmail.com', 'Abc-123456789', 'pillShopOwner')" class="demo-account-pill active" id="pillShopOwner" title="Shop Owner Account">
-                                <div style="font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; gap: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                                    <span>Owner</span>
-                                </div>
-                                <div style="font-size: 0.63rem; color: #a5b4fc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">shelinim...</div>
-                            </button>
-                            <button type="button" onclick="fillDemoCredentials('s2@gmail.com', 'password123', 'pillStaff')" class="demo-account-pill" id="pillStaff" title="Staff / Cashier Account">
-                                <div style="font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; gap: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                    <span>Cashier</span>
-                                </div>
-                                <div style="font-size: 0.63rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">s2@gmail.com</div>
-                            </button>
-                            <button type="button" onclick="fillDemoCredentials('superadmin@pos.lk', 'password', 'pillSuperAdmin')" class="demo-account-pill" id="pillSuperAdmin" title="Super Admin Account">
-                                <div style="font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; gap: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                                    <span>Admin</span>
-                                </div>
-                                <div style="font-size: 0.63rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">superadmin...</div>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Email / Username Field -->
-                    <div class="underline-field">
-                        <label for="email">Email / Username</label>
-                        <div class="underline-input-wrap">
-                            <input
-                                id="email"
-                                name="email"
-                                type="email"
-                                autocomplete="username"
-                                inputmode="email"
-                                class="underline-input"
-                                value="{{ old('email', 'shelinim.senevirathna@gmail.com') }}"
-                                required
-                                autofocus
-                                placeholder="Enter your email"
-                            >
-                            <span class="field-right-icon" aria-hidden="true">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                                </svg>
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Password Field -->
-                    <div class="underline-field">
-                        <label for="password">Password</label>
-                        <div class="underline-input-wrap">
-                            <input
-                                id="password"
-                                name="password"
-                                type="password"
-                                autocomplete="current-password"
-                                class="underline-input"
-                                value="{{ old('email') ? '' : 'Abc-123456789' }}"
-                                required
-                                placeholder="Enter your password"
-                            >
-                            <button type="button" class="field-right-icon field-right-btn" onclick="toggleFallbackPassword('password', this)" aria-label="Toggle password visibility" title="Show / Hide Password">
-                                <svg id="eyeIconOpen" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
-                                </svg>
-                                <svg id="eyeIconClosed" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                                    <line x1="1" y1="1" x2="23" y2="23"></line>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="form-meta-row">
-                        <label class="remember-wrap" for="remember">
-                            <input type="checkbox" id="remember" name="remember" value="1" checked>
-                            <span>Keep me logged in</span>
-                        </label>
-                        <a href="{{ route('password.request') }}" class="forgot-link">Forgot password?</a>
-                    </div>
-
-                    <button type="submit" id="loginSubmitBtn" class="pill-login-btn">
-                        <svg id="loginSpinner" class="btn-spinner" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
-                            <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
-                        </svg>
-                        <span id="loginSubmitText">Login</span>
-                    </button>
-
-                    <div class="signup-row">
-                        Don't have an account?
-                        <a href="{{ route('register') }}">Sign Up</a>
-                    </div>
-                </form>
-            </section>
-
-            <!-- Right Panel: Welcome Back Diagonal Banner -->
-            <aside class="login-right">
-                <div class="welcome-brand-pill">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                    </svg>
-                    <span>{{ $applicationName }}</span>
+                    <span class="status-icons">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="14" width="3" height="6" rx="1"></rect><rect x="7" y="10" width="3" height="10" rx="1"></rect><rect x="12" y="6" width="3" height="14" rx="1"></rect><rect x="17" y="2" width="3" height="18" rx="1"></rect></svg>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+                        <svg width="17" height="13" viewBox="0 0 28 16" fill="none"><rect x="1" y="2" width="22" height="12" rx="3" stroke="currentColor" stroke-width="1.8"></rect><rect x="3.5" y="4.5" width="16" height="7" rx="1.5" fill="#10b981"></rect><path d="M25 6v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+                    </span>
                 </div>
-                <h2 class="welcome-title">WELCOME<br>BACK!</h2>
-                <p class="welcome-desc">
-                    Smart Phone Shop POS, IMEI Stock Control, Cashier Tills &amp; Repair Management in one unified cloud workspace.
-                </p>
-            </aside>
-        </main>
 
-        <div class="security-footer" aria-label="Security status" style="flex-wrap: wrap; justify-content: center; gap: 0.5rem 1rem;">
-            <span style="display: inline-flex; align-items: center; gap: 0.45rem;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-                <span>Secure Multi-Tenant POS &bull; 7-Day Free Trial Ready</span>
-            </span>
-            <span style="display: inline-flex; align-items: center; gap: 0.45rem;">
-                <span>Developed by</span>
-                <a href="https://www.perfectsolutioninternational.com/" target="_blank" rel="noopener noreferrer" title="Perfect Solution International — Visit Website" style="display: inline-flex; align-items: center; background: #ffffff; padding: 3px 8px; border-radius: 6px; text-decoration: none;">
-                    <img src="{{ asset('images/perfect-solution-logo.jpg') }}" alt="Perfect Solution International" style="height: 20px; width: auto; object-fit: contain; display: block;">
-                </a>
-            </span>
+                <!-- Holographic Dual-Phone POS Showcase Header -->
+                <div class="hero-art-wrap">
+                    <svg width="205" height="108" viewBox="0 0 220 115" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="ringGrad" x1="15" y1="75" x2="205" y2="40" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.85"/>
+                                <stop offset="50%" stop-color="#6366f1" stop-opacity="0.9"/>
+                                <stop offset="100%" stop-color="#a855f7" stop-opacity="0.85"/>
+                            </linearGradient>
+                            <linearGradient id="phoneBody1" x1="60" y1="12" x2="115" y2="98" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#334155"/>
+                                <stop offset="100%" stop-color="#0f172a"/>
+                            </linearGradient>
+                            <linearGradient id="phoneBody2" x1="102" y1="8" x2="158" y2="96" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#06b6d4"/>
+                                <stop offset="55%" stop-color="#4f46e5"/>
+                                <stop offset="100%" stop-color="#1e1b4b"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Back Orbit Ring -->
+                        <ellipse cx="110" cy="64" rx="88" ry="26" transform="rotate(-10 110 64)" stroke="url(#ringGrad)" stroke-width="2" stroke-opacity="0.45" fill="rgba(56,189,248,0.05)"/>
+                        <!-- Left Phone (Rear Camera View) -->
+                        <g transform="rotate(-14 82 55)">
+                            <rect x="58" y="14" width="48" height="86" rx="9" fill="url(#phoneBody1)" stroke="#64748b" stroke-width="1.4"/>
+                            <rect x="63" y="20" width="18" height="18" rx="4" fill="#1e293b" stroke="#475569" stroke-width="0.9"/>
+                            <circle cx="68" cy="25" r="2.6" fill="#0ea5e9"/>
+                            <circle cx="75" cy="29" r="2.6" fill="#6366f1"/>
+                            <circle cx="68" cy="33" r="2.6" fill="#38bdf8"/>
+                        </g>
+                        <!-- Right Phone (Screen View) -->
+                        <g transform="rotate(10 132 52)">
+                            <rect x="106" y="10" width="50" height="88" rx="9" fill="#090d16" stroke="#94a3b8" stroke-width="1.4"/>
+                            <rect x="110" y="14" width="42" height="80" rx="6" fill="url(#phoneBody2)"/>
+                            <rect x="124" y="17" width="14" height="3.5" rx="1.75" fill="#020617"/>
+                            <path d="M114 48 C124 38, 138 60, 148 44" stroke="#67e8f9" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                            <path d="M114 64 C126 52, 136 72, 148 58" stroke="#c4b5fd" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <!-- Front Glowing Orbit Ring & Floating Chips -->
+                        <path d="M26 78 C55 96, 165 82, 195 48" stroke="url(#ringGrad)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <rect x="34" y="62" width="18" height="18" rx="5" fill="#0f172a" stroke="#22d3ee" stroke-width="1.2"/>
+                        <path d="M40 71 L43 74 L47 68" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="166" y="64" width="18" height="18" rx="5" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
+                        <rect x="171" y="69" width="8" height="8" rx="1.5" stroke="#c084fc" stroke-width="1.3"/>
+                    </svg>
+
+                    <div class="brand-lockup">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2">
+                            <rect x="5" y="2" width="14" height="20" rx="2.5"></rect>
+                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                        </svg>
+                        <span class="brand-wordmark">PHONE POS</span>
+                    </div>
+                    <h1 class="login-heading">WELCOME</h1>
+                    <p class="login-subheading">Sign in to manage stock, POS &amp; repairs</p>
+                </div>
+
+                <!-- Glassmorphic Auth Card -->
+                <div class="glass-auth-card">
+                    <!-- Quick Role Segmented Tabs -->
+                    <div class="segmented-tabs" role="tablist" aria-label="Quick Role Login">
+                        <button type="button" onclick="fillDemoCredentials('shelinim.senevirathna@gmail.com', 'Abc-123456789', 'pillShopOwner')" class="demo-account-pill active" id="pillShopOwner">
+                            <span>Owner</span>
+                        </button>
+                        <button type="button" onclick="fillDemoCredentials('s2@gmail.com', 'password123', 'pillStaff')" class="demo-account-pill" id="pillStaff">
+                            <span>Cashier</span>
+                        </button>
+                        <button type="button" onclick="fillDemoCredentials('superadmin@pos.lk', 'password', 'pillSuperAdmin')" class="demo-account-pill" id="pillSuperAdmin">
+                            <span>Admin</span>
+                        </button>
+                    </div>
+
+                    @auth
+                        <div class="alert-box alert-info">
+                            <span>Signed in as: <strong>{{ auth()->user()->email }}</strong></span>
+                            <a href="{{ auth()->user()->hasRole('Super Administrator') ? route('superadmin.dashboard') : route('shop.dashboard') }}" style="color: #38bdf8; font-weight: 700; text-decoration: underline;">Dashboard &rarr;</a>
+                        </div>
+                    @endauth
+
+                    @if (session('status'))
+                        <div class="alert-box alert-success" role="status">
+                            {{ session('status') }}
+                        </div>
+                    @endif
+
+                    @if ($errors->any())
+                        <div class="alert-box alert-error" role="alert">
+                            <ul style="margin: 0; padding-left: 1.1rem;">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    @if (isset($currentUser) && $currentUser)
+                        <div class="alert-box alert-info">
+                            <div>
+                                <span>Active:</span>
+                                <strong>{{ $currentUser->name }}</strong>
+                            </div>
+                            <div style="display: flex; gap: 0.65rem; align-items: center;">
+                                @if (isset($currentDestination) && $currentDestination)
+                                    <a href="{{ $currentDestination }}" style="color: #38bdf8; font-weight: 700; text-decoration: none;">Workspace &rarr;</a>
+                                @endif
+                                <a href="{{ route('logout') }}" style="color: #fca5a5; font-weight: 600; text-decoration: underline;">Log out</a>
+                            </div>
+                        </div>
+                    @endif
+
+                    <form id="fallbackLoginForm" method="POST" action="{{ route('login.store') }}" novalidate>
+                        @csrf
+
+                        <div class="field-group">
+                            <label for="email">Email</label>
+                            <div class="input-box">
+                                <span class="input-icon" aria-hidden="true">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                    </svg>
+                                </span>
+                                <input
+                                    id="email"
+                                    name="email"
+                                    type="email"
+                                    autocomplete="username"
+                                    inputmode="email"
+                                    class="clean-input"
+                                    value="{{ old('email', 'shelinim.senevirathna@gmail.com') }}"
+                                    required
+                                    autofocus
+                                    placeholder="Email"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="password">Password</label>
+                            <div class="input-box">
+                                <span class="input-icon" aria-hidden="true">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                </span>
+                                <input
+                                    id="password"
+                                    name="password"
+                                    type="password"
+                                    autocomplete="current-password"
+                                    class="clean-input"
+                                    value="{{ old('email') ? '' : 'Abc-123456789' }}"
+                                    required
+                                    placeholder="Password"
+                                >
+                                <button type="button" class="phone-eye-btn" onclick="toggleFallbackPassword('password', this)" aria-label="Toggle password visibility" title="Show / Hide Password">
+                                    <svg id="eyeIconOpen" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <svg id="eyeIconClosed" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-meta-row">
+                            <label class="remember-wrap" for="remember">
+                                <input type="checkbox" id="remember" name="remember" value="1" checked>
+                                <span>Remember me</span>
+                            </label>
+                            <a href="{{ route('password.request') }}" class="forgot-link">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" id="loginSubmitBtn" class="pill-login-btn">
+                            <svg id="loginSpinner" class="btn-spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+                                <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
+                            </svg>
+                            <span id="loginSubmitText">Login &rarr;</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Bottom Strip inside Phone -->
+                <div class="phone-trial-banner">
+                    <span>7-Day Free Trial Ready &bull; Don't have an account?</span>
+                    <a href="{{ route('register') }}">Sign Up</a>
+                </div>
+
+                <div class="phone-home-bar" aria-hidden="true"></div>
+            </div>
         </div>
-    </div>
+    </main>
+
+    <!-- Page-Bottom Footer (Outside Login Container) -->
+    <footer class="page-bottom-footer" aria-label="Security and developer info">
+        <span style="display: inline-flex; align-items: center; gap: 0.45rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>Secure Multi-Tenant POS</span>
+        </span>
+        <span style="display: inline-flex; align-items: center; gap: 0.45rem;">
+            <span>Developed by</span>
+            <a href="https://www.perfectsolutioninternational.com/" target="_blank" rel="noopener noreferrer" title="Perfect Solution International — Visit Website" style="display: inline-flex; align-items: center; text-decoration: none;">
+                <img src="{{ asset('images/perfect-solution-logo-transparent.png') }}" alt="Perfect Solution International" style="height: 22px; width: auto; object-fit: contain; display: block;">
+            </a>
+        </span>
+    </footer>
 
     <script>
+        function updatePhoneClock() {
+            const el = document.getElementById('phoneLiveClock');
+            if (!el) return;
+            const d = new Date();
+            el.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        }
+        updatePhoneClock();
+        setInterval(updatePhoneClock, 30000);
+
         function fillDemoCredentials(email, password, pillId) {
             const emailInput = document.getElementById('email');
             const passwordInput = document.getElementById('password');

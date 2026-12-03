@@ -351,7 +351,7 @@
             <div style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem;">
                 <span style="color: #64748b; font-weight: 500;">Developed by</span>
                 <a href="https://www.perfectsolutioninternational.com/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; text-decoration: none;" title="Perfect Solution International — Visit Website">
-                    <img src="{{ asset('images/perfect-solution-logo.jpg') }}" alt="Perfect Solution International" style="height: 22px; width: auto; object-fit: contain; display: block;">
+                    <img src="{{ asset('images/perfect-solution-logo-transparent.png') }}" alt="Perfect Solution International" style="height: 22px; width: auto; object-fit: contain; display: block;">
                 </a>
             </div>
         </footer>
