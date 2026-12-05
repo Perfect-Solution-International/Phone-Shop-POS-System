@@ -525,20 +525,20 @@
         height: 34px;
         padding: 0 1rem;
         border-radius: 9px;
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        background: #059669;
         color: #ffffff;
         font-weight: 750;
         font-size: 0.8rem;
         border: 1px solid #047857;
-        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.32);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
         cursor: pointer;
         transition: all 0.18s ease;
         white-space: nowrap;
     }
 
     .btn-sell-action:hover {
-        background: linear-gradient(135deg, #059669 0%, #047857 100%);
-        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.42);
+        background: #047857;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
         transform: translateY(-1px);
     }
 
@@ -1358,10 +1358,10 @@
         border-radius: 8px;
         font-weight: 850;
         font-size: 0.825rem;
-        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        background: #059669;
         color: #ffffff;
         border: none;
-        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
         cursor: pointer;
         display: inline-flex;
         align-items: center;
@@ -1371,8 +1371,8 @@
     }
 
     .qs-btn-confirm:hover {
-        background: linear-gradient(135deg, #047857 0%, #059669 100%);
-        box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+        background: #047857;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
         transform: translateY(-1px);
     }
 

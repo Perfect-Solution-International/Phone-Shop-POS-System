@@ -41,8 +41,8 @@
             --radius-lg: 14px;
             --radius-md: 10px;
             --radius-sm: 6px;
-            --shadow-card: 0 0 0 1px rgba(226, 232, 240, 0.8), 0 25px 60px -15px rgba(0, 0, 0, 0.45), 0 0 50px -10px rgba(99, 102, 241, 0.25);
-            --shadow-glow: 0 10px 25px -4px rgba(99, 102, 241, 0.5), 0 4px 10px -2px rgba(124, 58, 237, 0.3);
+            --shadow-card: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+            --shadow-glow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
 
         *, *::before, *::after {
@@ -58,12 +58,6 @@
 
         body {
             background-color: var(--brand-navy-950);
-            background-image: 
-                radial-gradient(ellipse 90% 60% at 50% -10%, rgba(99, 102, 241, 0.32), transparent 70%),
-                radial-gradient(circle 520px at 85% 75%, rgba(124, 58, 237, 0.18), transparent 70%),
-                radial-gradient(circle 480px at 15% 30%, rgba(79, 70, 229, 0.16), transparent 70%),
-                radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.2px);
-            background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
             background-attachment: fixed;
             min-height: 100vh;
             min-height: 100dvh;
@@ -81,16 +75,7 @@
         }
 
         .ambient-aurora {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: clamp(320px, 80vw, 900px);
-            height: clamp(320px, 80vw, 900px);
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(124, 58, 237, 0.1) 40%, transparent 70%);
-            filter: blur(80px);
-            pointer-events: none;
-            z-index: 0;
+            display: none;
         }
 
         /* 2-Column SaaS Card Shell */
@@ -108,11 +93,8 @@
         .register-card-2col {
             background: #080b18;
             border-radius: 16px;
-            box-shadow:
-                0 0 38px rgba(79, 70, 229, 0.32),
-                0 0 80px -15px rgba(124, 58, 237, 0.25),
-                0 25px 60px rgba(0, 0, 0, 0.75);
-            border: 1.5px solid rgba(99, 102, 241, 0.72);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.2);
             display: grid;
             grid-template-columns: 360px 1fr;
             width: 100%;
@@ -133,20 +115,11 @@
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            border-right: 1.5px solid rgba(139, 92, 246, 0.55);
-            box-shadow: 8px 0 30px rgba(79, 70, 229, 0.22);
+            border-right: 1px solid rgba(148, 163, 184, 0.2);
         }
 
         .register-left-panel::after {
-            content: '';
-            position: absolute;
-            top: -20%;
-            right: -20%;
-            width: 250px;
-            height: 250px;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 70%);
-            filter: blur(50px);
-            pointer-events: none;
+            display: none;
         }
 
         .left-panel-brand {
@@ -165,7 +138,7 @@
             align-items: center;
             justify-content: center;
             color: #ffffff;
-            box-shadow: 0 4px 16px rgba(6, 182, 212, 0.4);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
             border: 1px solid rgba(255, 255, 255, 0.2);
             flex-shrink: 0;
         }
@@ -740,9 +713,9 @@
         }
 
         .cycle-btn.active {
-            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            background: #4f46e5;
             color: #ffffff;
-            box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
         }
 
         /* Card Details Box */
@@ -882,7 +855,7 @@
         .btn-register-submit {
             width: 100%;
             height: 48px;
-            background: linear-gradient(90deg, #4338ca 0%, #6366f1 45%, #7c3aed 100%);
+            background: #4f46e5;
             color: #ffffff;
             border: none;
             border-radius: 9999px;
@@ -901,8 +874,9 @@
         }
 
         .btn-register-submit:hover:not(:disabled) {
+            background: #4338ca;
             transform: translateY(-2px);
-            box-shadow: 0 14px 28px -4px rgba(99, 102, 241, 0.6), 0 6px 14px -2px rgba(124, 58, 237, 0.4);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
         }
 
         .btn-register-submit:active:not(:disabled) {

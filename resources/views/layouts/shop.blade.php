@@ -198,10 +198,10 @@
             transform: translateY(-1px);
         }
         .shop-subnav-tabs a.btn-primary {
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #7c3aed 100%) !important;
+            background: #4f46e5 !important;
             color: #ffffff !important;
             border: 1px solid rgba(255, 255, 255, 0.22) !important;
-            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4) !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15) !important;
         }
         [data-theme="dark"] .shop-subnav-tabs {
             background: #0f172a !important;
@@ -867,14 +867,14 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #7c3aed 100%);
+            background: #4f46e5;
             color: #ffffff;
-            box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
         }
         .btn-primary:hover {
-            opacity: 0.98;
+            background: #4338ca;
             transform: translateY(-1px);
-            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.42);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
         }
 
         .btn-secondary {
@@ -1526,12 +1526,6 @@
     <!-- Sidebar -->
     <aside class="shop-sidebar">
         <div class="shop-brand">
-            <div class="shop-brand-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <rect x="5" y="2" width="14" height="20" rx="3" ry="3"></rect>
-                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                </svg>
-            </div>
             <div class="shop-brand-text">
                 <span class="shop-brand-title">{{ auth()->user()->shop->name ?? 'Phone Shop' }}</span>
                 <a href="{{ route('shop.outlets.index') }}" class="shop-brand-subtitle" style="display: inline-flex; align-items: center; gap: 0.35rem; color: #38bdf8; text-decoration: none;" title="Manage & Switch Shop Branches">

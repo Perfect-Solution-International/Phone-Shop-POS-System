@@ -35,10 +35,10 @@
     }
 
     .stage-pill.active {
-        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #7c3aed 100%);
+        background: #4f46e5;
         color: #ffffff;
         border-color: #4f46e5;
-        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
     }
 
     .stage-count {
@@ -66,10 +66,10 @@
         color: #ffffff;
     }
     [data-theme="dark"] .stage-pill.active {
-        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #7c3aed 100%);
+        background: #4f46e5;
         border-color: rgba(255, 255, 255, 0.22);
         color: #ffffff;
-        box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
     }
     [data-theme="dark"] .stage-count {
         background: rgba(99, 102, 241, 0.24);

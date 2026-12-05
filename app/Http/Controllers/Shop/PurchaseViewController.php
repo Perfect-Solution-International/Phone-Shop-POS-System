@@ -76,6 +76,8 @@ class PurchaseViewController extends Controller
             'supplier_id' => ['required', Rule::exists('suppliers', 'id')->where('shop_id', $shopId)],
             'purchase_date' => ['required', 'date'],
             'paid_amount' => ['nullable', 'numeric', 'min:0'],
+            'payment_method' => ['nullable', 'in:cash,bank_transfer,card,cheque,online'],
+            'payment_reference' => ['nullable', 'string', 'max:120'],
             'notes' => ['nullable', 'string', 'max:1000'],
             'items' => ['required', 'array', 'min:1'],
             'items.*.item_type' => ['required', 'in:product,spare_part,phone'],
@@ -110,15 +112,32 @@ class PurchaseViewController extends Controller
                 $paymentStatus = 'partial';
             }
 
+            $appliedPaid = min($paidAmount, $totalAmount);
+            $notes = trim((string) $request->input('notes'));
+            if ($appliedPaid > 0) {
+                $methodLabel = match ($request->input('payment_method', 'cash')) {
+                    'bank_transfer' => 'Bank Transfer',
+                    'card' => 'Card / POS',
+                    'cheque' => 'Cheque',
+                    'online' => 'Online Gateway',
+                    default => 'Cash',
+                };
+                $payLog = '[' . now()->format('Y-m-d H:i') . '] Paid LKR ' . number_format($appliedPaid, 2) . ' via ' . $methodLabel;
+                if ($ref = trim((string) $request->input('payment_reference'))) {
+                    $payLog .= ' (Ref: ' . $ref . ')';
+                }
+                $notes = $notes !== '' ? $notes . "\n" . $payLog : $payLog;
+            }
+
             $purchase = Purchase::create([
                 'shop_id' => $shopId,
                 'supplier_id' => $supplier->id,
                 'purchase_number' => $purchaseNumber,
                 'purchase_date' => $request->input('purchase_date'),
                 'total_amount' => $totalAmount,
-                'paid_amount' => min($paidAmount, $totalAmount),
+                'paid_amount' => $appliedPaid,
                 'payment_status' => $paymentStatus,
-                'notes' => $request->input('notes'),
+                'notes' => $notes !== '' ? $notes : null,
             ]);
 
             foreach ($request->input('items') as $itemData) {
@@ -196,6 +215,70 @@ class PurchaseViewController extends Controller
         });
 
         return redirect()->route('shop.purchases')->with('success', 'Purchase record created and inventory stock updated successfully.');
+    }
+
+    /**
+     * Record a follow-up payment towards an unpaid or partial inbound stock purchase.
+     */
+    public function pay(Request $request, Purchase $purchase): RedirectResponse
+    {
+        abort_unless(auth()->user()?->isOwnerOrAdmin(), 403, 'Only shop owners and administrators can record supplier payments.');
+
+        $shopId = (int) (auth()->user()?->shop_id ?? session('superadmin_active_shop_id'));
+        abort_unless((int) $purchase->shop_id === $shopId, 403, 'Unauthorized purchase access.');
+
+        $remainingBalance = round(max(0, (float) $purchase->total_amount - (float) $purchase->paid_amount), 2);
+        if ($remainingBalance <= 0) {
+            return redirect()->route('shop.purchases')->with('success', 'This purchase is already fully paid.');
+        }
+
+        $validated = $request->validate([
+            'payment_amount' => ['required', 'numeric', 'min:0.01', 'max:' . $remainingBalance],
+            'payment_method' => ['required', 'in:cash,bank_transfer,card,cheque,online'],
+            'payment_reference' => ['nullable', 'string', 'max:120'],
+            'payment_notes' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $payAmount = round((float) $validated['payment_amount'], 2);
+
+        DB::transaction(function () use ($purchase, $payAmount, $validated): void {
+            $newPaid = round(min((float) $purchase->total_amount, (float) $purchase->paid_amount + $payAmount), 2);
+            $newStatus = $newPaid >= (float) $purchase->total_amount ? 'paid' : 'partial';
+
+            $methodLabel = match ($validated['payment_method']) {
+                'bank_transfer' => 'Bank Transfer',
+                'card' => 'Card / POS',
+                'cheque' => 'Cheque',
+                'online' => 'Online Gateway',
+                default => 'Cash',
+            };
+
+            $logEntry = '[' . now()->format('Y-m-d H:i') . '] Paid LKR ' . number_format($payAmount, 2) . ' via ' . $methodLabel;
+            if (!empty($validated['payment_reference'])) {
+                $logEntry .= ' (Ref: ' . trim($validated['payment_reference']) . ')';
+            }
+            if (!empty($validated['payment_notes'])) {
+                $logEntry .= ' — ' . trim($validated['payment_notes']);
+            }
+
+            $existingNotes = trim((string) $purchase->notes);
+            $updatedNotes = $existingNotes !== '' ? $existingNotes . "\n" . $logEntry : $logEntry;
+
+            $purchase->update([
+                'paid_amount' => $newPaid,
+                'payment_status' => $newStatus,
+                'notes' => $updatedNotes,
+            ]);
+
+            if ($purchase->supplier) {
+                $decrement = min((float) $purchase->supplier->balance, $payAmount);
+                if ($decrement > 0) {
+                    $purchase->supplier->decrement('balance', $decrement);
+                }
+            }
+        });
+
+        return redirect()->route('shop.purchases')->with('success', 'Supplier payment of LKR ' . number_format($payAmount, 2) . " recorded for {$purchase->purchase_number}.");
     }
 }
 

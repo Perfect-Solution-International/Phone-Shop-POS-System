@@ -18,16 +18,11 @@
 
         html {
             min-height: 100%;
-            background-color: #050914;
-            background-image:
-                radial-gradient(ellipse 75% 55% at 50% 15%, rgba(6, 182, 212, 0.22), transparent 65%),
-                radial-gradient(circle 480px at 80% 78%, rgba(124, 58, 237, 0.2), transparent 68%),
-                radial-gradient(circle 440px at 20% 70%, rgba(79, 70, 229, 0.22), transparent 68%);
-            background-repeat: no-repeat;
-            background-attachment: fixed;
+            background-color: #091020;
         }
 
         body {
+            position: relative;
             min-height: 100vh;
             min-height: 100dvh;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -37,6 +32,20 @@
             flex-direction: column;
             justify-content: space-between;
             -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: url("{{ asset('images/login-bg.jpg') }}");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            filter: brightness(1.32) contrast(1.04) blur(3px);
+            transform: scale(1.03);
+            pointer-events: none;
         }
 
         .login-stage {
@@ -52,14 +61,14 @@
         .phone-device-shell {
             position: relative;
             width: 100%;
-            max-width: 336px;
-            padding: 8px;
+            max-width: 338px;
+            padding: 9px;
             border-radius: 48px;
-            background: linear-gradient(160deg, #64748b 0%, #334155 22%, #0f172a 58%, #475569 100%);
+            background: linear-gradient(160deg, #94a3b8 0%, #475569 30%, #1e293b 65%, #64748b 100%);
             box-shadow:
-                0 0 0 1px rgba(255, 255, 255, 0.2),
-                0 32px 75px -12px rgba(0, 0, 0, 0.9),
-                0 0 85px -18px rgba(6, 182, 212, 0.42);
+                0 0 0 1.5px rgba(255, 255, 255, 0.28),
+                0 28px 65px rgba(0, 0, 0, 0.85),
+                0 10px 24px rgba(0, 0, 0, 0.65);
         }
 
         .phone-btn-power {
@@ -105,11 +114,8 @@
             width: 100%;
             min-height: 675px;
             border-radius: 40px;
-            background:
-                radial-gradient(ellipse 100% 42% at 50% 6%, rgba(6, 182, 212, 0.26), transparent 68%),
-                radial-gradient(circle 200px at 75% 24%, rgba(124, 58, 237, 0.28), transparent 70%),
-                linear-gradient(180deg, #0c1428 0%, #091022 45%, #060a16 100%);
-            border: 1px solid rgba(148, 163, 184, 0.14);
+            background: #0d1424;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
             overflow: hidden;
             padding: 0.8rem 1rem 0.75rem;
             display: flex;
@@ -195,8 +201,8 @@
 
         /* Glassmorphic Form Container inside Phone */
         .glass-auth-card {
-            background: rgba(15, 23, 42, 0.72);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: rgba(15, 23, 42, 0.92);
+            border: 1.5px solid rgba(203, 213, 225, 0.32);
             border-radius: 20px;
             padding: 0.85rem;
             box-shadow:
@@ -236,9 +242,9 @@
             color: #e2e8f0;
         }
         .demo-account-pill.active {
-            background: rgba(56, 189, 248, 0.18);
+            background: #4f46e5;
             color: #ffffff;
-            box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+            box-shadow: none;
         }
 
         /* Alerts */
@@ -292,8 +298,8 @@
             transition: border-color 0.18s ease, box-shadow 0.18s ease;
         }
         .input-box:focus-within {
-            border-color: #22d3ee;
-            box-shadow: 0 0 0 2.5px rgba(34, 211, 238, 0.18);
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.16);
         }
         .input-icon {
             color: #94a3b8;
@@ -353,26 +359,26 @@
         .remember-wrap input[type="checkbox"] {
             width: 13px;
             height: 13px;
-            accent-color: #22d3ee;
+            accent-color: #4f46e5;
             cursor: pointer;
         }
         .forgot-link {
-            color: #38bdf8;
+            color: #a5b4fc;
             text-decoration: none;
             font-weight: 600;
         }
         .forgot-link:hover {
-            color: #7dd3fc;
+            color: #c7d2fe;
             text-decoration: underline;
         }
 
-        /* Vibrant Cyan -> Indigo -> Violet CTA */
+        /* Solid Brand Primary CTA */
         .pill-login-btn {
             width: 100%;
             height: 41px;
             border: none;
             border-radius: 11px;
-            background: linear-gradient(90deg, #06b6d4 0%, #4f46e5 52%, #7c3aed 100%);
+            background: #4f46e5;
             color: #ffffff;
             font-family: inherit;
             font-size: 0.88rem;
@@ -382,12 +388,13 @@
             align-items: center;
             justify-content: center;
             gap: 0.45rem;
-            box-shadow: 0 8px 22px -4px rgba(6, 182, 212, 0.45);
-            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+            transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.2s ease;
         }
         .pill-login-btn:hover {
+            background: #4338ca;
             transform: translateY(-1px);
-            box-shadow: 0 12px 26px -4px rgba(79, 70, 229, 0.65);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32);
         }
         .pill-login-btn:disabled {
             opacity: 0.75;
@@ -536,7 +543,7 @@
                     </svg>
 
                     <div class="brand-lockup">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.2">
                             <rect x="5" y="2" width="14" height="20" rx="2.5"></rect>
                             <line x1="12" y1="18" x2="12.01" y2="18"></line>
                         </svg>

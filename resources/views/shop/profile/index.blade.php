@@ -31,7 +31,7 @@
     <div class="card" style="overflow: hidden; border-radius: 12px; border: 1px solid var(--surface-border); box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.05);">
         <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0c4a6e 100%); padding: 2rem 1.75rem; color: #ffffff; position: relative;">
             <div style="display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;">
-                <div style="width: 68px; height: 68px; border-radius: 16px; background: linear-gradient(135deg, #06b6d4 0%, #4f46e5 100%); display: flex; align-items: center; justify-content: center; font-size: 1.85rem; font-weight: 800; color: #ffffff; border: 3px solid rgba(255, 255, 255, 0.25); box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.5); flex-shrink: 0;">
+                <div style="width: 68px; height: 68px; border-radius: 16px; background: #4f46e5; display: flex; align-items: center; justify-content: center; font-size: 1.85rem; font-weight: 800; color: #ffffff; border: 3px solid rgba(255, 255, 255, 0.25); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); flex-shrink: 0;">
                     {{ strtoupper(substr($user->name ?? 'U', 0, 1)) }}
                 </div>
                 <div style="flex: 1; min-width: 220px;">

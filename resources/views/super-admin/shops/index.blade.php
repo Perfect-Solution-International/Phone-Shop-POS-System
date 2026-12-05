@@ -391,16 +391,16 @@
         }
 
         .shop-btn-primary {
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            background: #4f46e5;
             color: #ffffff;
             border-color: rgba(79, 70, 229, 0.3);
             box-shadow: 0 1px 2px rgba(79, 70, 229, 0.2);
         }
         .shop-btn-primary:hover {
-            background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+            background: #4338ca;
             color: #ffffff;
             transform: translateY(-1px);
-            box-shadow: 0 3px 8px rgba(79, 70, 229, 0.35);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
         }
 
         .shop-btn-secondary {

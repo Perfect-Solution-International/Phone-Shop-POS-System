@@ -153,6 +153,71 @@ class FullOperationsSuiteTest extends TestCase
         ]);
     }
 
+    public function test_follow_up_supplier_payment_settles_credit_purchase(): void
+    {
+        [$shop, $owner] = $this->createShopEnvironment();
+
+        $supplier = Supplier::create([
+            'shop_id' => $shop->id,
+            'name' => 'Credit Vendor',
+            'balance' => 0,
+        ]);
+
+        $product = Product::create([
+            'shop_id' => $shop->id,
+            'name' => 'Tempered Glass',
+            'code' => 'TG-01',
+            'category' => 'Accessories',
+            'cost_price' => 500,
+            'selling_price' => 1000,
+            'stock_quantity' => 5,
+            'is_active' => true,
+        ]);
+
+        // Record an unpaid credit purchase (10 * 500 = 5000, paid 0)
+        $this->actingAs($owner)->post('/shop/purchases', [
+            'supplier_id' => $supplier->id,
+            'purchase_date' => now()->toDateString(),
+            'paid_amount' => 0,
+            'items' => [
+                [
+                    'item_type' => 'product',
+                    'product_id' => $product->id,
+                    'item_name' => 'Tempered Glass',
+                    'quantity' => 10,
+                    'unit_cost' => 500,
+                ],
+            ],
+        ])->assertRedirect(route('shop.purchases'));
+
+        $purchase = \App\Models\Purchase::withoutGlobalScopes()->where('shop_id', $shop->id)->firstOrFail();
+        $this->assertEquals('unpaid', $purchase->payment_status);
+        $this->assertEquals(5000.00, (float) $supplier->fresh()->balance);
+
+        // Partial follow-up payment of LKR 2,000 via bank transfer
+        $this->actingAs($owner)->post("/shop/purchases/{$purchase->id}/pay", [
+            'payment_amount' => 2000,
+            'payment_method' => 'bank_transfer',
+            'payment_reference' => 'SLIP-001',
+        ])->assertRedirect(route('shop.purchases'));
+
+        $purchase->refresh();
+        $this->assertEquals('partial', $purchase->payment_status);
+        $this->assertEquals(2000.00, (float) $purchase->paid_amount);
+        $this->assertEquals(3000.00, (float) $supplier->fresh()->balance);
+
+        // Remaining payment of LKR 3,000 via cash
+        $this->actingAs($owner)->post("/shop/purchases/{$purchase->id}/pay", [
+            'payment_amount' => 3000,
+            'payment_method' => 'cash',
+        ])->assertRedirect(route('shop.purchases'));
+
+        $purchase->refresh();
+        $this->assertEquals('paid', $purchase->payment_status);
+        $this->assertEquals(5000.00, (float) $purchase->paid_amount);
+        $this->assertEquals(0.00, (float) $supplier->fresh()->balance);
+    }
+
     public function test_expense_tracking_and_cashbook(): void
     {
         [$shop, $owner] = $this->createShopEnvironment();

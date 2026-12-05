@@ -457,7 +457,7 @@
         @if(auth()->user()?->isOwnerOrAdmin())
         <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
             <!-- Auto-Generate Button -->
-            <button type="button" class="btn" onclick="openAutoPayrollModal()" style="background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); color: #ffffff; border: none; font-weight: 700; box-shadow: 0 2px 4px rgba(79, 70, 229, 0.25); display: inline-flex; align-items: center; gap: 0.4rem;">
+            <button type="button" class="btn" onclick="openAutoPayrollModal()" style="background: #4f46e5; color: #ffffff; border: none; font-weight: 700; box-shadow: 0 2px 4px rgba(79, 70, 229, 0.25); display: inline-flex; align-items: center; gap: 0.4rem;">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                 Auto-Generate Monthly Payroll
             </button>
@@ -1083,7 +1083,7 @@
             </div>
             <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--surface-border); display: flex; justify-content: flex-end; gap: 0.5rem;">
                 <button type="button" class="btn btn-secondary" onclick="closeModal('autoPayrollModal')">Cancel</button>
-                <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); border: none; display: inline-flex; align-items: center; gap: 0.35rem;">
+                <button type="submit" class="btn btn-primary" style="background: #4f46e5; border: none; display: inline-flex; align-items: center; gap: 0.35rem;">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                     Run Auto-Generation
                 </button>

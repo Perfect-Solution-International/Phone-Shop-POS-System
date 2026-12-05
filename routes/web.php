@@ -138,6 +138,7 @@ Route::prefix('shop')->name('shop.')->middleware(['auth', 'verified', 'shop'])->
 
     Route::get('/purchases', [\App\Http\Controllers\Shop\PurchaseViewController::class, 'index'])->name('purchases');
     Route::post('/purchases', [\App\Http\Controllers\Shop\PurchaseViewController::class, 'store'])->name('purchases.store');
+    Route::post('/purchases/{purchase}/pay', [\App\Http\Controllers\Shop\PurchaseViewController::class, 'pay'])->name('purchases.pay');
 
     // Expenses & Daily Cashbook (Section 16)
     Route::get('/expenses', [\App\Http\Controllers\Shop\ExpenseViewController::class, 'index'])->name('expenses');

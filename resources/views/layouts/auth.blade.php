@@ -39,7 +39,7 @@
             --radius-md: 8px;
             --radius-sm: 6px;
             --shadow-card: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-            --shadow-glow: 0 10px 25px -5px rgba(79, 70, 229, 0.25);
+            --shadow-glow: 0 4px 12px rgba(0, 0, 0, 0.18);
         }
 
         *, *::before, *::after {
@@ -266,7 +266,7 @@
             font-size: 0.9375rem;
             font-weight: 700;
             color: #ffffff;
-            background: linear-gradient(135deg, var(--brand-indigo-600) 0%, var(--brand-indigo-700) 100%);
+            background: #4f46e5;
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: var(--radius-md);
             cursor: pointer;
@@ -278,8 +278,8 @@
         }
 
         .btn-submit:hover:not(:disabled) {
-            background: linear-gradient(135deg, var(--brand-indigo-700) 0%, #3730a3 100%);
-            box-shadow: 0 12px 24px -6px rgba(79, 70, 229, 0.4);
+            background: #4338ca;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
             transform: translateY(-1px);
         }
 

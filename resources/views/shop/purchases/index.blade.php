@@ -50,6 +50,7 @@
                     <th>Total Cost</th>
                     <th>Paid Amount</th>
                     <th>Payment Status</th>
+                    <th style="text-align: right;">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -104,10 +105,32 @@
                             <span class="badge badge-danger">Unpaid Credit</span>
                         @endif
                     </td>
+                    <td style="text-align: right; white-space: nowrap;">
+                        @php
+                            $remainingDue = round(max(0, (float) $pur->total_amount - (float) $pur->paid_amount), 2);
+                        @endphp
+                        @if($remainingDue > 0 && auth()->user()?->isOwnerOrAdmin())
+                            <button type="button"
+                                    class="btn btn-primary btn-sm"
+                                    style="font-size: 0.75rem; padding: 0.32rem 0.7rem;"
+                                    onclick='openPayPurchaseModal({
+                                        url: @json(route("shop.purchases.pay", $pur->id)),
+                                        number: @json($pur->purchase_number),
+                                        supplier: @json($pur->supplier->name ?? "Unknown Supplier"),
+                                        total: {{ (float) $pur->total_amount }},
+                                        paid: {{ (float) $pur->paid_amount }},
+                                        due: {{ $remainingDue }}
+                                    })'>
+                                Pay Supplier
+                            </button>
+                        @else
+                            <span style="font-size: 0.75rem; font-weight: 600; color: #10b981;">Settled</span>
+                        @endif
+                    </td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="7" style="text-align: center; padding: 3rem; color: #94a3b8;">
+                    <td colspan="8" style="text-align: center; padding: 3rem; color: #94a3b8;">
                         No purchases recorded. Click "+ Inbound Stock Purchase" to receive phones, accessories, or spare parts from suppliers.
                     </td>
                 </tr>
@@ -167,15 +190,41 @@
                     </div>
                 </div>
 
-                <div class="form-row" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-top: 1rem;">
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>Amount Paid Now to Supplier (LKR)</label>
-                        <input type="number" step="0.01" name="paid_amount" id="inpPaidAmount" class="form-control" placeholder="0.00" value="0.00" oninput="calculatePurchaseTotals()">
-                        <span style="font-size: 0.72rem; color: #64748b;">Remaining un-settled balance automatically adds to supplier debt.</span>
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+                    <div class="form-row">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
+                                <label style="margin-bottom: 0;">Amount Paid Now to Supplier (LKR)</label>
+                                <div style="display: flex; gap: 0.3rem;">
+                                    <button type="button" class="btn btn-secondary btn-sm" style="font-size: 0.7rem; padding: 0.16rem 0.5rem;" onclick="setInitialPayCredit()">Credit (0)</button>
+                                    <button type="button" class="btn btn-secondary btn-sm" style="font-size: 0.7rem; padding: 0.16rem 0.5rem;" onclick="setInitialPayHalf()">50%</button>
+                                    <button type="button" class="btn btn-primary btn-sm" style="font-size: 0.7rem; padding: 0.16rem 0.55rem;" onclick="setInitialPayFull()">Pay Full</button>
+                                </div>
+                            </div>
+                            <input type="number" step="0.01" name="paid_amount" id="inpPaidAmount" class="form-control" placeholder="0.00" value="0.00" oninput="calculatePurchaseTotals()">
+                            <span style="font-size: 0.72rem; color: #64748b;">Remaining un-settled balance automatically adds to supplier debt.</span>
+                        </div>
+                        <div style="display: flex; flex-direction: column; justify-content: center; text-align: right;">
+                            <span style="font-size: 0.75rem; text-transform: uppercase; color: #64748b; font-weight: 700;">Grand Total Cost</span>
+                            <span id="lblPurchaseGrandTotal" style="font-size: 1.35rem; font-weight: 800; color: #166534;">LKR 0.00</span>
+                        </div>
                     </div>
-                    <div style="display: flex; flex-direction: column; justify-content: center; text-align: right;">
-                        <span style="font-size: 0.75rem; text-transform: uppercase; color: #64748b; font-weight: 700;">Grand Total Cost</span>
-                        <span id="lblPurchaseGrandTotal" style="font-size: 1.35rem; font-weight: 800; color: #166534;">LKR 0.00</span>
+
+                    <div class="form-row" style="margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px dashed rgba(148, 163, 184, 0.35);">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>Payment Method / Gateway</label>
+                            <select name="payment_method" id="inpPaymentMethod" class="form-control">
+                                <option value="cash">Cash (Drawer / Hand)</option>
+                                <option value="bank_transfer">Bank Transfer / Fund Transfer</option>
+                                <option value="card">Card / POS Terminal</option>
+                                <option value="cheque">Cheque</option>
+                                <option value="online">Online Payment Gateway</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>Transaction Reference / Receipt # (Optional)</label>
+                            <input type="text" name="payment_reference" id="inpPaymentReference" class="form-control" placeholder="e.g. TXN-98421, Cheque #, Bank Slip #">
+                        </div>
                     </div>
                 </div>
 
@@ -191,10 +240,106 @@
         </form>
     </div>
 </div>
+
+<!-- Supplier Payment Gateway Modal -->
+<div class="modal-backdrop" id="payPurchaseModal">
+    <div class="modal-box" style="max-width: 520px; width: 95%;">
+        <div class="modal-header">
+            <h3>Pay Supplier — <span id="payModalPurchaseNumber" style="color: #818cf8; font-family: monospace;"></span></h3>
+            <button type="button" class="modal-close" onclick="closeModal('payPurchaseModal')">&times;</button>
+        </div>
+        <form id="payPurchaseForm" method="POST" action="">
+            @csrf
+            <div class="modal-body" style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="background: rgba(15, 23, 42, 0.55); border: 1px solid var(--surface-border); border-radius: 10px; padding: 0.85rem 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem;">
+                    <div>
+                        <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">SUPPLIER</div>
+                        <div id="payModalSupplier" style="font-size: 0.9rem; font-weight: 700;">—</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">REMAINING DUE</div>
+                        <div id="payModalDue" style="font-size: 1rem; font-weight: 800; color: #f59e0b;">LKR 0.00</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.72rem; color: var(--text-muted);">Total Purchase: <strong id="payModalTotal">LKR 0.00</strong></div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 0.72rem; color: var(--text-muted);">Already Paid: <strong id="payModalPaid" style="color: #10b981;">LKR 0.00</strong></div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                        <label style="margin-bottom: 0;">Payment Amount (LKR) *</label>
+                        <div style="display: flex; gap: 0.35rem;">
+                            <button type="button" class="btn btn-secondary btn-sm" style="font-size: 0.7rem; padding: 0.18rem 0.5rem;" onclick="setPayHalfAmount()">50%</button>
+                            <button type="button" class="btn btn-secondary btn-sm" style="font-size: 0.7rem; padding: 0.18rem 0.5rem;" onclick="setPayFullAmount()">Full Balance</button>
+                        </div>
+                    </div>
+                    <input type="number" step="0.01" min="0.01" name="payment_amount" id="payModalAmountInput" class="form-control" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Payment Method / Gateway *</label>
+                    <select name="payment_method" id="payModalMethod" class="form-control" required>
+                        <option value="cash">Cash (Drawer / Hand)</option>
+                        <option value="bank_transfer">Bank Transfer / Fund Transfer</option>
+                        <option value="card">Card / POS Terminal</option>
+                        <option value="cheque">Cheque</option>
+                        <option value="online">Online Payment Gateway</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Transaction Reference / Receipt # (Optional)</label>
+                    <input type="text" name="payment_reference" id="payModalReference" class="form-control" placeholder="e.g. TXN-98421, Cheque #4412, Bank Slip #">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Payment Notes (Optional)</label>
+                    <textarea name="payment_notes" id="payModalNotes" class="form-control" rows="2" placeholder="Optional settlement note..."></textarea>
+                </div>
+            </div>
+            <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--surface-border); display: flex; justify-content: flex-end; gap: 0.5rem;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('payPurchaseModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Confirm &amp; Pay Supplier</button>
+            </div>
+        </form>
+    </div>
+</div>
 @endif
 
 @push('scripts')
 <script>
+    let currentRemainingDue = 0;
+
+    function openPayPurchaseModal(data) {
+        currentRemainingDue = Number(data.due || 0);
+        document.getElementById('payPurchaseForm').action = data.url;
+        document.getElementById('payModalPurchaseNumber').textContent = data.number;
+        document.getElementById('payModalSupplier').textContent = data.supplier;
+        document.getElementById('payModalTotal').textContent = 'LKR ' + Number(data.total || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('payModalPaid').textContent = 'LKR ' + Number(data.paid || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('payModalDue').textContent = 'LKR ' + currentRemainingDue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        const amountInput = document.getElementById('payModalAmountInput');
+        amountInput.max = currentRemainingDue.toFixed(2);
+        amountInput.value = currentRemainingDue.toFixed(2);
+
+        document.getElementById('payModalMethod').value = 'cash';
+        document.getElementById('payModalReference').value = '';
+        document.getElementById('payModalNotes').value = '';
+        openModal('payPurchaseModal');
+    }
+
+    function setPayFullAmount() {
+        document.getElementById('payModalAmountInput').value = currentRemainingDue.toFixed(2);
+    }
+
+    function setPayHalfAmount() {
+        document.getElementById('payModalAmountInput').value = (currentRemainingDue / 2).toFixed(2);
+    }
+
     const availableProducts = @json($products);
     const availableSpareParts = @json($spareParts);
     let itemIndex = 0;
@@ -348,6 +493,20 @@
         document.getElementById(`phoneItemName_${idx}`).value = `${brand} ${model}`.trim() || 'Smartphone Device';
     }
 
+    let currentPurchaseGrandTotal = 0;
+
+    function setInitialPayFull() {
+        document.getElementById('inpPaidAmount').value = currentPurchaseGrandTotal.toFixed(2);
+    }
+
+    function setInitialPayHalf() {
+        document.getElementById('inpPaidAmount').value = (currentPurchaseGrandTotal / 2).toFixed(2);
+    }
+
+    function setInitialPayCredit() {
+        document.getElementById('inpPaidAmount').value = '0.00';
+    }
+
     function calculatePurchaseTotals() {
         let total = 0;
         const rows = document.querySelectorAll('#purchaseItemsContainer .card');
@@ -357,6 +516,7 @@
             total += (qty * cost);
         });
 
+        currentPurchaseGrandTotal = total;
         document.getElementById('lblPurchaseGrandTotal').innerText = 'LKR ' + total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 </script>

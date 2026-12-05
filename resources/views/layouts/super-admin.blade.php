@@ -90,7 +90,7 @@
             border-color: #4f46e5 !important;
         }
         [data-theme="dark"] .filter-pill.active {
-            background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+            background: #4f46e5 !important;
             color: #ffffff !important;
             border-color: #6366f1 !important;
         }
