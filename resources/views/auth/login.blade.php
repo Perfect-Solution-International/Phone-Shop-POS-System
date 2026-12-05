@@ -18,7 +18,7 @@
 
         html {
             min-height: 100%;
-            background-color: #091020;
+            background-color: #050914;
         }
 
         body {
@@ -39,12 +39,12 @@
             position: fixed;
             inset: 0;
             z-index: -1;
-            background-image: url("{{ asset('images/login-bg.jpg') }}");
+            background-image: url("{{ asset('images/login-bg.jpg') }}?v=2");
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
-            filter: brightness(1.32) contrast(1.04) blur(3px);
-            transform: scale(1.03);
+            opacity: 0.42;
+            filter: brightness(1.18) contrast(1.06);
             pointer-events: none;
         }
 
